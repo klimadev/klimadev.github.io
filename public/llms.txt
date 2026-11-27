@@ -4,7 +4,7 @@
 
 ## Página principal
 
-- [Lima WebVision](https://klimadev.github.io/): proposta, camadas do serviço, método, escopos, diagnóstico guiado e respostas sobre criação e otimização de sites.
+- [Lima WebVision](https://klimadev.github.io/): proposta, demonstrações interativas de interface, decisões de projeto, escopos, processo, diagnóstico guiado e respostas sobre criação e otimização de sites. Os estudos de interface são conceituais e não representam clientes ou resultados comerciais.
 
 ## Entidade e contato
 

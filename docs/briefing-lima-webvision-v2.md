@@ -493,3 +493,31 @@ WCAG 2.2 AA é o requisito geral; SC 2.3.3, embora AAA, entra como requisito vol
 - `docs/research/web-vitals-vite8.md`: versões oficiais, arquitetura, budgets e medição.
 
 Cada relatório contém URLs para as fontes primárias ou para a pesquisa de UX correspondente.
+
+## 18. Implementação aplicada: A prova em suas mãos
+
+A homepage foi consolidada em sete momentos narrativos, mantendo o fechamento comercial e os anchors existentes. A direção visual usa **Cobalt Material**: mineral `#F2F3F0`, superfície `#FCFCFA`, tinta `#111318`, cobalt `#293DC7`, névoa `#DCE0E8` e secundário `#5D6470`. Bricolage Grotesque permanece nos títulos; Archivo substitui Inter no texto.
+
+### Componentes entregues
+
+- Hero com comparação antes/depois acionada por `input[type=range]`, alternativa estática no mobile e raio-X de decisões.
+- Estudos navegáveis de arquitetura, advocacia e fitness, todos identificados como conceituais.
+- Raio-X de uma página para estratégia, mensagem, experiência, visibilidade e medição.
+- Artefatos ampliáveis em `dialog`, modos de contratação e decisões explícitas de escopo, preço e continuidade.
+- Processo e linha de aprendizado em `details`, diagnóstico preservado e transições de estado com WAAPI.
+- Fallback sem JavaScript, teclado, `prefers-reduced-motion`, fontes e imagens locais, build estático com pnpm.
+
+### Estrutura técnica
+
+O código-fonte fica em `source/`; HTML, estilos e TypeScript compartilham essa raiz para desenvolvimento e build. `source/src/main.ts` preserva navegação, diagnóstico, envio e atribuição. `source/src/experience.ts` contém as demonstrações. `source/src/analytics.ts` mantém `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
+
+### Fontes das mídias
+
+Imagens Unsplash servidas localmente em WebP, nos tamanhos 640 e 1280 pixels:
+
+- Casa Pátio: `https://images.unsplash.com/photo-1600585154340-be6161a56a0c`.
+- Casa Horizonte: `https://images.unsplash.com/photo-1600607687920-4e2a09cf159d`.
+- Advocacia: `https://images.unsplash.com/photo-1450101499163-c8848c66ca85`.
+- Fitness: `https://images.unsplash.com/photo-1534438327276-14e5300c3a48`.
+
+Archivo é distribuída pelo Google Fonts e auto-hospedada em `public/fonts/archivo-latin.woff2`. A imagem Open Graph usa a fotografia da Casa Pátio e a mesma proposta visual da homepage.

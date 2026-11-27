@@ -7,7 +7,7 @@
   <meta name="description" content="Sites com estratégia, UX, SEO, analytics e evolução contínua para transformar visitas em oportunidades. Conheça a Lima WebVision.">
   <link rel="canonical" href="https://klimadev.github.io/">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#f6f1e7">
+  <meta name="theme-color" content="#293dc7">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lima WebVision">
@@ -17,14 +17,15 @@
   <meta property="og:image" content="https://klimadev.github.io/og-lima-webvision.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lima WebVision — sites feitos do jeito certo para vender melhor">
+  <meta property="og:image:alt" content="Lima WebVision - sites feitos do jeito certo para vender melhor">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../src/styles.css">
-  <script type="module" src="../src/main.ts"></script>
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/images/patio-640.webp" imagesrcset="/images/patio-640.webp 640w, /images/patio-1280.webp 1280w" imagesizes="(max-width: 800px) 80vw, 32vw">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/main.ts"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -48,156 +49,135 @@
     <section id="inicio" class="hero" aria-labelledby="hero-title">
       <div class="shell hero__grid">
         <div class="hero__copy">
-          <p class="kicker">Estratégia, design, tecnologia e evolução</p>
           <h1 id="hero-title">Seu site precisa fazer mais do que estar no ar.</h1>
-          <p class="hero__lead">A Lima WebVision cria sites que unem estratégia, conteúdo, design, tecnologia e dados para ajudar sua empresa a ser encontrada, entendida e escolhida. Depois do lançamento, você pode continuar evoluindo com acompanhamento mensal.</p>
+          <p class="hero__lead">Estratégia, design e tecnologia para transformar atenção em conversa. Aqui, você pode testar essa diferença.</p>
           <div class="hero__actions">
-            <a class="button" href="#diagnostico" data-contact-entry="hero">Quero um plano para vender melhor</a>
-            <a class="text-link" href="#sistema">Ver como um site vende</a>
+            <a class="button button--light" href="#diagnostico" data-contact-entry="hero">Quero um plano para vender melhor</a>
+            <a class="text-link text-link--light" href="#estudos">Explorar as demonstrações</a>
           </div>
-          <p class="microcopy">Conte seu momento e descubra o próximo passo. Sem compromisso de contratação.</p>
         </div>
 
-        <div class="layer-demo" aria-labelledby="layer-title">
-          <p id="layer-title" class="layer-demo__title">Por dentro de um site feito para vender melhor</p>
-          <div class="layer-demo__stage" aria-hidden="true">
-            <div class="site-plane site-plane--0 is-active"><span>Estratégia</span><i></i><i></i><b></b></div>
-            <div class="site-plane site-plane--1"><span>Conteúdo</span><i></i><i></i><b></b></div>
-            <div class="site-plane site-plane--2"><span>Experiência</span><i></i><i></i><b></b></div>
-            <div class="site-plane site-plane--3"><span>Visibilidade</span><i></i><i></i><b></b></div>
-            <div class="site-plane site-plane--4"><span>Dados</span><i></i><i></i><b></b></div>
-            <div class="site-plane site-plane--5"><span>Evolução</span><i></i><i></i><b></b></div>
+        <div class="hero-experience" data-hero-experience>
+          <div class="hero-experience__meta"><span>Estudo de interface: arquitetura</span><span>Interaja com a página</span></div>
+          <div class="browser-shell">
+            <div class="browser-bar"><strong>Studio Norte</strong><span>Projeto demonstrativo</span></div>
+            <div class="comparison" data-comparison>
+              <div class="demo-site demo-site--before" aria-hidden="true">
+                <div class="demo-nav"><strong>STUDIO NORTE</strong><span>Projetos&nbsp;&nbsp; Sobre&nbsp;&nbsp; Contato</span></div>
+                <div class="before-content"><p class="demo-overline">ARQUITETURA E INTERIORES</p><p class="before-title">Bem-vindo ao nosso site.</p><p>Somos um escritório dedicado a criar projetos para nossos clientes.</p><span class="demo-button">Saiba mais</span></div>
+                <img src="/images/patio-640.webp" alt="" width="640" height="422" fetchpriority="high">
+              </div>
+              <div class="demo-site demo-site--after" data-after-site aria-hidden="true">
+                <div class="demo-nav"><strong>Studio Norte</strong><span>Ver projetos</span></div>
+                <div class="after-content"><div><p class="demo-overline">Arquitetura residencial</p><p class="after-title">Espaços que mudam a forma de viver.</p><p>Projetos que unem luz, matéria e rotina, do primeiro estudo ao detalhe final.</p><span class="demo-button">Conversar sobre seu projeto</span></div><img src="/images/patio-1280.webp" srcset="/images/patio-640.webp 640w, /images/patio-1280.webp 1280w" sizes="(max-width: 800px) 80vw, 32vw" alt="" width="1280" height="844" fetchpriority="high"></div>
+                <p class="after-proof">Direção conceitual, arquitetura e interiores em uma única jornada.</p>
+              </div>
+              <div class="comparison__divider" data-comparison-divider aria-hidden="true"><span>↔</span></div>
+              <div class="hero-annotations" data-hero-annotations hidden>
+                <button type="button" class="hero-annotation hero-annotation--message" data-hero-insight="Mensagem específica. A proposta passa a explicar o tipo de projeto e a transformação oferecida." aria-pressed="false">Mensagem</button>
+                <button type="button" class="hero-annotation hero-annotation--proof" data-hero-insight="Contexto em vez de adjetivos. O projeto mostra escopo e processo para reduzir incerteza." aria-pressed="false">Confiança</button>
+                <button type="button" class="hero-annotation hero-annotation--action" data-hero-insight="Uma ação compreensível. O visitante sabe o que acontece ao iniciar a conversa." aria-pressed="false">Ação</button>
+              </div>
+            </div>
           </div>
-          <div class="layer-demo__controls" aria-label="Explore as camadas">
-            <button type="button" class="is-active" aria-pressed="true" data-layer="0" data-title="Estratégia" data-description="O que sua empresa precisa comunicar antes de escolher cores e componentes."><span>Estratégia</span><small>O que comunicar</small></button>
-            <button type="button" aria-pressed="false" data-layer="1" data-title="Conteúdo" data-description="Como cada resposta aparece para reduzir dúvidas e ajudar a decisão."><span>Conteúdo</span><small>Como responder</small></button>
-            <button type="button" aria-pressed="false" data-layer="2" data-title="Experiência" data-description="Como a pessoa encontra informação, navega e age em qualquer dispositivo."><span>Experiência</span><small>Como navegar e agir</small></button>
-            <button type="button" aria-pressed="false" data-layer="3" data-title="Visibilidade" data-description="Como o site é encontrado, rastreado e interpretado em buscas e respostas."><span>Visibilidade</span><small>Como ser encontrado</small></button>
-            <button type="button" aria-pressed="false" data-layer="4" data-title="Dados" data-description="O que acontece depois da visita, sem confundir cliques com intenção."><span>Dados</span><small>O que acontece</small></button>
-            <button type="button" aria-pressed="false" data-layer="5" data-title="Evolução" data-description="Como evidências e contexto se transformam em melhorias priorizadas."><span>Evolução</span><small>Como melhorar</small></button>
+          <div class="hero-controls enhanced-only">
+            <div class="comparison-control"><div><label for="hero-range">Página comum <span>→</span> Página que conduz</label><output id="hero-range-output" for="hero-range">40%</output></div><input id="hero-range" type="range" min="0" max="100" value="40" step="1" aria-describedby="hero-interaction-note"></div>
+            <button id="hero-xray" class="button button--ghost button--small" type="button" aria-pressed="false">Ver o raciocínio</button>
           </div>
-          <p id="layer-detail" class="layer-demo__detail" aria-live="polite"><strong>Estratégia.</strong> O que sua empresa precisa comunicar antes de escolher cores e componentes.</p>
-          <p class="layer-demo__note">A aparência é a camada visível. O resultado depende de como todas trabalham juntas.</p>
+          <p id="hero-interaction-note" class="hero-interaction-note" aria-live="polite">Arraste o controle. A mudança vai além da aparência.</p>
         </div>
       </div>
     </section>
 
-    <section class="section recognition" aria-labelledby="recognition-title">
+    <section id="estudos" class="section studies" aria-labelledby="studies-title">
       <div class="shell">
-        <div class="section-heading section-heading--split">
-          <h2 id="recognition-title">Talvez você não precise de “mais um site”.</h2>
-          <p>Nem todo problema de venda está no site. Mas, quando ele participa da decisão, precisa trabalhar a favor do seu negócio.</p>
+        <div class="section-heading"><h2 id="studies-title">Três contextos. Três maneiras de conduzir uma decisão.</h2><p>Explore demonstrações conceituais com interfaces e estados funcionais. Elas mostram o raciocínio, sem inventar clientes ou resultados.</p></div>
+        <div class="study-tabs enhanced-only" role="tablist" aria-label="Escolha um estudo de interface">
+          <button id="tab-arquitetura" type="button" role="tab" aria-selected="true" aria-controls="study-arquitetura" data-study-tab="arquitetura">Arquitetura</button>
+          <button id="tab-advocacia" type="button" role="tab" aria-selected="false" aria-controls="study-advocacia" data-study-tab="advocacia" tabindex="-1">Advocacia</button>
+          <button id="tab-fitness" type="button" role="tab" aria-selected="false" aria-controls="study-fitness" data-study-tab="fitness" tabindex="-1">Fitness</button>
         </div>
-        <div class="question-grid">
-          <article><h3>Ele explica o valor?</h3><p>Uma pessoa que chega pela primeira vez consegue entender o que você faz, para quem é e por que deveria continuar?</p></article>
-          <article><h3>Ele facilita a próxima ação?</h3><p>As informações respondem dúvidas reais e ajudam o visitante a decidir, ou apenas ocupam espaço na página?</p></article>
-          <article><h3>Você sabe o que melhorar?</h3><p>Depois de publicar, existe um jeito claro de acompanhar comportamento, gerar aprendizado e priorizar mudanças?</p></article>
-        </div>
-        <div class="reassurance">
-          <p>Se você não sabe por onde começar, isso não deveria virar mais uma preocupação. Nosso trabalho também é traduzir decisões técnicas e deixar o processo compreensível.</p>
-          <p><strong>Você não precisa entender de tecnologia para fazer um bom investimento.</strong> Precisa entender o que está sendo construído, por quê e como acompanhar.</p>
+
+        <div class="study-panels" data-study-panels>
+          <article id="study-arquitetura" class="study-panel study-architecture" role="tabpanel" aria-labelledby="tab-arquitetura" data-study-panel="arquitetura">
+            <div class="study-media"><img data-architecture-image src="/images/patio-1280.webp" srcset="/images/patio-640.webp 640w, /images/patio-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 58vw" width="1280" height="844" loading="lazy" decoding="async" alt="Fachada de casa contemporânea integrada ao jardim"></div>
+            <div class="study-copy"><p class="study-type">Estudo de interface: arquitetura</p><h3 data-architecture-title>Casa Pátio</h3><p data-architecture-description>Uma composição guiada pela imagem apresenta o projeto antes de pedir um contato.</p><div class="study-options" aria-label="Escolha um projeto"><button type="button" class="is-active" aria-pressed="true" data-architecture-project="patio" data-title="Casa Pátio" data-description="Uma composição guiada pela imagem apresenta o projeto antes de pedir um contato." data-alt="Fachada de casa contemporânea integrada ao jardim">Casa Pátio</button><button type="button" aria-pressed="false" data-architecture-project="horizonte" data-title="Casa Horizonte" data-description="Materiais, luz e detalhes construtivos ajudam o visitante a avaliar a linguagem do escritório." data-alt="Sala de jantar contemporânea integrada à cozinha e ao jardim">Casa Horizonte</button></div><p class="study-lesson"><strong>Decisão demonstrada:</strong> desejo visual e contexto antes da ação.</p></div>
+          </article>
+
+          <article id="study-advocacia" class="study-panel study-law" role="tabpanel" aria-labelledby="tab-advocacia" data-study-panel="advocacia">
+            <div class="study-copy"><p class="study-type">Estudo de interface: advocacia</p><h3 data-law-title>O que analisar antes de assinar um contrato?</h3><p data-law-description>Objeto, prazos, responsabilidades e condições de saída merecem uma leitura contextual. A página explica quando faz sentido buscar uma análise profissional.</p><div class="study-options" aria-label="Escolha uma dúvida"><button type="button" class="is-active" aria-pressed="true" data-law-question="contrato" data-title="O que analisar antes de assinar um contrato?" data-description="Objeto, prazos, responsabilidades e condições de saída merecem uma leitura contextual. A página explica quando faz sentido buscar uma análise profissional.">Contrato</button><button type="button" aria-pressed="false" data-law-question="trabalho" data-title="Como organizar uma dúvida trabalhista?" data-description="Documentos, datas e uma descrição objetiva do ocorrido ajudam a estruturar a primeira conversa, sem transformar o site em promessa de resultado.">Relação de trabalho</button><button type="button" aria-pressed="false" data-law-question="familia" data-title="Como reduzir incerteza em questões de família?" data-description="Uma abordagem acolhedora apresenta o processo e os próximos passos com clareza, sem exposição desnecessária de informações pessoais.">Família</button></div><p class="study-lesson"><strong>Decisão demonstrada:</strong> resposta útil antes da qualificação.</p></div>
+            <div class="study-media"><img src="/images/advocacia-1280.webp" srcset="/images/advocacia-640.webp 640w, /images/advocacia-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 42vw" width="1280" height="844" loading="lazy" decoding="async" alt="Pessoa assinando um documento sobre uma mesa"></div>
+          </article>
+
+          <article id="study-fitness" class="study-panel study-fitness" role="tabpanel" aria-labelledby="tab-fitness" data-study-panel="fitness">
+            <div class="study-media"><img src="/images/fitness-1280.webp" srcset="/images/fitness-640.webp 640w, /images/fitness-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 55vw" width="1280" height="844" loading="lazy" decoding="async" alt="Área de musculação com equipamentos organizados"></div>
+            <div class="study-copy"><p class="study-type">Estudo de interface: fitness</p><h3 data-fitness-title>Comece pelo objetivo, não pelo plano.</h3><p data-fitness-description>Para criar um hábito sustentável, a jornada começa com rotina, preferências e ponto de partida.</p><div class="study-options" aria-label="Escolha um objetivo"><button type="button" class="is-active" aria-pressed="true" data-fitness-goal="habito" data-title="Comece pelo objetivo, não pelo plano." data-description="Para criar um hábito sustentável, a jornada começa com rotina, preferências e ponto de partida.">Criar hábito</button><button type="button" aria-pressed="false" data-fitness-goal="forca" data-title="Força com progresso compreensível." data-description="A proposta apresenta acompanhamento, evolução e critérios claros para quem quer treinar força com consistência.">Ganhar força</button><button type="button" aria-pressed="false" data-fitness-goal="condicionamento" data-title="Condicionamento sem fórmula pronta." data-description="O conteúdo explica como frequência, nível atual e recuperação orientam uma recomendação responsável.">Condicionamento</button></div><p class="study-lesson"><strong>Decisão demonstrada:</strong> a escolha começa pelo contexto da pessoa.</p></div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="sistema" class="section system-section" aria-labelledby="system-title">
       <div class="shell">
-        <div class="section-heading">
-          <p class="kicker">Da descoberta ao aprendizado</p>
-          <h2 id="system-title">Um site que vende melhor funciona como um sistema.</h2>
-          <p>Antes de entrar em contato, uma pessoa passa por perguntas simples. O site precisa ajudar em cada uma delas.</p>
+        <div class="section-heading"><h2 id="system-title">Abra uma página. Veja as decisões que ela esconde.</h2><p>Um site comercial funciona como um sistema. Toque nas marcações para examinar como cada escolha participa da jornada.</p></div>
+        <div class="xray-lab" data-xray-lab>
+          <div class="xray-stage">
+            <div class="xray-browser"><div class="browser-bar"><strong>Studio Norte</strong><span>Raio-X do projeto demonstrativo</span></div><div class="xray-page"><div class="demo-nav"><strong>Studio Norte</strong><span>Ver projetos</span></div><div class="xray-page__hero"><p class="demo-overline">Arquitetura residencial</p><p class="after-title">Espaços que mudam a forma de viver.</p><img src="/images/patio-1280.webp" srcset="/images/patio-640.webp 640w, /images/patio-1280.webp 1280w" sizes="(max-width: 800px) 90vw, 55vw" width="1280" height="844" loading="lazy" decoding="async" alt="Fachada de casa contemporânea integrada ao jardim"></div><span class="demo-button">Conversar sobre seu projeto</span></div></div>
+            <div class="xray-markers enhanced-only" aria-label="Decisões na página"><button type="button" class="xray-marker xray-marker--strategy is-active" data-xray-select="strategy" aria-pressed="true" aria-label="Examinar estratégia">+</button><button type="button" class="xray-marker xray-marker--message" data-xray-select="message" aria-pressed="false" aria-label="Examinar mensagem">+</button><button type="button" class="xray-marker xray-marker--experience" data-xray-select="experience" aria-pressed="false" aria-label="Examinar experiência">+</button><button type="button" class="xray-marker xray-marker--visibility" data-xray-select="visibility" aria-pressed="false" aria-label="Examinar visibilidade">+</button><button type="button" class="xray-marker xray-marker--measurement" data-xray-select="measurement" aria-pressed="false" aria-label="Examinar medição">+</button></div>
+          </div>
+          <div class="xray-panels">
+            <article data-xray-panel="strategy" class="is-active"><p class="xray-label">Estratégia</p><h3>Começa pela decisão que a página precisa apoiar.</h3><p>Público, oferta, objeções e ação esperada orientam a composição antes das escolhas visuais.</p></article>
+            <article data-xray-panel="message"><p class="xray-label">Mensagem</p><h3>Uma proposta específica reduz interpretação.</h3><p>O título informa o tipo de trabalho e o valor percebido. O conteúdo responde perguntas reais, sem encher a página com adjetivos.</p></article>
+            <article data-xray-panel="experience"><p class="xray-label">Experiência</p><h3>Imagem, leitura e ação formam uma sequência.</h3><p>A hierarquia permite entender, explorar e agir em qualquer dispositivo. Teclado, contraste e movimento reduzido fazem parte da experiência.</p></article>
+            <article data-xray-panel="visibility"><p class="xray-label">Visibilidade</p><h3>O conteúdo precisa ser encontrado e interpretado.</h3><p>SEO organiza a descoberta. AEO estrutura respostas. GEO reforça entidade e contexto citável. Nenhum deles garante posição ou citação.</p></article>
+            <article data-xray-panel="measurement"><p class="xray-label">Medição e evolução</p><h3>O lançamento cria uma base para aprender.</h3><p>Eventos ligados ao funil e contexto comercial ajudam a formular hipóteses. Cliques não revelam pensamentos; dados orientam perguntas.</p></article>
+          </div>
         </div>
-        <ol class="system-flow">
-          <li><span>1</span><h3>“Encontrei o que procurava?”</h3><strong>Ser encontrado</strong><p>Conteúdo alinhado à intenção de busca, estrutura técnica rastreável e páginas que respondem a necessidades reais.</p></li>
-          <li><span>2</span><h3>“Entendi o que essa empresa faz?”</h3><strong>Ser compreendido</strong><p>Mensagem direta, hierarquia visual e navegação que reduzem esforço em vez de exigir interpretação.</p></li>
-          <li><span>3</span><h3>“Posso confiar?”</h3><strong>Construir confiança</strong><p>Processo, evidências, autoria e condições claras — sem exageros ou promessas impossíveis.</p></li>
-          <li><span>4</span><h3>“Sei o que fazer agora?”</h3><strong>Facilitar a ação</strong><p>CTAs específicos, formulários proporcionais e próximos passos explícitos em qualquer dispositivo.</p></li>
-          <li><span>5</span><h3>“O que podemos melhorar?”</h3><strong>Continuar aprendendo</strong><p>Dados de uso, feedback comercial e ciclos de refinamento para orientar novas decisões.</p></li>
-        </ol>
-        <p class="section-closing">Design não é uma camada separada desse processo. É o meio que conecta tudo.</p>
       </div>
     </section>
 
-    <section id="incluido" class="section service-layers" aria-labelledby="layers-title">
+    <section id="incluido" class="section included" aria-labelledby="included-title">
       <div class="shell">
-        <div class="section-heading section-heading--split">
-          <h2 id="layers-title">O que existe por trás de uma página que parece simples.</h2>
-          <p>Cada camada tem uma função. Nenhuma entra no projeto apenas para compor uma lista de serviços.</p>
+        <div class="section-heading"><h2 id="included-title">O que você recebe, em vez de uma lista de promessas.</h2><p>Abra os artefatos para examinar o tipo de material que torna escopo, decisões e próximos passos compreensíveis.</p></div>
+        <div class="artifact-grid">
+          <article class="artifact artifact--strategy"><div class="artifact-preview strategy-map" aria-hidden="true"><span>Público</span><span>Oferta</span><span>Objeções</span><strong>Próxima ação</strong></div><h3>Estratégia e conteúdo</h3><p>Direção de mensagem, jornada e intenção de busca.</p><button class="button button--ghost button--small enhanced-only" type="button" data-artifact="artifact-strategy">Abrir exemplo</button></article>
+          <article class="artifact artifact--wireframe"><div class="artifact-preview wireframe-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3>UX, UI e design system</h3><p>Estrutura, protótipo e regras visuais reutilizáveis.</p><button class="button button--ghost button--small enhanced-only" type="button" data-artifact="artifact-wireframe">Abrir exemplo</button></article>
+          <article class="artifact artifact--tokens"><div class="artifact-preview token-preview" aria-hidden="true"><b>Aa</b><span></span><span></span><span></span><span></span></div><h3>Visibilidade e base técnica</h3><p>SEO, AEO, GEO, performance e acessibilidade.</p><button class="button button--ghost button--small enhanced-only" type="button" data-artifact="artifact-technical">Abrir exemplo</button></article>
+          <article class="artifact artifact--measurement"><div class="artifact-preview measurement-preview" aria-hidden="true"><span>Ação</span><i></i><span>Pergunta</span><i></i><strong>Decisão</strong></div><h3>Medição e evolução</h3><p>Eventos essenciais, critérios e registro de aprendizado.</p><button class="button button--ghost button--small enhanced-only" type="button" data-artifact="artifact-measurement">Abrir exemplo</button></article>
         </div>
-        <div class="service-list">
-          <article><h3>Estratégia e mensagem</h3><p>Antes de escolher cores e componentes, definimos público, oferta, objeções, intenção de busca e ação esperada. A página nasce de uma decisão comercial, não de um template.</p></article>
-          <article><h3>UX, UI e conteúdo</h3><p>Organizamos informação, texto e interação para que a pessoa encontre respostas com clareza. Mobile e desktop recebem composições próprias, mantendo a mesma proposta.</p></article>
-          <article><h3>Performance e acessibilidade</h3><p>Construímos para carregar rápido, responder bem e funcionar com teclado, leitores de tela e preferências de movimento reduzido. Uma experiência impressionante precisa continuar utilizável.</p></article>
-          <article><h3>SEO, AEO e GEO</h3><p><strong>SEO</strong> ajuda o site a ser rastreado e apresentado em buscas. <strong>AEO</strong> organiza respostas para dúvidas específicas. <strong>GEO</strong> fortalece entidade, contexto e conteúdo citável para mecanismos generativos.</p><p>Nenhum deles garante posição ou citação. O trabalho aumenta qualidade, clareza e capacidade de descoberta.</p></article>
-          <article><h3>Analytics e mapas de calor</h3><p>Definimos eventos ligados ao funil e usamos padrões agregados de navegação para formular perguntas. Coleta e fornecedores dependem de finalidade, consentimento aplicável e minimização de dados.</p></article>
-          <article><h3>Evolução contínua</h3><p>Transformamos observações em hipóteses, prioridades e melhorias documentadas. Nem toda mudança exige teste A/B; nem toda métrica merece virar objetivo.</p></article>
-        </div>
+
+        <div class="engagement-modes"><article><p class="mode-label">Construção</p><h3>Projeto inicial</h3><p>Diagnóstico, arquitetura, copy, design, desenvolvimento, base de visibilidade, eventos essenciais, testes e documentação.</p></article><article><p class="mode-label">Ciclo contínuo</p><h3>Acompanhamento mensal</h3><p>Leitura de dados, backlog priorizado, evolução de conteúdo e UX, oportunidades orgânicas e registro das decisões.</p></article></div>
+        <div class="decision-strip" aria-label="Três decisões antes de contratar"><article><span>01 · Escopo</span><h3>O que entra e o que fica fora.</h3><p>Páginas, integrações, conteúdo, responsabilidades e exclusões definidos antes da aprovação.</p></article><article><span>02 · Preço</span><h3>Total e recorrência por escrito.</h3><p>Você recebe o valor do projeto, eventuais custos de ferramentas e as condições de pagamento.</p></article><article><span>03 · Depois</span><h3>Propriedade e continuidade claras.</h3><p>Código, acessos, documentação e medição ficam com você. A evolução é uma escolha, não uma dependência.</p></article></div>
+        <p class="commercial-note"><strong>Nem todo site precisa de um plano mensal.</strong> O projeto inicial pode ser suficiente. Manutenção operacional, otimização comercial e acompanhamento têm escopos distintos. Valores, inclusões, exclusões e condições são apresentados por escrito antes do início.</p>
       </div>
+      <dialog id="artifact-dialog" class="artifact-dialog" aria-labelledby="artifact-dialog-title"><button class="dialog-close" type="button" data-dialog-close aria-label="Fechar exemplo">Fechar</button><div id="artifact-dialog-content"></div></dialog>
+      <template id="artifact-strategy"><p class="xray-label">Exemplo de artefato</p><h3 id="artifact-dialog-title">Mapa de mensagem e decisão</h3><dl class="artifact-definition"><div><dt>Público</dt><dd>Quem precisa reconhecer seu momento e sua necessidade na página.</dd></div><div><dt>Oferta</dt><dd>O que a empresa entrega, para quem e com quais limites.</dd></div><div><dt>Objeções</dt><dd>Dúvidas que precisam de resposta antes da ação.</dd></div><div><dt>Ação</dt><dd>O próximo passo e o que acontece depois dele.</dd></div></dl></template>
+      <template id="artifact-wireframe"><p class="xray-label">Exemplo de artefato</p><h3 id="artifact-dialog-title">Wireframe com intenção</h3><ol class="artifact-list"><li><strong>Reconhecimento:</strong> a pessoa confirma que chegou ao lugar certo.</li><li><strong>Compreensão:</strong> oferta, contexto e diferenciação ficam claros.</li><li><strong>Confiança:</strong> processo e evidências reduzem incerteza.</li><li><strong>Ação:</strong> o CTA explica o próximo passo.</li></ol><p>O desenho visual começa depois que a função de cada bloco está explícita.</p></template>
+      <template id="artifact-technical"><p class="xray-label">Exemplo de artefato</p><h3 id="artifact-dialog-title">Base técnica verificável</h3><ul class="artifact-list"><li>HTML semântico, metadados, canonical, sitemap e dados estruturados.</li><li>Conteúdo rastreável e respostas visíveis para perguntas específicas.</li><li>Entidade, autoria, referências e limites das afirmações.</li><li>Imagens responsivas, navegação por teclado e movimento reduzido.</li><li>Verificação de LCP, INP e CLS no contexto real do projeto.</li></ul></template>
+      <template id="artifact-measurement"><p class="xray-label">Exemplo de artefato</p><h3 id="artifact-dialog-title">Plano de medição e aprendizado</h3><dl class="artifact-definition"><div><dt>Ação</dt><dd>Início e conclusão do diagnóstico, escolha de contato e envio.</dd></div><div><dt>Pergunta</dt><dd>Onde o visitante encontra dificuldade e o que precisamos entender.</dd></div><div><dt>Contexto</dt><dd>Conversas e retorno comercial complementam os eventos.</dd></div><div><dt>Decisão</dt><dd>Uma hipótese documentada, com prioridade e critério de avaliação.</dd></div></dl></template>
     </section>
 
-    <section class="section measurement" aria-labelledby="measurement-title">
-      <div class="shell measurement__grid">
-        <div>
-          <p class="kicker">Medição com contexto</p>
-          <h2 id="measurement-title">Sem medição, melhoria vira achismo.</h2>
-          <p class="measurement__lead">Analytics mostra o quê. Mapas de calor ajudam a ver onde. Conversas ajudam a entender por quê.</p>
-          <div class="measurement__note"><strong>Um mapa de calor não lê pensamentos.</strong><p>Um clique não explica intenção. Dados ajudam a formular hipóteses; decisões exigem contexto.</p></div>
-        </div>
-        <div class="measurement__definitions">
-          <article><h3>Analytics</h3><p>Mostra origens, páginas, ações e conversões. Responde, por exemplo: quantas pessoas iniciaram e concluíram o diagnóstico?</p></article>
-          <article><h3>Mapas de calor</h3><p>Reúnem padrões de clique, toque e movimento em uma amostra. Ajudam a identificar áreas ignoradas ou interações inesperadas.</p></article>
-          <article><h3>Contexto humano</h3><p>Conversas, testes e retorno comercial explicam dúvidas e expectativas que números não captam sozinhos.</p></article>
-          <p class="report-question"><span>Pergunta que orienta cada relatório</span><strong>O que aprendemos e o que faremos com esse aprendizado?</strong></p>
-        </div>
-      </div>
-    </section>
 
-    <section class="section offer" aria-labelledby="offer-title">
+    <section id="processo" class="section process" aria-labelledby="process-title">
       <div class="shell">
-        <div class="section-heading section-heading--split">
-          <h2 id="offer-title">O lançamento entrega a base. O uso real mostra o próximo passo.</h2>
-          <p>Um projeto pode ter começo e entrega definidos. O que não existe é um site pronto para sempre: mercado, concorrência, tecnologia e comportamento mudam.</p>
-        </div>
-        <p class="offer__statement">O problema não é pagar uma vez. É acreditar que publicar é o mesmo que continuar gerando resultado.</p>
-        <div class="offer__grid">
-          <article><p class="offer__label">Construção</p><h3>Projeto inicial</h3><p>Para construir ou reconstruir uma base consistente.</p><ul><li>Diagnóstico e direção estratégica.</li><li>Arquitetura de informação e jornada.</li><li>Copy, UX, UI e design system.</li><li>Desenvolvimento responsivo e acessível.</li><li>SEO técnico e estrutura para conteúdo.</li><li>Configuração dos eventos essenciais de analytics.</li><li>Testes, lançamento e documentação.</li></ul></article>
-          <article><p class="offer__label">Ciclo contínuo</p><h3>Acompanhamento mensal</h3><p>Para quem quer aprender e melhorar continuamente.</p><ul><li>Leitura de dados e comportamento.</li><li>Backlog priorizado de melhorias.</li><li>Evolução de conteúdo, copy e UX.</li><li>Novas oportunidades de SEO, AEO e GEO.</li><li>Melhorias técnicas e de performance.</li><li>Registro de decisões e próximos passos.</li></ul></article>
-        </div>
-        <div class="maintenance"><h3>Manutenção operacional</h3><p>Manutenção cobre itens como atualizações, segurança, backups e correção de falhas, conforme a infraestrutura. Não é sinônimo de otimização comercial. A proposta informa separadamente se ela está incluída, por quanto tempo e com qual cobertura; nenhum plantão ou suporte contínuo deve ser presumido.</p></div>
-        <div class="commercial-notes"><p><strong>Nem todo site precisa de um plano mensal.</strong> O projeto inicial pode ser suficiente para alguns cenários. O acompanhamento faz sentido quando você quer medir, aprender e melhorar continuamente — com escopo, entregas e condições de saída definidos.</p><p><strong>Condições comerciais:</strong> o investimento depende de escopo, conteúdo, integrações e nível de acompanhamento. Antes de começar, você recebe valores, inclusões, exclusões e condições por escrito.</p></div>
-      </div>
-    </section>
-
-    <section class="section learning" aria-labelledby="learning-title">
-      <div class="shell">
-        <div class="section-heading section-heading--split"><h2 id="learning-title">Como um dado pode virar uma decisão.</h2><p class="example-label">Exemplo ilustrativo — não é resultado de cliente.</p></div>
-        <ol class="learning__steps">
-          <li><h3>Observação</h3><p>Muitas pessoas iniciam um diagnóstico, mas poucas chegam à revisão final.</p></li>
-          <li><h3>Hipótese</h3><p>O formulário pode estar pedindo informação cedo demais ou deixando o próximo passo incerto.</p></li>
-          <li><h3>Mudança proposta</h3><p>Reduzir os campos iniciais, explicar por que cada pergunta é necessária e permitir revisar as respostas antes do envio.</p></li>
-          <li><h3>Validação</h3><p>Observar conclusão, contatos estabelecidos e qualidade dos leads — não apenas aumento de envios.</p></li>
-        </ol>
-        <p class="section-closing">O objetivo não é mudar uma página todo mês. É saber por que uma mudança merece acontecer.</p>
-      </div>
-    </section>
-
-    <section class="section process" aria-labelledby="process-title">
-      <div class="shell">
-        <div class="section-heading"><p class="kicker">Método aberto</p><h2 id="process-title">Sem caixa-preta. Você entende as decisões sem precisar virar especialista.</h2></div>
+        <div class="section-heading"><h2 id="process-title">Um processo aberto, da primeira conversa ao próximo aprendizado.</h2><p>Você entende as decisões sem precisar virar especialista. Escopo, acessos, propriedade e condições ficam por escrito.</p></div>
         <ol class="process__timeline">
-          <li><span>1</span><div><h3>Conversa e diagnóstico</h3><p>Entendemos negócio, público, oferta, momento atual e objetivo. Se o site não for a prioridade, isso também precisa ficar claro.</p></div></li>
-          <li><span>2</span><div><h3>Direção</h3><p>Organizamos escopo, narrativa, conteúdo e critérios de sucesso. Você revisa a direção antes da construção.</p></div></li>
-          <li><span>3</span><div><h3>Design e desenvolvimento</h3><p>Criamos a experiência, apresentamos decisões e construímos a página com responsividade, acessibilidade e performance como requisitos.</p></div></li>
-          <li><span>4</span><div><h3>Verificação e lançamento</h3><p>Testamos conteúdo, navegação, formulários, eventos, metadados e comportamento em diferentes contextos antes de publicar.</p></div></li>
-          <li><span>5</span><div><h3>Aprendizado</h3><p>Quando houver acompanhamento, analisamos o uso real e priorizamos o que fazer depois — sem alterações automáticas ou relatórios decorativos.</p></div></li>
+          <li><span>1</span><div><h3>Conversa</h3><p>Negócio, público, oferta, momento atual e objetivo.</p></div></li>
+          <li><span>2</span><div><h3>Direção</h3><p>Escopo, narrativa, conteúdo e critérios de sucesso.</p></div></li>
+          <li><span>3</span><div><h3>Construção</h3><p>UX, UI, copy e desenvolvimento com responsividade.</p></div></li>
+          <li><span>4</span><div><h3>Verificação</h3><p>Conteúdo, navegação, formulários, eventos e metadados.</p></div></li>
+          <li><span>5</span><div><h3>Aprendizado</h3><p>Uso real, contexto comercial e próximos passos priorizados.</p></div></li>
         </ol>
-        <div class="process__bottom">
-          <div class="commitments"><h3>Compromissos de comunicação</h3><ul><li>Você sabe quem está conduzindo o projeto.</li><li>Você revisa escopo e condições antes de contratar.</li><li>Você entende o que foi entregue e o que ainda precisa de atenção.</li><li>Propriedade, acessos e saída são definidos por escrito.</li></ul></div>
-          <aside class="person" aria-label="Responsável pelo projeto">
-            <div class="person__monogram" aria-hidden="true">KL</div>
-            <div><p class="person__role">Quem conduz o projeto</p><h3>Kauã Lima</h3><p>Desenvolvedor web fullstack, da Lima WebVision. Você fala com quem participa das decisões e acompanha o trabalho — não com uma camada anônima de atendimento.</p><a class="text-link" href="https://www.linkedin.com/in/kau%C3%A3-lima-ba80912bb/" target="_blank" rel="noopener noreferrer">Ver perfil público no LinkedIn<span class="sr-only"> de Kauã Lima (nova aba)</span></a></div>
-          </aside>
-        </div>
+
+        <div class="decision-lab"><div class="decision-heading"><h3>Como uma ação pode virar uma decisão</h3><p>Exemplo ilustrativo, sem dados de desempenho. Abra cada etapa.</p></div><ol class="decision-steps">
+          <li><details name="decision" open><summary><span>1</span>Ação</summary><p>Uma pessoa escolhe iniciar o diagnóstico. A ação é definida no plano de medição.</p></details></li>
+          <li><details name="decision"><summary><span>2</span>Evento</summary><p>O início é registrado sem coletar mais dados do que a finalidade exige.</p></details></li>
+          <li><details name="decision"><summary><span>3</span>Pergunta</summary><p>Onde o visitante encontra dificuldade e o que precisamos compreender?</p></details></li>
+          <li><details name="decision"><summary><span>4</span>Hipótese</summary><p>A próxima etapa pode estar incerta ou pedir informação cedo demais.</p></details></li>
+          <li><details name="decision"><summary><span>5</span>Decisão</summary><p>Revisar a sequência e observar conclusão e qualidade dos contatos, não apenas volume.</p></details></li>
+        </ol></div>
+
+        <aside class="person" aria-label="Responsável pelo projeto"><div class="person__monogram" aria-hidden="true">KL</div><div><p class="person__role">Quem conduz o projeto</p><h3>Kauã Lima</h3><p>Desenvolvedor web fullstack, da Lima WebVision. Você fala com quem participa das decisões e acompanha o trabalho, não com uma camada anônima de atendimento.</p><a class="text-link" href="https://www.linkedin.com/in/kau%C3%A3-lima-ba80912bb/" target="_blank" rel="noopener noreferrer">Ver perfil público no LinkedIn<span class="sr-only"> de Kauã Lima (nova aba)</span></a></div></aside>
       </div>
     </section>
 
@@ -208,7 +188,7 @@
           <h2 id="diagnostic-title">Qual é o próximo passo para o seu site?</h2>
           <p>Responda algumas perguntas sobre seu momento. No final, você verá uma orientação inicial e poderá decidir se quer conversar com a gente.</p>
           <p class="diagnostic__disclaimer">Não é uma auditoria técnica automática. É uma forma de organizar seu contexto antes da conversa.</p>
-          <button id="diagnostic-start" class="button button--lime enhanced-only" type="button">Montar meu próximo passo</button>
+          <button id="diagnostic-start" class="button button--light enhanced-only" type="button">Montar meu próximo passo</button>
           <a class="text-link text-link--light" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3.%20Quero%20conversar%20sobre%20meu%20projeto." target="_blank" rel="noopener noreferrer" data-whatsapp data-entry="diagnostic_direct">Prefiro conversar diretamente<span class="sr-only"> pelo WhatsApp (nova aba)</span></a>
           <noscript><p>Organize seu contexto e converse com a gente. Responda o formulário linear abaixo.</p></noscript>
         </div>
@@ -221,7 +201,7 @@
           </div>
           <div class="diagnostic__progress enhanced-only" aria-label="Progresso do diagnóstico"><span id="progress-label">Pergunta 1 de 5</span><progress id="diagnostic-progress" max="5" value="1">1 de 5</progress></div>
           <form id="diagnostic-form" action="https://formsubmit.co/limawebvision@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="Novo diagnóstico — Lima WebVision">
+            <input type="hidden" name="_subject" value="Novo diagnóstico - Lima WebVision">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="true">
             <input type="hidden" name="_next" value="https://klimadev.github.io/obrigado/">
@@ -317,21 +297,21 @@
       <div class="shell">
         <div class="section-heading"><p class="kicker">Antes de decidir</p><h2 id="faq-title">Dúvidas que merecem respostas diretas.</h2></div>
         <div class="faq__grid">
-          <details open><summary>Vocês trabalham só com sites novos?</summary><p>Não. Também avaliamos sites existentes para definir se faz mais sentido ajustar, reformular ou reconstruir. A recomendação depende da base atual, do objetivo e do custo de cada caminho.</p></details>
-          <details open><summary>Quanto custa um site?</summary><p>O valor depende de escopo, quantidade de páginas, conteúdo, integrações e acompanhamento. Antes de contratar, você recebe o total e as condições por escrito, incluindo o que fica de fora e eventuais custos de ferramentas.</p></details>
-          <details open><summary>Preciso contratar o acompanhamento mensal?</summary><p>Não necessariamente. Um projeto inicial pode ser suficiente para escopos estáveis ou equipes que já conseguem evoluir o site. O acompanhamento é útil quando você quer aprender com dados e manter um ciclo de melhorias.</p></details>
-          <details open><summary>Um site vendido por valor único é um engano?</summary><p>Não. Pagamento único pode ser legítimo para um escopo definido. O problema é prometer que uma página continuará produzindo o mesmo resultado para sempre sem atualização, mensuração ou cuidado.</p></details>
-          <details open><summary>SEO, AEO e GEO garantem aparecer no Google e nas respostas de IA?</summary><p>Não. Eles melhoram estrutura, conteúdo, entidade e capacidade de descoberta, mas nenhum fornecedor sério pode garantir posição, citação ou tráfego.</p></details>
-          <details open><summary>Analytics e mapas de calor mostram o que o cliente está pensando?</summary><p>Não. Analytics registra ações e mapas de calor mostram padrões agregados de interação. Eles ajudam a formular hipóteses; motivações precisam ser investigadas com contexto e pesquisa.</p></details>
-          <details open><summary>Preciso ter todos os textos prontos?</summary><p>Não. A direção de conteúdo faz parte do processo. Informações reais sobre negócio, clientes, serviços e resultados continuam essenciais para construir uma mensagem específica.</p></details>
-          <details open><summary>Em quanto tempo meu site ficará pronto?</summary><p>O prazo depende do escopo, das revisões, dos conteúdos e das integrações. O cronograma e as responsabilidades de cada parte são apresentados antes do início.</p></details>
-          <details open><summary>O que acontece quando eu clico no CTA?</summary><p>Você poderá responder algumas perguntas sobre seu momento e escolher como prefere conversar. Nenhuma cobrança ou contratação acontece nessa etapa.</p></details>
+          <details><summary>Vocês trabalham só com sites novos?</summary><p>Não. Também avaliamos sites existentes para definir se faz mais sentido ajustar, reformular ou reconstruir. A recomendação depende da base atual, do objetivo e do custo de cada caminho.</p></details>
+          <details><summary>Quanto custa um site?</summary><p>O valor depende de escopo, quantidade de páginas, conteúdo, integrações e acompanhamento. Antes de contratar, você recebe o total e as condições por escrito, incluindo o que fica de fora e eventuais custos de ferramentas.</p></details>
+          <details><summary>Preciso contratar o acompanhamento mensal?</summary><p>Não necessariamente. Um projeto inicial pode ser suficiente para escopos estáveis ou equipes que já conseguem evoluir o site. O acompanhamento é útil quando você quer aprender com dados e manter um ciclo de melhorias.</p></details>
+          <details><summary>Um site vendido por valor único é um engano?</summary><p>Não. Pagamento único pode ser legítimo para um escopo definido. O problema é prometer que uma página continuará produzindo o mesmo resultado para sempre sem atualização, mensuração ou cuidado.</p></details>
+          <details><summary>SEO, AEO e GEO garantem aparecer no Google e nas respostas de IA?</summary><p>Não. Eles melhoram estrutura, conteúdo, entidade e capacidade de descoberta, mas nenhum fornecedor sério pode garantir posição, citação ou tráfego.</p></details>
+          <details><summary>Analytics e mapas de calor mostram o que o cliente está pensando?</summary><p>Não. Analytics registra ações e mapas de calor mostram padrões agregados de interação. Eles ajudam a formular hipóteses; motivações precisam ser investigadas com contexto e pesquisa.</p></details>
+          <details><summary>Preciso ter todos os textos prontos?</summary><p>Não. A direção de conteúdo faz parte do processo. Informações reais sobre negócio, clientes, serviços e resultados continuam essenciais para construir uma mensagem específica.</p></details>
+          <details><summary>Em quanto tempo meu site ficará pronto?</summary><p>O prazo depende do escopo, das revisões, dos conteúdos e das integrações. O cronograma e as responsabilidades de cada parte são apresentados antes do início.</p></details>
+          <details><summary>O que acontece quando eu clico no CTA?</summary><p>Você poderá responder algumas perguntas sobre seu momento e escolher como prefere conversar. Nenhuma cobrança ou contratação acontece nessa etapa.</p></details>
         </div>
       </div>
     </section>
 
     <section id="contato" class="final-cta" aria-labelledby="final-title">
-      <div class="shell final-cta__inner"><h2 id="final-title">Seu próximo site pode começar com uma conversa clara.</h2><div><p>Conte onde você está e o que precisa melhorar. A gente ajuda a transformar isso em um próximo passo objetivo — sem exigir que você fale a linguagem da tecnologia.</p><a class="button button--lime" href="#diagnostico" data-contact-entry="final">Quero conversar sobre meu projeto</a><p class="microcopy">Sem compromisso de contratação. Você revisa escopo, valores e condições antes de decidir.</p></div></div>
+      <div class="shell final-cta__inner"><h2 id="final-title">Seu próximo site pode começar com uma conversa clara.</h2><div><p>Conte onde você está e o que precisa melhorar. A gente ajuda a transformar isso em um próximo passo objetivo - sem exigir que você fale a linguagem da tecnologia.</p><a class="button button--light" href="#diagnostico" data-contact-entry="final">Quero conversar sobre meu projeto</a><p class="microcopy">Sem compromisso de contratação. Você revisa escopo, valores e condições antes de decidir.</p></div></div>
     </section>
   </main>
 

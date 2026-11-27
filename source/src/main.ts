@@ -1,25 +1,7 @@
-export {};
+import { track, deviceClass } from './analytics';
+import { initExperience } from './experience';
 
 document.documentElement.classList.add('js');
-
-declare global {
-  interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
-  }
-}
-
-type AnalyticsProperties = Record<string, string | number | boolean | undefined>;
-
-function track(event: string, properties: AnalyticsProperties = {}) {
-  const payload = { event, ...properties };
-  window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push(payload);
-  window.dispatchEvent(new CustomEvent('limawebvision:analytics', { detail: payload }));
-}
-
-function deviceClass() {
-  return window.matchMedia('(max-width: 800px)').matches ? 'mobile' : 'desktop';
-}
 
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const navigation = document.querySelector<HTMLElement>('#site-nav');
@@ -47,32 +29,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu(true);
 });
 
-const layerButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-layer]'));
-const planes = Array.from(document.querySelectorAll<HTMLElement>('.site-plane'));
-const layerDetail = document.querySelector<HTMLParagraphElement>('#layer-detail');
-let layerInput = 'pointer';
-
-layerButtons.forEach((button) => {
-  button.addEventListener('pointerdown', (event) => {
-    layerInput = event.pointerType === 'touch' ? 'touch' : 'pointer';
-  });
-  button.addEventListener('keydown', () => { layerInput = 'keyboard'; });
-  button.addEventListener('click', () => {
-    const selected = button.dataset.layer ?? '0';
-    layerButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    planes.forEach((plane, index) => plane.classList.toggle('is-active', String(index) === selected));
-    if (layerDetail) {
-      const title = document.createElement('strong');
-      title.textContent = `${button.dataset.title}. `;
-      layerDetail.replaceChildren(title, document.createTextNode(button.dataset.description ?? ''));
-    }
-    track('method_layer_select', { layer_id: selected, input_type: layerInput });
-  });
-});
+initExperience();
 
 const mobileCta = document.querySelector<HTMLAnchorElement>('#mobile-cta');
 const hero = document.querySelector<HTMLElement>('.hero');
@@ -157,8 +114,20 @@ function focusFieldset(fieldset: HTMLFieldSetElement) {
   legend.focus({ preventScroll: true });
 }
 
+function animatePanel(element: HTMLElement) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  element.animate(
+    [
+      { opacity: 0, transform: 'translateY(8px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+  );
+}
+
 function showStep(index: number, moveFocus = true) {
   if (!app || !review || !contactFields || !navigationButtons || !progress) return;
+  const previousStep = currentStep;
   currentStep = Math.max(0, Math.min(index, steps.length - 1));
   app.dataset.started = 'true';
   steps.forEach((step, stepIndex) => step.classList.toggle('is-current', stepIndex === currentStep));
@@ -171,6 +140,7 @@ function showStep(index: number, moveFocus = true) {
   if (backButton) backButton.disabled = currentStep === 0;
   if (nextButton) nextButton.textContent = currentStep === steps.length - 1 ? 'Ver minha orientação' : 'Continuar';
   if (stepError) stepError.hidden = true;
+  if (moveFocus && previousStep !== currentStep) animatePanel(steps[currentStep]);
   if (moveFocus) focusFieldset(steps[currentStep]);
 }
 
@@ -196,6 +166,7 @@ function showReview(moveFocus = true) {
   contactFields.classList.remove('is-visible');
   app.dataset.started = 'true';
   review.hidden = false;
+  animatePanel(review);
   reviewList.replaceChildren();
   const summary: string[] = [];
   answerNames.forEach((name, index) => {
@@ -262,6 +233,7 @@ document.querySelector('#show-contact')?.addEventListener('click', () => {
   if (!review || !contactFields) return;
   review.hidden = true;
   contactFields.classList.add('is-visible');
+  animatePanel(contactFields);
   contactFields.querySelector<HTMLInputElement>('input')?.focus();
 });
 
@@ -355,7 +327,10 @@ form?.addEventListener('submit', async (event) => {
     const confirmation = document.querySelector<HTMLElement>('#diagnostic-confirmation');
     const channel = document.querySelector<HTMLElement>('#confirmation-channel');
     if (channel) channel.textContent = selectedInput('canal_retorno')?.value === 'email' ? 'e-mail informado' : 'WhatsApp informado';
-    if (confirmation) confirmation.hidden = false;
+    if (confirmation) {
+      confirmation.hidden = false;
+      animatePanel(confirmation);
+    }
     document.querySelector<HTMLElement>('#confirmation-title')?.focus({ preventScroll: true });
   } catch (error) {
     track('form_error', { error_class: error instanceof TypeError ? 'network' : 'endpoint', form_id: 'diagnostic' });
