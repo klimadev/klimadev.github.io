@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1510" role="img" aria-labelledby="title desc">
+  <title id="title">Wireframe da homepage Lima WebVision em desktop e mobile</title>
+  <desc id="desc">Comparação estrutural das doze seções. Desktop usa composições paralelas e comparativas; mobile usa fluxo linear e controles por toque.</desc>
+  <defs>
+    <style>
+      .frame,.box,.mini,.button{fill:var(--surface,none);stroke:var(--border,currentColor);stroke-width:1.2;rx:10}
+      .frame{fill:none;stroke-width:1.5;rx:16}
+      .mini{rx:6}
+      .button{rx:14}
+      .guide{fill:none;stroke:var(--muted,currentColor);stroke-width:1;stroke-dasharray:4 4}
+      .flow{fill:none;stroke:var(--muted,currentColor);stroke-width:1.4}
+      text{fill:currentColor;font-family:system-ui,sans-serif;font-size:13px}
+      .title{font-size:22px;font-weight:700}
+      .subtitle{font-size:14px;fill:var(--muted,currentColor)}
+      .section{font-size:14px;font-weight:650}
+      .small{font-size:11px;fill:var(--muted,currentColor)}
+      .label{font-size:12px;font-weight:600}
+      .cta{font-size:11px;font-weight:650}
+    </style>
+  </defs>
+
+  <text x="30" y="30" class="title">Homepage — arquitetura responsiva</text>
+  <text x="30" y="50" class="subtitle">Wireframe estrutural · copy e comportamento detalhados no documento anotado</text>
+  <text x="40" y="88" class="section">Desktop ≥ 1024 px</text>
+  <text x="700" y="88" class="section">Mobile &lt; 768 px</text>
+
+  <rect x="30" y="105" width="620" height="1360" class="frame"/>
+  <rect x="690" y="105" width="280" height="1360" class="frame"/>
+
+  <!-- Navigation -->
+  <rect x="45" y="120" width="590" height="52" class="box"/>
+  <text x="62" y="151" class="label">LIMA WEBVISION</text>
+  <text x="335" y="151" class="small">Como funciona · Incluído · Dúvidas</text>
+  <rect x="540" y="132" width="78" height="28" class="button"/>
+  <text x="551" y="150" class="cta">CONVERSE</text>
+  <rect x="705" y="120" width="250" height="52" class="box"/>
+  <text x="720" y="151" class="label">LIMA</text>
+  <text x="920" y="151" class="label">MENU</text>
+
+  <!-- Hero -->
+  <rect x="45" y="185" width="590" height="165" class="box"/>
+  <text x="62" y="210" class="small">ESTRATÉGIA, DESIGN, TECNOLOGIA E EVOLUÇÃO</text>
+  <text x="62" y="240" class="section">Seu site precisa fazer mais</text>
+  <text x="62" y="261" class="section">do que estar no ar.</text>
+  <text x="62" y="286" class="small">Proposta e explicação breve</text>
+  <rect x="62" y="304" width="165" height="28" class="button"/>
+  <text x="73" y="322" class="cta">PLANO PARA VENDER</text>
+  <text x="245" y="322" class="small">Ver como funciona</text>
+  <rect x="375" y="205" width="235" height="120" class="mini"/>
+  <text x="390" y="226" class="label">DIAGRAMA EM CAMADAS</text>
+  <text x="390" y="251" class="small">Estratégia · Conteúdo</text>
+  <text x="390" y="271" class="small">Experiência · Visibilidade</text>
+  <text x="390" y="291" class="small">Dados · Evolução</text>
+  <text x="390" y="313" class="small">Selecionável e acessível</text>
+
+  <rect x="705" y="185" width="250" height="165" class="box"/>
+  <text x="720" y="211" class="small">ESTRATÉGIA + TECNOLOGIA</text>
+  <text x="720" y="239" class="section">Seu site precisa</text>
+  <text x="720" y="260" class="section">fazer mais.</text>
+  <rect x="720" y="278" width="150" height="28" class="button"/>
+  <text x="730" y="296" class="cta">PLANO PARA VENDER</text>
+  <text x="720" y="329" class="small">Diagrama vertical após o CTA</text>
+
+  <!-- Recognition -->
+  <rect x="45" y="365" width="590" height="90" class="box"/>
+  <text x="62" y="390" class="section">Talvez você não precise de “mais um site”.</text>
+  <rect x="62" y="405" width="170" height="32" class="mini"/>
+  <rect x="246" y="405" width="170" height="32" class="mini"/>
+  <rect x="430" y="405" width="170" height="32" class="mini"/>
+  <text x="74" y="425" class="small">Explica o valor?</text>
+  <text x="258" y="425" class="small">Facilita a ação?</text>
+  <text x="442" y="425" class="small">Você sabe melhorar?</text>
+  <rect x="705" y="365" width="250" height="90" class="box"/>
+  <text x="720" y="390" class="section">Reconhecimento</text>
+  <text x="720" y="414" class="small">Três perguntas em sequência</text>
+  <text x="720" y="435" class="small">Acolhimento, sem culpa</text>
+
+  <!-- System -->
+  <rect x="45" y="470" width="590" height="110" class="box"/>
+  <text x="62" y="495" class="section">Um site que vende funciona como um sistema</text>
+  <path d="M115 535H550" class="flow"/>
+  <circle cx="100" cy="535" r="18" class="mini"/><circle cx="210" cy="535" r="18" class="mini"/><circle cx="320" cy="535" r="18" class="mini"/><circle cx="430" cy="535" r="18" class="mini"/><circle cx="540" cy="535" r="18" class="mini"/>
+  <text x="91" y="540" class="label">1</text><text x="201" y="540" class="label">2</text><text x="311" y="540" class="label">3</text><text x="421" y="540" class="label">4</text><text x="531" y="540" class="label">5</text>
+  <text x="73" y="570" class="small">Encontrar → Entender → Confiar → Agir → Aprender</text>
+  <rect x="705" y="470" width="250" height="110" class="box"/>
+  <text x="720" y="495" class="section">Sistema comercial</text>
+  <text x="720" y="522" class="small">1 Encontrar</text>
+  <text x="720" y="541" class="small">2 Entender · 3 Confiar</text>
+  <text x="720" y="560" class="small">4 Agir · 5 Aprender</text>
+
+  <!-- Layers -->
+  <rect x="45" y="595" width="590" height="130" class="box"/>
+  <text x="62" y="620" class="section">O que existe por trás da página</text>
+  <rect x="62" y="637" width="170" height="30" class="mini"/><rect x="246" y="637" width="170" height="30" class="mini"/><rect x="430" y="637" width="170" height="30" class="mini"/>
+  <rect x="62" y="678" width="170" height="30" class="mini"/><rect x="246" y="678" width="170" height="30" class="mini"/><rect x="430" y="678" width="170" height="30" class="mini"/>
+  <text x="75" y="657" class="small">Estratégia</text><text x="259" y="657" class="small">UX + conteúdo</text><text x="443" y="657" class="small">Performance</text>
+  <text x="75" y="698" class="small">SEO/AEO/GEO</text><text x="259" y="698" class="small">Analytics</text><text x="443" y="698" class="small">Evolução</text>
+  <rect x="705" y="595" width="250" height="130" class="box"/>
+  <text x="720" y="620" class="section">Seis camadas</text>
+  <text x="720" y="647" class="small">Cards lineares</text>
+  <text x="720" y="670" class="small">Explicações essenciais visíveis</text>
+  <text x="720" y="693" class="small">Sem tooltips obrigatórios</text>
+
+  <!-- Measurement -->
+  <rect x="45" y="740" width="590" height="100" class="box"/>
+  <text x="62" y="765" class="section">Sem medição, melhoria vira achismo</text>
+  <text x="62" y="793" class="small">Analytics: o quê</text><text x="250" y="793" class="small">Heatmaps: onde</text><text x="440" y="793" class="small">Pessoas: por quê</text>
+  <text x="62" y="820" class="small">Dados orientam hipóteses; contexto orienta decisões.</text>
+  <rect x="705" y="740" width="250" height="100" class="box"/>
+  <text x="720" y="765" class="section">Medição</text>
+  <text x="720" y="793" class="small">O quê · Onde · Por quê</text>
+  <text x="720" y="817" class="small">Limites explicados no texto</text>
+
+  <!-- Offer -->
+  <rect x="45" y="855" width="590" height="120" class="box"/>
+  <text x="62" y="880" class="section">Projeto, evolução e manutenção com escopos distintos</text>
+  <rect x="62" y="897" width="255" height="57" class="mini"/>
+  <rect x="345" y="897" width="255" height="57" class="mini"/>
+  <text x="78" y="921" class="label">PROJETO INICIAL</text><text x="361" y="921" class="label">ACOMPANHAMENTO</text>
+  <text x="78" y="943" class="small">Escopo de construção</text><text x="361" y="943" class="small">Ciclo de melhorias</text>
+  <text x="62" y="968" class="small">Manutenção operacional: escopo separado</text>
+  <rect x="705" y="855" width="250" height="120" class="box"/>
+  <text x="720" y="880" class="section">Projeto + evolução + manutenção</text>
+  <rect x="720" y="897" width="215" height="27" class="mini"/>
+  <text x="730" y="915" class="small">Projeto inicial</text>
+  <rect x="720" y="932" width="215" height="27" class="mini"/>
+  <text x="730" y="950" class="small">Acompanhamento</text>
+  <text x="720" y="970" class="small">Manutenção operacional: escopo separado</text>
+
+  <!-- Example -->
+  <rect x="45" y="990" width="590" height="90" class="box"/>
+  <text x="62" y="1015" class="section">Exemplo ilustrativo — não é resultado de cliente</text>
+  <text x="62" y="1045" class="small">Observação → Hipótese → Mudança → Validação</text>
+  <text x="62" y="1066" class="small">Qualidade dos leads, não apenas volume.</text>
+  <rect x="705" y="990" width="250" height="90" class="box"/>
+  <text x="720" y="1015" class="section">Exemplo identificado</text>
+  <text x="720" y="1042" class="small">Quatro etapas verticais</text>
+  <text x="720" y="1064" class="small">Sem métricas fictícias</text>
+
+  <!-- Process -->
+  <rect x="45" y="1095" width="590" height="100" class="box"/>
+  <text x="62" y="1120" class="section">Sem caixa-preta</text>
+  <text x="62" y="1150" class="small">Conversa → Direção → Construção → Lançamento → Aprendizado</text>
+  <text x="62" y="1175" class="small">Responsável identificado, revisões e escopo explícitos.</text>
+  <rect x="705" y="1095" width="250" height="100" class="box"/>
+  <text x="720" y="1120" class="section">Processo</text>
+  <text x="720" y="1148" class="small">Linha do tempo vertical</text>
+  <text x="720" y="1173" class="small">Sem progresso animado</text>
+
+  <!-- Diagnostic -->
+  <rect x="45" y="1210" width="590" height="120" class="box"/>
+  <text x="62" y="1235" class="section">Qual é o próximo passo para seu site?</text>
+  <rect x="62" y="1252" width="295" height="58" class="mini"/>
+  <text x="78" y="1276" class="small">5 perguntas + revisão</text>
+  <text x="78" y="1297" class="small">Contato e recuperação de erro</text>
+  <rect x="380" y="1252" width="220" height="58" class="mini"/>
+  <text x="395" y="1276" class="small">Orientação inicial</text>
+  <text x="395" y="1297" class="small">Sem falso score</text>
+  <rect x="705" y="1210" width="250" height="120" class="box"/>
+  <text x="720" y="1235" class="section">Diagnóstico guiado</text>
+  <text x="720" y="1263" class="small">Uma pergunta por bloco</text>
+  <text x="720" y="1286" class="small">Revisão e edição</text>
+  <text x="720" y="1309" class="small">CTA sem cobrir campos</text>
+
+  <!-- FAQ -->
+  <rect x="45" y="1345" width="590" height="55" class="box"/>
+  <text x="62" y="1378" class="section">Dúvidas · respostas diretas em duas colunas</text>
+  <rect x="705" y="1345" width="250" height="55" class="box"/>
+  <text x="720" y="1378" class="section">FAQ · acordeões nativos</text>
+
+  <!-- Footer CTA -->
+  <rect x="45" y="1415" width="590" height="35" class="box"/>
+  <text x="62" y="1438" class="label">Conversa clara + CTA + rodapé com entidade e privacidade</text>
+  <rect x="705" y="1415" width="250" height="35" class="box"/>
+  <text x="720" y="1438" class="label">CTA final + rodapé</text>
+
+  <text x="30" y="1492" class="small">Sem scrolljacking · conteúdo essencial em HTML · reduced motion equivalente · nenhum dado ou prova fictícios</text>
+</svg>

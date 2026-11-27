@@ -1,0 +1,18 @@
+# Lima WebVision
+
+> A Lima WebVision, empresa do Klimadev, cria e melhora sites para empresas que querem vender melhor. Cada projeto combina estratégia, conteúdo, design, tecnologia, SEO e mensuração. O acompanhamento opcional usa dados reais para priorizar melhorias de conversão e visibilidade.
+
+## Página principal
+
+- [Lima WebVision](https://klimadev.github.io/): proposta, camadas do serviço, método, escopos, diagnóstico guiado e respostas sobre criação e otimização de sites.
+
+## Entidade e contato
+
+- Responsável: Kauã Lima, desenvolvedor web fullstack.
+- E-mail: limawebvision@gmail.com
+- WhatsApp: https://wa.me/555199309404
+- LinkedIn: https://www.linkedin.com/in/kau%C3%A3-lima-ba80912bb/
+
+## Limites das afirmações
+
+SEO, AEO e GEO não garantem posição, tráfego ou citação. Analytics e mapas de calor não revelam pensamentos ou intenções. Projeto inicial, acompanhamento mensal e manutenção operacional têm escopos distintos.
