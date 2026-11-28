@@ -486,20 +486,21 @@ Cada relatório contém URLs para as fontes primárias ou para a pesquisa de UX 
 
 ## 18. Implementação aplicada: do lançamento à evolução
 
-A homepage foi reduzida a uma hero, três cenas de scrolltelling e três blocos objetivos de decisão. A direção **Cobalt Material** permanece, mas as demonstrações manipuláveis foram removidas: o visitante não precisa descobrir como usar a página para compreender a oferta.
+A homepage foi organizada em seis momentos diretos. A direção **Cobalt Material** permanece, mas o scrollytelling e a seção repetida de entregáveis saíram: o visitante controla o ritmo pelo teclado ou clique.
 
 ### Narrativa
 
-1. **Hero:** um bom site não termina quando vai ao ar; começa a trabalhar pelo negócio.
-2. **Criação:** estratégia, conteúdo, estrutura, design e desenvolvimento.
-3. **Descoberta:** SEO para ser encontrado, AEO para ser compreendido e GEO para manter uma presença coerente.
-4. **Continuidade:** publicação verificada, rastreamento, manutenção e melhoria priorizada.
-5. **Decisão:** entregáveis, investimento, recorrência, propriedade e dúvidas com respostas abertas.
+1. **Hero:** a oferta em uma frase, uma representação de página publicada e um contato chegando.
+2. **Processo:** três abas acessíveis — clareza, descoberta e continuidade — com entregáveis dentro de cada etapa.
+3. **Exemplo:** a mesma mensagem antes e depois, marcada como reescrita ilustrativa e sem cliente fictício.
+4. **Responsável:** Kauã Lima, atendimento direto e limites comerciais explícitos.
+5. **Dúvidas:** quatro respostas em acordeão nativo, abertas apenas sob demanda.
+6. **Contato:** formulário curto ou WhatsApp direto.
 
-No desktop, as três cenas usam etapas sticky e progresso nativo de rolagem. No mobile e com `prefers-reduced-motion`, todo o conteúdo fica sequencial e legível. Não há abas, sliders, raio-X, diálogos ou diagnóstico em etapas. O contato é um formulário curto ou WhatsApp direto.
+As abas usam os papéis ARIA de tablist, tab e tabpanel, com navegação por setas, Home e End. Sem JavaScript, os três painéis aparecem em sequência. O acordeão usa `<details>` e `<summary>`, sem dependência de script.
 
 ### Estrutura técnica
 
-O código-fonte fica em `source/`. `source/src/story.ts` controla progresso, fases e revelações; `source/src/main.ts` mantém navegação, contato, atribuição e analytics. `source/src/analytics.ts` preserva `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
+O código-fonte fica em `source/`. `source/src/ui.ts` controla progresso, cabeçalho e abas; `source/src/main.ts` mantém navegação, contato, atribuição e analytics. `source/src/analytics.ts` preserva `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
 
-As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A hero e as cenas são construídas com HTML, CSS e SVG locais, sem imagens decorativas, WebGL ou dependências de animação.
+As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A representação da hero é construída com HTML e CSS locais, sem imagem de cliente, WebGL ou dependência de animação.

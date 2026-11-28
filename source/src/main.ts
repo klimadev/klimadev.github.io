@@ -1,6 +1,5 @@
 import { track, deviceClass } from './analytics';
-import { initStory } from './story';
-
+import { initUI } from './ui';
 document.documentElement.classList.add('js');
 
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
@@ -25,7 +24,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu(true);
 });
 
-initStory();
+initUI();
 
 const mobileCta = document.querySelector<HTMLAnchorElement>('#mobile-cta');
 const hero = document.querySelector<HTMLElement>('.hero');
