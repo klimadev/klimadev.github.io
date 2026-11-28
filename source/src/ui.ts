@@ -25,16 +25,33 @@ export function initUI(): void {
   const heroArt = heroStage?.querySelector<HTMLElement>('.hero__art');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroLayers = [
+    { element: heroStage?.querySelector<HTMLElement>('.site-preview'), depth: 0.35 },
+    { element: heroStage?.querySelector<HTMLElement>('.phone-preview'), depth: 1 },
+    { element: heroStage?.querySelector<HTMLElement>('.contact-toast'), depth: 0.65 },
+  ];
+
+  heroLayers.forEach(({ element }) => {
+    element?.addEventListener('animationend', () => element.classList.add('is-entered'), { once: true });
+  });
 
   if (heroStage && heroArt && finePointer && !reducedMotion) {
     let tiltFrame = 0;
     let tiltX = 0;
     let tiltY = 0;
+    let spotlightX = 50;
+    let spotlightY = 50;
 
     const paintTilt = (): void => {
       tiltFrame = 0;
       heroArt.style.setProperty('--hero-shift-x', `${tiltX.toFixed(2)}px`);
       heroArt.style.setProperty('--hero-shift-y', `${tiltY.toFixed(2)}px`);
+      heroLayers.forEach(({ element, depth }) => {
+        element?.style.setProperty('--layer-x', `${(tiltX * depth).toFixed(2)}px`);
+        element?.style.setProperty('--layer-y', `${(tiltY * depth).toFixed(2)}px`);
+      });
+      heroLayers[0]?.element?.style.setProperty('--spotlight-x', `${spotlightX.toFixed(1)}%`);
+      heroLayers[0]?.element?.style.setProperty('--spotlight-y', `${spotlightY.toFixed(1)}%`);
     };
 
     const requestTilt = (): void => {
@@ -44,8 +61,13 @@ export function initUI(): void {
     heroStage.addEventListener('pointerenter', () => heroArt.classList.remove('is-resetting'));
     heroStage.addEventListener('pointermove', (event) => {
       const rect = heroStage.getBoundingClientRect();
+      const previewRect = heroLayers[0]?.element?.getBoundingClientRect();
       tiltX = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
       tiltY = ((event.clientY - rect.top) / rect.height - 0.5) * 9;
+      if (previewRect) {
+        spotlightX = ((event.clientX - previewRect.left) / previewRect.width) * 100;
+        spotlightY = ((event.clientY - previewRect.top) / previewRect.height) * 100;
+      }
       requestTilt();
     }, { passive: true });
     heroStage.addEventListener('pointerleave', () => {
@@ -57,6 +79,20 @@ export function initUI(): void {
     });
   }
 
+  document.querySelectorAll<HTMLElement>('[data-comparison]').forEach((comparison) => {
+    const range = comparison.querySelector<HTMLInputElement>('input[type="range"]');
+    const output = comparison.parentElement?.querySelector<HTMLOutputElement>('[data-comparison-output]');
+    if (!range) return;
+    const update = (): void => {
+      const value = Number(range.value);
+      comparison.style.setProperty('--split', `${value}%`);
+      range.setAttribute('aria-valuetext', `${value}% da mensagem específica visível`);
+      if (output) output.value = `${value} / ${100 - value}`;
+    };
+    range.addEventListener('input', update);
+    update();
+  });
+
   const tabList = document.querySelector<HTMLElement>('[role="tablist"]');
   if (!tabList) return;
 
@@ -66,6 +102,7 @@ export function initUI(): void {
     .filter((panel): panel is HTMLElement => panel !== null);
 
   const activate = (index: number, moveFocus: boolean, userInitiated: boolean): void => {
+    tabList.style.setProperty('--active-tab', String(index));
     tabs.forEach((tab, tabIndex) => {
       const selected = tabIndex === index;
       tab.setAttribute('aria-selected', String(selected));

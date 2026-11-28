@@ -503,4 +503,12 @@ As abas usam os papéis ARIA de tablist, tab e tabpanel, com navegação por set
 
 O código-fonte fica em `source/`. `source/src/ui.ts` controla progresso, cabeçalho e abas; `source/src/main.ts` mantém navegação, contato, atribuição e analytics. `source/src/analytics.ts` preserva `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
 
-As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A representação da hero é construída com HTML e CSS locais, sem imagem de cliente, WebGL ou dependência de animação.
+As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A representação da hero é construída com HTML, SVG e CSS locais, sem imagem de cliente, WebGL ou dependência de animação.
+
+### Acabamento: precisão material
+
+A evolução visual preserva o Cobalt Material e reduz a dependência de cards textuais. A hero usa uma ilustração autoral, menos texto interno, luz de borda, sombras ambientais e planos com resposta diferenciada ao ponteiro. O contraste entre o processo e o exemplo escuro cria ritmo sem alterar a paleta.
+
+O exemplo Antes/Depois usa um `input[type="range"]` nativo: arraste, clique e setas atualizam o recorte visual, com descrição equivalente para leitores de tela e apresentação lado a lado sem JavaScript. As abas têm indicador físico animado. O rodapé termina com assinatura tipográfica e chamada para contato.
+
+Toda a coreografia usa transições curtas ou entrada única, com `transform`, `opacity`, `clip-path` e blur máximo de 3px. `prefers-reduced-motion` elimina deslocamentos e a resposta ao ponteiro só é registrada para dispositivos com hover e ponteiro fino.

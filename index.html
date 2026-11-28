@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/assets/principal-Bu5-udbU.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/style-B-ZcIoOz.css">
+  <script type="module" crossorigin src="/assets/principal-RwXGKDO9.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/style-4NgnDK5L.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -66,24 +66,23 @@
           <div class="site-preview">
             <div class="site-preview__bar"><span class="window-dots"><i></i><i></i><i></i></span><span>studioalves.com.br</span><span class="site-preview__status">publicado</span></div>
             <div class="site-preview__body">
-              <div class="site-preview__nav"><b>Studio Alves</b><span>Tratamentos · Equipe · Contato</span></div>
+              <div class="site-preview__nav"><b>Studio Alves</b><span>Tratamentos · Contato</span></div>
               <div class="studio-hero">
                 <div class="studio-hero__copy">
-                  <p class="preview-kicker">Clínica odontológica em Porto Alegre</p>
-                  <p class="preview-headline">Clareza antes do tratamento. Valor antes de começar.</p>
-                  <p class="preview-copy">Tratamento explicado, etapas na ordem e orçamento fechado.</p>
+                  <p class="preview-kicker">Odontologia · Porto Alegre</p>
+                  <p class="preview-headline">Clareza antes do tratamento.</p>
                   <span class="preview-button">Agendar avaliação <i>↗</i></span>
                 </div>
-                <div class="studio-proof">
-                  <span class="studio-proof__label">Nesta página</span>
-                  <b>3 dúvidas resolvidas antes do primeiro contato.</b>
-                  <div class="studio-proof__rows"><span>Como funciona</span><span>O que está incluso</span><span>Como falar</span></div>
-                  <small><i></i> Sem promessa de resultado clínico</small>
+                <div class="studio-visual">
+                  <svg viewBox="0 0 240 320" aria-hidden="true">
+                    <path class="studio-visual__arch" d="M44 290V142C44 66 86 30 120 30s76 36 76 112v148"/>
+                    <path class="studio-visual__line" d="M20 238h200M120 12v296"/>
+                    <circle class="studio-visual__sun" cx="168" cy="88" r="34"/>
+                    <path class="studio-visual__smile" d="M76 174c22 25 66 25 88 0"/>
+                  </svg>
                 </div>
               </div>
-              <div class="site-preview__trust"><span><i>✓</i> Equipe identificada</span><span><i>✓</i> Local e horário</span><span><i>✓</i> Contato direto</span></div>
             </div>
-            <div class="site-preview__footer"><span>Tratamentos</span><span>Como funciona</span><span>Dúvidas</span></div>
           </div>
           <div class="phone-preview">
             <div class="phone-preview__screen">
@@ -113,6 +112,7 @@
 
         <div class="process__frame">
           <div class="process__tabs" role="tablist" aria-label="Etapas do projeto">
+            <span class="process__tab-indicator" aria-hidden="true"></span>
             <button class="process__tab" id="tab-clareza" role="tab" aria-selected="true" aria-controls="panel-clareza" tabindex="0">
               <span>01</span><strong>Clareza</strong><small>Conteúdo e design</small>
             </button>
@@ -222,18 +222,26 @@
           <h2 id="example-title">Mesmo negócio. Outra primeira impressão.</h2>
           <p>A diferença entre parecer profissional e fazer o visitante entender o que ele ganha. Um exemplo de reescrita, sem cliente real.</p>
         </div>
-        <div class="example__compare">
-          <article class="message-card message-card--before">
-            <header><span>Antes</span><small>genérico</small></header>
-            <p>“Soluções completas em odontologia com excelência, tecnologia e atendimento humanizado.”</p>
-            <footer>Bonito. Não diz o que resolve.</footer>
-          </article>
-          <div class="example__arrow" aria-hidden="true">→</div>
-          <article class="message-card message-card--after">
-            <header><span>Depois</span><small>específico</small></header>
-            <p>“Tratamento odontológico com orçamento claro antes do procedimento começar.”</p>
-            <footer>Uma promessa concreta. Um próximo passo evidente.</footer>
-          </article>
+        <div class="example__experience">
+          <p class="sr-only" id="comparison-description">Antes: Soluções completas em odontologia com excelência, tecnologia e atendimento humanizado. Bonito, mas não diz o que resolve. Depois: Tratamento odontológico com orçamento claro antes do procedimento começar. Uma promessa concreta e um próximo passo evidente.</p>
+          <div class="example__compare" data-comparison>
+            <div class="example__messages" aria-hidden="true">
+              <article class="message-card message-card--before">
+                <header><span>Antes</span><small>genérico</small></header>
+                <p>“Soluções completas em odontologia com excelência, tecnologia e atendimento humanizado.”</p>
+                <footer>Bonito. Não diz o que resolve.</footer>
+              </article>
+              <article class="message-card message-card--after">
+                <header><span>Depois</span><small>específico</small></header>
+                <p>“Tratamento odontológico com orçamento claro antes do procedimento começar.”</p>
+                <footer>Uma promessa concreta. Um próximo passo evidente.</footer>
+              </article>
+            </div>
+            <div class="comparison__divider" aria-hidden="true"><span>↔</span></div>
+            <label class="sr-only" for="message-comparison">Comparar mensagem genérica e mensagem específica</label>
+            <input id="message-comparison" class="comparison__range" type="range" min="0" max="100" value="50" step="1" aria-describedby="comparison-description comparison-help">
+          </div>
+          <div class="example__compare-meta"><span id="comparison-help">Arraste ou use as setas para comparar.</span><output for="message-comparison" data-comparison-output aria-hidden="true">50 / 50</output></div>
         </div>
       </div>
     </section>
@@ -335,6 +343,8 @@
   </main>
 
   <footer class="site-footer">
+    <div class="shell footer__status"><span><i aria-hidden="true"></i>Disponível para novos projetos</span><a href="#contato">Falar sobre meu projeto <span aria-hidden="true">↗</span></a></div>
+    <div class="shell footer__signature" aria-hidden="true">LIMA WEBVISION</div>
     <div class="shell footer__grid">
       <div><a class="brand brand--footer" href="#inicio"><svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 12h28M6 20h28M6 28h28M12 6v28M28 6v28"/><circle cx="20" cy="20" r="5"/></svg><span><strong>Lima WebVision</strong><small>por Klimadev</small></span></a><p>Sites claros, encontrados e feitos para gerar conversa.</p></div>
       <nav aria-label="Links do rodapé"><a href="#como-funciona">Como funciona</a><a href="#exemplo">Exemplo</a><a href="#sobre">Quem cria</a><a href="#duvidas">Dúvidas</a><a href="/privacidade/">Política de Privacidade</a></nav>
