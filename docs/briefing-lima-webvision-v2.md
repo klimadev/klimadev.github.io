@@ -226,38 +226,28 @@ Sem logos fictícios, badges sem origem, contadores de clientes inventados ou �
 ```mermaid
 flowchart TD
     A[Busca, IA, anúncio ou indicação] --> B[Hero: proposta e CTA]
-    B --> C{Sabe o que precisa?}
-    C -->|Sim| G[Diagnóstico guiado]
-    C -->|Não| D[Narrativa educativa]
-    D --> E[Método, casos e oferta]
-    E --> F{Faz sentido agora?}
-    F -->|Ainda não| H[FAQ e conteúdo útil]
-    F -->|Sim| G
-    G --> I{Já possui site?}
-    I -->|Sim| J[Contexto, objetivo e principal obstáculo]
-    I -->|Não| K[Negócio, objetivo e momento atual]
-    J --> L[Resumo das respostas]
-    K --> L
-    L --> M[Escolha de contato]
-    M --> N[WhatsApp, formulário ou agenda]
-    N --> O[Confirmação e expectativa do próximo passo]
-    O --> P[Qualificação humana]
-    P --> Q[Proposta ou orientação adequada]
+    B --> C[Entender o processo por rolagem]
+    C --> D[Criação, descoberta e continuidade]
+    D --> E[Entregáveis, condições e dúvidas abertas]
+    E --> F{Quer conversar?}
+    F -->|WhatsApp| G[Conversa direta]
+    F -->|Formulário| H[Nome, contato e contexto]
+    G --> I[Qualificação humana]
+    H --> I
+    I --> J[Proposta ou orientação adequada]
 ```
 
-### Regras do diagnóstico
+### Regras do contato
 
-- No máximo cinco perguntas essenciais.
-- Indicador de progresso verdadeiro.
-- Respostas editáveis antes do envio.
-- Resultado descrito como orientação inicial, não auditoria técnica.
-- Contato direto sempre disponível.
-- Coleta mínima de dados e consentimento quando necessário.
-- Em caso de erro, preservar respostas e oferecer alternativa de contato.
+- Uma etapa, sem diagnóstico obrigatório ou perguntas escondidas.
+- Nome, canal de retorno e contexto mínimo; empresa é opcional.
+- WhatsApp direto sempre disponível.
+- Coleta mínima de dados e privacidade explícita.
+- Em caso de erro, preservar os dados e oferecer alternativa de contato.
 
 ### CTA e fechamento
 
-O CTA “Quero um plano para vender melhor” serve tanto a quem possui site quanto a quem começará um projeto. Após o envio, informar quem responderá, canal, próxima etapa e prazo apenas se houver capacidade real de cumprimento.
+O CTA principal leva ao contato. Após o envio, informar quem responderá e o canal. Nenhuma cobrança ou contratação acontece nessa etapa.
 
 ### Funil mensurável
 
@@ -494,30 +484,22 @@ WCAG 2.2 AA é o requisito geral; SC 2.3.3, embora AAA, entra como requisito vol
 
 Cada relatório contém URLs para as fontes primárias ou para a pesquisa de UX correspondente.
 
-## 18. Implementação aplicada: A prova em suas mãos
+## 18. Implementação aplicada: do lançamento à evolução
 
-A homepage foi consolidada em sete momentos narrativos, mantendo o fechamento comercial e os anchors existentes. A direção visual usa **Cobalt Material**: mineral `#F2F3F0`, superfície `#FCFCFA`, tinta `#111318`, cobalt `#293DC7`, névoa `#DCE0E8` e secundário `#5D6470`. Bricolage Grotesque permanece nos títulos; Archivo substitui Inter no texto.
+A homepage foi reduzida a uma hero, três cenas de scrolltelling e três blocos objetivos de decisão. A direção **Cobalt Material** permanece, mas as demonstrações manipuláveis foram removidas: o visitante não precisa descobrir como usar a página para compreender a oferta.
 
-### Componentes entregues
+### Narrativa
 
-- Hero com comparação antes/depois acionada por `input[type=range]`, alternativa estática no mobile e raio-X de decisões.
-- Estudos navegáveis de arquitetura, advocacia e fitness, todos identificados como conceituais.
-- Raio-X de uma página para estratégia, mensagem, experiência, visibilidade e medição.
-- Artefatos ampliáveis em `dialog`, modos de contratação e decisões explícitas de escopo, preço e continuidade.
-- Processo e linha de aprendizado em `details`, diagnóstico preservado e transições de estado com WAAPI.
-- Fallback sem JavaScript, teclado, `prefers-reduced-motion`, fontes e imagens locais, build estático com pnpm.
+1. **Hero:** um bom site não termina quando vai ao ar; começa a trabalhar pelo negócio.
+2. **Criação:** estratégia, conteúdo, estrutura, design e desenvolvimento.
+3. **Descoberta:** SEO para ser encontrado, AEO para ser compreendido e GEO para manter uma presença coerente.
+4. **Continuidade:** publicação verificada, rastreamento, manutenção e melhoria priorizada.
+5. **Decisão:** entregáveis, investimento, recorrência, propriedade e dúvidas com respostas abertas.
+
+No desktop, as três cenas usam etapas sticky e progresso nativo de rolagem. No mobile e com `prefers-reduced-motion`, todo o conteúdo fica sequencial e legível. Não há abas, sliders, raio-X, diálogos ou diagnóstico em etapas. O contato é um formulário curto ou WhatsApp direto.
 
 ### Estrutura técnica
 
-O código-fonte fica em `source/`; HTML, estilos e TypeScript compartilham essa raiz para desenvolvimento e build. `source/src/main.ts` preserva navegação, diagnóstico, envio e atribuição. `source/src/experience.ts` contém as demonstrações. `source/src/analytics.ts` mantém `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
+O código-fonte fica em `source/`. `source/src/story.ts` controla progresso, fases e revelações; `source/src/main.ts` mantém navegação, contato, atribuição e analytics. `source/src/analytics.ts` preserva `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
 
-### Fontes das mídias
-
-Imagens Unsplash servidas localmente em WebP, nos tamanhos 640 e 1280 pixels:
-
-- Casa Pátio: `https://images.unsplash.com/photo-1600585154340-be6161a56a0c`.
-- Casa Horizonte: `https://images.unsplash.com/photo-1600607687920-4e2a09cf159d`.
-- Advocacia: `https://images.unsplash.com/photo-1450101499163-c8848c66ca85`.
-- Fitness: `https://images.unsplash.com/photo-1534438327276-14e5300c3a48`.
-
-Archivo é distribuída pelo Google Fonts e auto-hospedada em `public/fonts/archivo-latin.woff2`. A imagem Open Graph usa a fotografia da Casa Pátio e a mesma proposta visual da homepage.
+As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A hero e as cenas são construídas com HTML, CSS e SVG locais, sem imagens decorativas, WebGL ou dependências de animação.
