@@ -21,6 +21,42 @@ export function initUI(): void {
   window.addEventListener('resize', requestPaint, { passive: true });
   paint();
 
+  const heroStage = document.querySelector<HTMLElement>('.hero__canvas');
+  const heroArt = heroStage?.querySelector<HTMLElement>('.hero__art');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroStage && heroArt && finePointer && !reducedMotion) {
+    let tiltFrame = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+
+    const paintTilt = (): void => {
+      tiltFrame = 0;
+      heroArt.style.setProperty('--hero-shift-x', `${tiltX.toFixed(2)}px`);
+      heroArt.style.setProperty('--hero-shift-y', `${tiltY.toFixed(2)}px`);
+    };
+
+    const requestTilt = (): void => {
+      if (!tiltFrame) tiltFrame = window.requestAnimationFrame(paintTilt);
+    };
+
+    heroStage.addEventListener('pointerenter', () => heroArt.classList.remove('is-resetting'));
+    heroStage.addEventListener('pointermove', (event) => {
+      const rect = heroStage.getBoundingClientRect();
+      tiltX = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+      tiltY = ((event.clientY - rect.top) / rect.height - 0.5) * 9;
+      requestTilt();
+    }, { passive: true });
+    heroStage.addEventListener('pointerleave', () => {
+      tiltX = 0;
+      tiltY = 0;
+      heroArt.classList.add('is-resetting');
+      requestTilt();
+      window.setTimeout(() => heroArt.classList.remove('is-resetting'), 520);
+    });
+  }
+
   const tabList = document.querySelector<HTMLElement>('[role="tablist"]');
   if (!tabList) return;
 
