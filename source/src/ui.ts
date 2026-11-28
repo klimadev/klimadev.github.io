@@ -35,6 +35,14 @@ export function initUI(): void {
     element?.addEventListener('animationend', () => element.classList.add('is-entered'), { once: true });
   });
 
+  if (heroStage && 'IntersectionObserver' in window) {
+    const heroSection = heroStage.closest('.hero');
+    const ambientObserver = new IntersectionObserver(([entry]) => {
+      heroSection?.classList.toggle('is-offscreen', !entry.isIntersecting);
+    }, { threshold: 0.05 });
+    ambientObserver.observe(heroStage);
+  }
+
   if (heroStage && heroArt && finePointer && !reducedMotion) {
     let tiltFrame = 0;
     let tiltX = 0;
@@ -48,6 +56,9 @@ export function initUI(): void {
         element?.style.setProperty('--layer-x', `${(tiltX * depth).toFixed(2)}px`);
         element?.style.setProperty('--layer-y', `${(tiltY * depth).toFixed(2)}px`);
       });
+      const portal = heroLayers[1]?.element;
+      portal?.style.setProperty('--portal-rx', `${(-tiltY * 1.1).toFixed(2)}deg`);
+      portal?.style.setProperty('--portal-ry', `${(tiltX * 1.4).toFixed(2)}deg`);
     };
 
     const requestTilt = (): void => {

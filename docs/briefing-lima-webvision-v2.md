@@ -507,8 +507,8 @@ As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A representação 
 
 ### Acabamento: precisão material
 
-A evolução visual preserva o Cobalt Material e reduz a dependência de cards textuais. A hero troca o mockup literal por uma escultura conceitual de ruído, clareza e contato, construída com geometria, luz de borda, sombras ambientais e planos com resposta diferenciada ao ponteiro. Os exemplos concretos permanecem no processo. O contraste entre o processo e o exemplo escuro cria ritmo sem alterar a paleta.
+A evolução visual preserva o Cobalt Material e reduz a dependência de cards textuais. A hero troca o mockup literal por uma escultura conceitual de ruído, clareza e contato: cinco portais formam um túnel 3D entre placas de obsidiana e lima, com feixes convergentes e pacotes de sinal. Geometria, luz de borda, sombras ambientais, rotação e planos com resposta diferenciada ao ponteiro criam profundidade sem assets externos. Os exemplos concretos permanecem no processo. O contraste entre o processo e o exemplo escuro cria ritmo sem alterar a paleta.
 
 O exemplo Antes/Depois usa um `input[type="range"]` nativo: arraste, clique e setas atualizam o recorte visual, com descrição equivalente para leitores de tela e apresentação lado a lado sem JavaScript. As abas têm indicador físico animado. O rodapé termina com assinatura tipográfica e chamada para contato.
 
-Toda a coreografia usa transições curtas ou entrada única, com `transform`, `opacity`, `clip-path` e blur máximo de 3px. `prefers-reduced-motion` elimina deslocamentos e a resposta ao ponteiro só é registrada para dispositivos com hover e ponteiro fino.
+A coreografia usa transições curtas, entrada única e dois movimentos ambiente discretos, com `transform`, `opacity`, `clip-path` e blur máximo de 3px. Órbita e pacotes são pausados fora da viewport. `prefers-reduced-motion` elimina deslocamentos e a resposta ao ponteiro só é registrada para dispositivos com hover e ponteiro fino.
