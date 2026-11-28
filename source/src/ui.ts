@@ -26,9 +26,9 @@ export function initUI(): void {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heroLayers = [
-    { element: heroStage?.querySelector<HTMLElement>('.site-preview'), depth: 0.35 },
-    { element: heroStage?.querySelector<HTMLElement>('.phone-preview'), depth: 1 },
-    { element: heroStage?.querySelector<HTMLElement>('.contact-toast'), depth: 0.65 },
+    { element: heroStage?.querySelector<HTMLElement>('.concept__scene'), depth: 0.3 },
+    { element: heroStage?.querySelector<HTMLElement>('.concept__portal'), depth: 0.6 },
+    { element: heroStage?.querySelector<HTMLElement>('.concept__signal'), depth: 1 },
   ];
 
   heroLayers.forEach(({ element }) => {
@@ -39,8 +39,6 @@ export function initUI(): void {
     let tiltFrame = 0;
     let tiltX = 0;
     let tiltY = 0;
-    let spotlightX = 50;
-    let spotlightY = 50;
 
     const paintTilt = (): void => {
       tiltFrame = 0;
@@ -50,8 +48,6 @@ export function initUI(): void {
         element?.style.setProperty('--layer-x', `${(tiltX * depth).toFixed(2)}px`);
         element?.style.setProperty('--layer-y', `${(tiltY * depth).toFixed(2)}px`);
       });
-      heroLayers[0]?.element?.style.setProperty('--spotlight-x', `${spotlightX.toFixed(1)}%`);
-      heroLayers[0]?.element?.style.setProperty('--spotlight-y', `${spotlightY.toFixed(1)}%`);
     };
 
     const requestTilt = (): void => {
@@ -61,13 +57,8 @@ export function initUI(): void {
     heroStage.addEventListener('pointerenter', () => heroArt.classList.remove('is-resetting'));
     heroStage.addEventListener('pointermove', (event) => {
       const rect = heroStage.getBoundingClientRect();
-      const previewRect = heroLayers[0]?.element?.getBoundingClientRect();
       tiltX = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
       tiltY = ((event.clientY - rect.top) / rect.height - 0.5) * 9;
-      if (previewRect) {
-        spotlightX = ((event.clientX - previewRect.left) / previewRect.width) * 100;
-        spotlightY = ((event.clientY - previewRect.top) / previewRect.height) * 100;
-      }
       requestTilt();
     }, { passive: true });
     heroStage.addEventListener('pointerleave', () => {

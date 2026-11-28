@@ -490,7 +490,7 @@ A homepage foi organizada em seis momentos diretos. A direção **Cobalt Materia
 
 ### Narrativa
 
-1. **Hero:** a oferta em uma frase, uma representação de página publicada e um contato chegando.
+1. **Hero:** a oferta em uma frase e uma composição conceitual de ruído atravessando um portal de clareza até chegar ao contato.
 2. **Processo:** três abas acessíveis — clareza, descoberta e continuidade — com entregáveis dentro de cada etapa.
 3. **Exemplo:** a mesma mensagem antes e depois, marcada como reescrita ilustrativa e sem cliente fictício.
 4. **Responsável:** Kauã Lima, atendimento direto e limites comerciais explícitos.
@@ -507,7 +507,7 @@ As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A representação 
 
 ### Acabamento: precisão material
 
-A evolução visual preserva o Cobalt Material e reduz a dependência de cards textuais. A hero usa uma ilustração autoral, menos texto interno, luz de borda, sombras ambientais e planos com resposta diferenciada ao ponteiro. O contraste entre o processo e o exemplo escuro cria ritmo sem alterar a paleta.
+A evolução visual preserva o Cobalt Material e reduz a dependência de cards textuais. A hero troca o mockup literal por uma escultura conceitual de ruído, clareza e contato, construída com geometria, luz de borda, sombras ambientais e planos com resposta diferenciada ao ponteiro. Os exemplos concretos permanecem no processo. O contraste entre o processo e o exemplo escuro cria ritmo sem alterar a paleta.
 
 O exemplo Antes/Depois usa um `input[type="range"]` nativo: arraste, clique e setas atualizam o recorte visual, com descrição equivalente para leitores de tela e apresentação lado a lado sem JavaScript. As abas têm indicador físico animado. O rodapé termina com assinatura tipográfica e chamada para contato.
 
