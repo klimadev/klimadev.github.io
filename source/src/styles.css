@@ -650,7 +650,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact__direct { display: grid; justify-items: start; gap: 8px; margin-top: 34px; }
 .contact__direct > span { color: #cbd3ff; font-size: 0.65rem; }
 .contact .microcopy { max-width: 45ch; margin-top: 23px; color: #cbd3ff; }
-.contact__form-wrap { position: relative; padding: 32px; border: 1px solid rgb(255 255 255 / 30%); border-radius: 15px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 70px rgb(10 20 90 / 22%); }
+.contact__form-wrap { position: sticky; top: 30px; padding: 32px; border: 1px solid rgb(255 255 255 / 30%); border-radius: 15px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 70px rgb(10 20 90 / 22%); }
 .form-heading { margin-bottom: 25px; }
 .form-heading strong { display: block; margin-bottom: 6px; font-family: var(--font-display); font-size: 1.42rem; letter-spacing: -0.025em; }
 .form-heading span { color: var(--muted); font-size: 0.66rem; }
@@ -859,7 +859,7 @@ html:not(.js) .process-panel { grid-template-columns: 1fr; }
   .contact { padding: 86px 0; }
   .contact__grid { grid-template-columns: 1fr; gap: 44px; }
   .contact h2 { max-width: 14ch; font-size: clamp(3.2rem, 9vw, 4.8rem); }
-  .contact__form-wrap { width: min(100%, 580px); }
+  .contact__form-wrap { position: relative; top: auto; width: min(100%, 580px); }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 38px; }
   .footer__grid > div:first-child { grid-column: 1 / -1; }
   .footer__bottom { margin-top: 40px; }
