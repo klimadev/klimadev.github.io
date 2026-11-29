@@ -495,13 +495,15 @@ A homepage foi organizada em seis momentos diretos. A direção **Cobalt Materia
 3. **Exemplo:** a mesma mensagem antes e depois, marcada como reescrita ilustrativa e sem cliente fictício.
 4. **Responsável:** Kauã Lima, atendimento direto e limites comerciais explícitos.
 5. **Dúvidas:** quatro respostas em acordeão nativo, abertas apenas sob demanda.
-6. **Contato:** formulário curto ou WhatsApp direto.
+6. **Contato:** seletor entre receber retorno pelo formulário ou iniciar uma conversa no WhatsApp, com assunto e mensagem editável.
 
 As abas usam os papéis ARIA de tablist, tab e tabpanel, com navegação por setas, Home e End. Sem JavaScript, os três painéis aparecem em sequência. O acordeão usa `<details>` e `<summary>`, sem dependência de script.
 
 ### Estrutura técnica
 
-O código-fonte fica em `source/`. `source/src/ui.ts` controla progresso, cabeçalho e abas; `source/src/main.ts` mantém navegação, contato, atribuição e analytics. `source/src/analytics.ts` preserva `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
+O código-fonte fica em `source/`. `source/src/ui.ts` controla progresso, cabeçalho e abas; `source/src/contact.ts` concentra intenção, WhatsApp, validação, envio, atribuição e recuperação; `source/src/main.ts` mantém navegação e eventos globais. `source/src/analytics.ts` preserva `dataLayer` e o evento `limawebvision:analytics`. O build publica os artefatos na raiz para GitHub Pages.
+
+O contato usa radios nativos para escolher entre retorno e conversa imediata. O painel WhatsApp gera o link a partir da mensagem editada, sem envio automático. Sem JavaScript, o formulário e o link direto permanecem disponíveis em sequência. Durante o envio, a troca de intenção é bloqueada; os estados de erro e sucesso continuam no mesmo painel.
 
 As fontes Bricolage Grotesque e Archivo são auto-hospedadas. A representação da hero é construída com HTML, SVG e CSS locais, sem imagem de cliente, WebGL ou dependência de animação.
 
