@@ -3,8 +3,6 @@
 
   const header = document.querySelector(".site-header");
   const mobileBar = document.getElementById("barra-mobile");
-  const tabs = Array.from(document.querySelectorAll(".console-tab"));
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
 
   /* Scroll: header border + mobile action bar (rAF throttled) */
   let scrollQueued = false;
@@ -39,41 +37,10 @@
   window.addEventListener("resize", queueScrollState, { passive: true });
   syncScrollState();
 
-  /* Demo console: tabs with roving focus and arrow-key navigation */
-  if (tabs.length && panels.every(Boolean)) {
-    const activateTab = (activeTab, moveFocus = false) => {
-      tabs.forEach((tab, index) => {
-        const selected = tab === activeTab;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[index].hidden = !selected;
-      });
-
-      if (moveFocus) activeTab.focus();
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activateTab(tab));
-
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex = null;
-
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        if (event.key === "Home") nextIndex = 0;
-        if (event.key === "End") nextIndex = tabs.length - 1;
-
-        if (nextIndex === null) return;
-        event.preventDefault();
-        activateTab(tabs[nextIndex], true);
-      });
-    });
-  }
-
   /* Progressive reveal; content remains visible without JS */
   const revealTargets = Array.from(
     document.querySelectorAll(
-      ".section-head, .diag-grid, .flow-wrap, .case-copy, .console, .steps .step, .offer, .faq-intro, .faq-list, .final-grid"
+      ".section-head, .diag-grid, .flow-wrap, .case-copy, .case-media, .steps .step, .offer, .faq-intro, .faq-list, .final-grid"
     )
   );
 
@@ -96,12 +63,12 @@
 
   /* Meta Pixel + Clarity custom event on WhatsApp intent */
   const planValues = {
-    site: 387,
-    sistema: 5847,
+    entrada: 360.2,
     combo: 3487,
-    geral: 3487,
-    case: 3487,
-    sticky: 3487,
+    sistema: 5847,
+    geral: 360.2,
+    case: 360.2,
+    sticky: 360.2,
     duvida: 0
   };
 
