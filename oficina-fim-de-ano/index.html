@@ -45,7 +45,7 @@
       background-size: 48px 48px;
     }
     .font-display {
-      font-family: "Arial Narrow", "Liberation Sans Narrow", "Helvetica Neue Condensed", sans-serif;
+      font-family: "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", "Helvetica Neue Condensed", "Roboto Condensed", sans-serif;
       font-stretch: condensed;
     }
     .icon {
@@ -58,9 +58,29 @@
     .hazard {
       background-image: repeating-linear-gradient(-45deg, #f59e0b 0 12px, #0f172a 12px 24px);
     }
+    .tag-caution {
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+    }
+    .wa-demo { position: relative; }
+    .wa-demo::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      border: 2px solid #22c55e;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .wa-demo::after { animation: wa-ring 2.8s var(--ease-out) 0.9s 2; }
+    }
+    @keyframes wa-ring {
+      0% { opacity: 0.85; transform: scale(1); }
+      55%, 100% { opacity: 0; transform: scale(1.45); }
+    }
     .cta-glow {
       transform: translateZ(0);
-      box-shadow: 0 12px 34px -12px rgba(34, 197, 94, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px -12px rgba(2, 6, 23, 0.95);
       transition: transform 180ms var(--ease-out), box-shadow 180ms ease, background-color 180ms ease;
     }
     .cta-glow:active { transform: scale(0.96); }
@@ -80,7 +100,7 @@
       transition: transform 220ms var(--ease-out);
     }
     @media (hover: hover) and (pointer: fine) {
-      .cta-glow:hover { transform: translateY(-2px); box-shadow: 0 16px 44px -10px rgba(34, 197, 94, 0.95); }
+      .cta-glow:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 14px 26px -14px rgba(2, 6, 23, 1); }
       .cartao-servico:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.4); background-color: rgba(17, 26, 45, 0.95); }
       .cartao-servico:hover::before { transform: scaleX(1); }
     }
@@ -103,6 +123,7 @@
       <symbol id="icon-droplet" viewBox="0 0 24 24"><path d="M12 2.7S5 10.1 5 14.5a7 7 0 0 0 14 0C19 10.1 12 2.7 12 2.7Z"/><path d="M9 16a3 3 0 0 0 3 2"/></symbol>
       <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.6 18a2 2 0 0 0 1.8 3h15.2a2 2 0 0 0 1.8-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
       <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
       <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
     </defs>
   </svg>
@@ -129,70 +150,92 @@
   <main>
     <!-- Dobra 1: proposta de valor -->
     <section id="inicio" class="relative mx-auto w-full max-w-6xl overflow-hidden px-5 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-12 lg:pt-16">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute inset-0" style="background-image: radial-gradient(85% 55% at 18% -6%, rgba(251, 191, 36, 0.12), transparent 62%)"></div>
+      </div>
       <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
         <div>
-          <p class="mb-6 inline-flex items-center rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-sm font-semibold leading-snug text-amber-200">
-            🎄 Condição Especial de Fim de Ano para Oficinas &amp; Auto Centers
+          <p class="tag-caution font-display mb-6 inline-flex items-center gap-2 bg-amber-400 px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-[#1c1200]">
+            <svg class="h-3 w-3 shrink-0 fill-current" aria-hidden="true"><use href="#icon-bolt"/></svg>
+            Condição especial de fim de ano
           </p>
-          <h1 class="font-display max-w-3xl text-[2.65rem] font-black uppercase leading-[0.96] tracking-[-0.02em] text-white sm:text-6xl lg:text-[4.2rem]">
-            Encha os elevadores da sua oficina com clientes que pesquisam no Google antes de viajar neste fim de ano.
+          <h1 class="font-display max-w-3xl text-[2.2rem] font-black leading-[1.04] tracking-[-0.015em] text-white sm:text-[3rem] lg:text-[3.4rem]">
+            Encha os elevadores da sua oficina antes das viagens de fim de ano.
           </h1>
           <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Colocamos o site profissional da sua mecânica no ar em até 48 horas, com botão direto para o seu WhatsApp, endereço no mapa e pronto para receber pedidos de orçamento todo dia.
+            Site profissional da sua mecânica no ar em até 48 horas, com botão de WhatsApp, mapa e lista de serviços.
           </p>
           <div class="mt-8 max-w-xl">
             <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="cta-glow inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-[#22c55e] py-4 pl-3.5 pr-4 text-center text-base font-black uppercase tracking-wide text-[#052e16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22c55e]">
               <svg class="h-6 w-6 shrink-0 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-              <span class="sm:whitespace-nowrap">Quero meu site com desconto de fim de ano →</span>
+              <span class="sm:whitespace-nowrap">Quero ver um modelo pronto</span>
             </a>
-            <p class="mt-3 flex items-center justify-center gap-2 text-center text-sm text-slate-400">
-              <svg class="icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#icon-chat"/></svg>
-              Atendimento direto com especialista pelo WhatsApp
-            </p>
           </div>
         </div>
 
-        <!-- Mockup construído em HTML/CSS, sem imagens externas -->
-        <div class="relative mx-auto w-full max-w-[350px] lg:mx-0 lg:ml-auto" aria-label="Prévia de um site de oficina mecânica aberto no celular">
-          <div class="absolute -inset-8 -z-10 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
-          <div class="absolute -right-3 top-16 hidden rotate-6 rounded-md border border-amber-400/40 bg-[#0f172a] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-amber-300 shadow-xl sm:block">Orçamento no WhatsApp</div>
-          <div class="rounded-[2.4rem] border border-slate-500/70 bg-slate-800 p-2 shadow-2xl shadow-black/60 ring-1 ring-white/5">
+        <!-- Mockup construído em HTML/CSS, sem imagens externas: prévia real do site -->
+        <div class="relative mx-auto w-full max-w-[350px] lg:mx-auto">
+          <div class="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] sm:-inset-10" style="background-image: radial-gradient(60% 55% at 50% 32%, rgba(251, 191, 36, 0.14), transparent 72%)" aria-hidden="true"></div>
+          <div class="rounded-[2.4rem] border border-slate-600/70 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 p-2 shadow-2xl shadow-black/60 ring-1 ring-white/5" aria-hidden="true">
             <div class="overflow-hidden rounded-[1.9rem] border border-slate-700 bg-[#090f1d]">
-              <div class="flex items-center justify-between bg-[#0b1324] px-4 py-2 text-[9px] text-slate-400"><span>9:41</span><span class="h-4 w-16 rounded-full bg-slate-950"></span><span>5G ▮</span></div>
-              <div class="flex items-center gap-2 border-b border-slate-800 bg-slate-950/80 px-3 py-2">
-                <span class="h-2 w-2 rounded-full bg-red-400" aria-hidden="true"></span><span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span><span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                <span class="ml-1 flex-1 truncate rounded bg-slate-800 px-2 py-1 text-[8px] text-slate-400">klimadev.site/sua-oficina</span>
+              <div class="flex items-center justify-between bg-[#0b1324] px-4 py-2 text-[9px] tabular-nums text-slate-400"><span>9:41</span><span class="h-4 w-14 rounded-full bg-slate-950"></span><span>5G</span></div>
+              <div class="flex items-center gap-1.5 border-b border-slate-800 bg-slate-950/80 px-3 py-2 text-[9px]">
+                <svg class="icon h-3 w-3 shrink-0 text-slate-500" aria-hidden="true"><use href="#icon-lock"/></svg>
+                <span class="flex-1 truncate rounded bg-slate-800 px-2 py-1 text-slate-300">suaoficina.com.br</span>
               </div>
               <div class="space-y-3 p-3.5">
-                <div class="flex items-center justify-between">
-                  <div><p class="font-display text-lg font-black uppercase leading-none text-white">Auto Center</p><p class="text-[8px] font-bold uppercase tracking-[0.18em] text-amber-400">Sua oficina aqui</p></div>
-                  <div class="flex h-8 w-8 items-center justify-center rounded-md border border-slate-700 bg-slate-800 text-slate-300"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#icon-wrench"/></svg></div>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#icon-wrench"/></svg></span>
+                    <div>
+                      <p class="font-display text-lg font-black uppercase leading-none text-white">Auto Center</p>
+                      <p class="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-amber-400">Sua oficina aqui</p>
+                    </div>
+                  </div>
+                  <span class="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-2 py-1 text-[8px] font-bold text-[#4ade80]"><span class="h-1.5 w-1.5 rounded-full bg-[#22c55e]"></span>Aberto</span>
                 </div>
-                <div class="relative overflow-hidden rounded-xl border border-amber-400/20 bg-gradient-to-br from-slate-800 to-slate-900 p-3.5">
-                  <svg class="icon absolute -bottom-4 -right-3 h-24 w-24 text-white/5" aria-hidden="true"><use href="#icon-wrench"/></svg>
-                  <p class="text-[9px] font-bold uppercase tracking-wider text-[#22c55e]">Seu carro pronto para a viagem</p>
-                  <p class="relative mt-1 font-display text-xl font-black uppercase leading-tight text-white">Revisão preventiva com diagnóstico completo.</p>
-                  <div class="mt-3 flex items-center gap-1.5 text-[8px] text-slate-400"><svg class="icon h-3 w-3 text-amber-400" aria-hidden="true"><use href="#icon-map-pin"/></svg>Atendimento em [Sua Cidade]</div>
+                <div class="rounded-xl border border-amber-400/20 bg-slate-900/70 p-3.5">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#4ade80]">Seu carro pronto para a viagem</p>
+                  <p class="mt-1.5 font-display text-[1.3rem] font-black uppercase leading-tight text-white">Revisão preventiva com diagnóstico completo.</p>
+                  <div class="mt-3 flex items-center gap-1.5 text-[9px] text-slate-400"><svg class="icon h-3 w-3 text-amber-400" aria-hidden="true"><use href="#icon-map-pin"/></svg>Atendimento em [Sua Cidade]</div>
                 </div>
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between rounded-lg border border-red-400/20 bg-red-500/10 px-3 py-2.5">
-                    <span class="flex items-center gap-2 text-[10px] font-bold text-red-200"><svg class="icon h-4 w-4 text-red-400" aria-hidden="true"><use href="#icon-bolt"/></svg>Socorro Rápido</span><span class="text-xs text-red-300">›</span>
+                  <div class="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2.5">
+                    <span class="flex items-center gap-2 text-[11px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-shield-check"/></svg>Revisão para viagem</span><span class="text-xs text-slate-500">›</span>
                   </div>
                   <div class="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2.5">
-                    <span class="flex items-center gap-2 text-[10px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-shield-check"/></svg>Revisão Preventiva</span><span class="text-xs text-slate-500">›</span>
+                    <span class="flex items-center gap-2 text-[11px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-wrench"/></svg>Freios e suspensão</span><span class="text-xs text-slate-500">›</span>
                   </div>
                   <div class="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2.5">
-                    <span class="flex items-center gap-2 text-[10px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-droplet"/></svg>Troca de Óleo</span><span class="text-xs text-slate-500">›</span>
+                    <span class="flex items-center gap-2 text-[11px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-bolt"/></svg>Injeção eletrônica</span><span class="text-xs text-slate-500">›</span>
                   </div>
                 </div>
-                <div class="flex items-center justify-center gap-1.5 rounded-lg bg-[#22c55e] px-3 py-3 text-[10px] font-black uppercase tracking-wide text-[#052e16] shadow-lg shadow-[#22c55e]/10"><svg class="h-3.5 w-3.5 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Pedir orçamento agora</div>
+                <div class="wa-demo flex items-center justify-center gap-1.5 rounded-lg bg-[#22c55e] px-3 py-3 text-[10px] font-black uppercase tracking-wide text-[#052e16] shadow-lg shadow-black/30"><svg class="h-3.5 w-3.5 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Pedir orçamento agora</div>
                 <div class="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2">
                   <span class="flex h-7 w-7 items-center justify-center rounded-md bg-amber-400/15 text-amber-400"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
-                  <div><p class="text-[8px] font-bold text-slate-200">Estamos perto de você</p><p class="text-[7px] text-slate-500">Ver rota no mapa</p></div>
+                  <div><p class="text-[9px] font-bold text-slate-200">Estamos perto de você</p><p class="text-[8px] text-slate-500">Toque para ver a rota no mapa</p></div>
                 </div>
               </div>
             </div>
           </div>
+          <div class="absolute -left-6 top-24 hidden w-44 items-start gap-2.5 rounded-xl border border-[#22c55e]/35 bg-[#0b1324]/95 px-3 py-2.5 shadow-xl shadow-black/50 sm:flex" aria-hidden="true">
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[#052e16]"><svg class="h-4 w-4 fill-current"><use href="#icon-whatsapp"/></svg></span>
+            <span>
+              <span class="block text-[11px] font-bold leading-tight text-white">Novo orçamento</span>
+              <span class="mt-0.5 block text-[10px] leading-tight text-slate-400">chegou pelo WhatsApp</span>
+            </span>
+          </div>
+          <div class="absolute -right-6 bottom-28 hidden w-40 items-center gap-2.5 rounded-xl border border-slate-700 bg-[#0b1324]/95 px-3 py-2.5 shadow-xl shadow-black/50 sm:flex" aria-hidden="true">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-400/15 text-amber-400"><svg class="icon h-4 w-4"><use href="#icon-map-pin"/></svg></span>
+            <span>
+              <span class="block text-[11px] font-bold leading-tight text-white">No Google Maps</span>
+              <span class="mt-0.5 block text-[10px] leading-tight text-slate-400">com rota até você</span>
+            </span>
+          </div>
+          <p class="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-400">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22c55e]" aria-hidden="true"></span>
+            É nesse botão que o pedido de orçamento chega.
+          </p>
         </div>
       </div>
     </section>
@@ -201,29 +244,42 @@
     <section id="beneficios" class="border-y border-slate-800 bg-[#0b1220]/90">
       <div class="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div class="max-w-3xl">
-          <p class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-400"><span class="h-px w-6 bg-amber-400" aria-hidden="true"></span>O que sua oficina recebe</p>
           <h2 class="font-display text-4xl font-black uppercase leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl">Tudo o que sua oficina precisa para não perder mais serviço para a concorrência</h2>
         </div>
-        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="cartao-servico overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5">
-            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400 shadow-inner shadow-amber-400/5"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-chat"/></svg></span>
-            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Botão Direto no WhatsApp</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">O cliente clica no celular e já cai orçando o serviço direto com você ou seu atendente.</p>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <article class="cartao-servico flex flex-col overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-4">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-chat"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Botão direto no WhatsApp</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-400">O cliente clica e já cai orçando com você ou com seu atendente.</p>
+            <div class="mt-auto space-y-2 pt-5" aria-hidden="true">
+              <p class="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-slate-800 px-3 py-2 text-xs text-slate-200">Oi, tem horário pra revisão hoje?</p>
+              <p class="w-fit max-w-[85%] rounded-lg rounded-bl-sm bg-[#22c55e] px-3 py-2 text-xs font-semibold text-[#052e16]">Temos! Me manda o modelo do carro.</p>
+            </div>
           </article>
-          <article class="cartao-servico overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5">
-            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400 shadow-inner shadow-amber-400/5"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
-            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Apareça no Mapa da sua Região</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">Clientes que precisarem de guincho, socorro ou manutenção na sua cidade vão te achar primeiro.</p>
+          <article class="cartao-servico flex flex-col justify-between overflow-hidden rounded-xl border border-amber-400/30 bg-amber-400/10 p-5 lg:col-span-2">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/15 text-amber-300"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+            <div class="mt-5">
+              <p class="font-display text-4xl font-black leading-none text-white">48h</p>
+              <h3 class="mt-2 font-display text-lg font-black uppercase leading-tight tracking-[0.01em] text-white">do briefing ao site no ar</h3>
+              <p class="mt-2 text-sm leading-relaxed text-amber-100">A gente monta, você aprova.</p>
+            </div>
           </article>
-          <article class="cartao-servico overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5">
-            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400 shadow-inner shadow-amber-400/5"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-wrench"/></svg></span>
-            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Menu Claro de Serviços</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">Seus serviços em destaque: Freios, Suspensão, Injeção Eletrônica, Ar-condicionado e Revisão para Viagem.</p>
+          <article class="cartao-servico overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-2">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Apareça no mapa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Quem procura guincho ou revisão na sua cidade te encontra primeiro.</p>
           </article>
-          <article class="cartao-servico overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5">
-            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400 shadow-inner shadow-amber-400/5"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-clock"/></svg></span>
-            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Pronto em até 48 Horas</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">Sem reuniões demoradas. A gente monta tudo e você só aprova e começa a receber clientes.</p>
+          <article class="cartao-servico flex flex-col overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-4">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-6 w-6" aria-hidden="true"><use href="#icon-wrench"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-black uppercase leading-tight tracking-[0.01em] text-white">Menu claro de serviços</h3>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-400">Seus serviços em destaque, do jeito que o cliente entende.</p>
+            <div class="mt-auto flex flex-wrap gap-2 pt-5">
+              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-300">Freios</span>
+              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-300">Suspensão</span>
+              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-300">Injeção eletrônica</span>
+              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-300">Ar-condicionado</span>
+              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-300">Revisão para viagem</span>
+            </div>
           </article>
         </div>
       </div>
@@ -233,7 +289,6 @@
     <section id="oferta" class="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
       <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-400"><span class="h-px w-6 bg-amber-400" aria-hidden="true"></span>Condição de fim de ano</p>
           <h2 class="font-display text-4xl font-black uppercase leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl">Aproveite a alta demanda de revisões de Dezembro</h2>
           <p class="mt-5 max-w-md text-base leading-relaxed text-slate-400">Enquanto seus futuros clientes pesquisam onde revisar o carro antes da viagem, sua oficina precisa estar pronta para ser encontrada.</p>
         </div>
@@ -258,7 +313,7 @@
             </div>
             <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="cta-glow mt-6 inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-[#22c55e] py-4 pl-3.5 pr-4 text-center text-base font-black uppercase tracking-wide text-[#052e16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22c55e]">
               <svg class="h-6 w-6 shrink-0 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-              <span class="sm:whitespace-nowrap">Garantir meu site com desconto agora →</span>
+              <span class="sm:whitespace-nowrap">Garantir meu site com desconto agora</span>
             </a>
             <p class="mt-3 text-center text-xs text-slate-500">Você fala direto com quem vai montar o seu site.</p>
           </div>
@@ -270,7 +325,7 @@
       </footer>
     </section>
   </main>
-  <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#22c55e] shadow-lg shadow-[#22c55e]/30 text-[#052e16] transition-transform duration-150 ease-out hover:scale-105 active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e]" aria-label="Falar no WhatsApp" style="padding-bottom: env(safe-area-inset-bottom);">
+  <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#22c55e] shadow-lg shadow-black/40 text-[#052e16] transition-transform duration-150 ease-out hover:scale-105 active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e]" aria-label="Falar no WhatsApp" style="padding-bottom: env(safe-area-inset-bottom);">
     <svg class="h-7 w-7 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
   </a>
 </body>
