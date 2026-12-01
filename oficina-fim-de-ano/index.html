@@ -6,6 +6,13 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f172a">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a">
   <meta name="color-scheme" content="light dark">
+  <!-- Meta Pixel (pixel1) · act_432492766252093 -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '530914956585862');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=530914956585862&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -328,4 +335,13 @@
   <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#22c55e] shadow-lg shadow-black/40 text-[#052e16] transition-transform duration-150 ease-out hover:scale-105 active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e]" aria-label="Falar no WhatsApp" style="padding-bottom: env(safe-area-inset-bottom);">
     <svg class="h-7 w-7 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
   </a>
+  <!-- Meta Pixel: conversão em qualquer clique de WhatsApp -->
+  <script>
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest ? event.target.closest('a[href*="wa.me/555199309404"]') : null;
+      if (!link || typeof fbq !== 'function') return;
+      var name = (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 60);
+      fbq('track', 'Lead', { content_name: name || 'whatsapp' });
+    }, { passive: true });
+  </script>
 </body>
