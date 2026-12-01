@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f172a">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1016">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Site profissional para sua oficina mecânica no ar em até 48 horas, com botão de WhatsApp, mapa e lista de serviços.">
+  <title>Site para oficina em até 48h | Klimadev</title>
   <!-- Meta Pixel (pixel1) · act_432492766252093 -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -27,108 +28,993 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Seu site de oficina pronto em até 48 horas">
   <meta property="og:description" content="Site profissional com botão de WhatsApp e mapa para captar revisões e serviços neste fim de ano.">
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <link rel="preconnect" href="https://wa.me">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ink: #0b1016;
+      --ink-soft: #121a22;
+      --surface: #172129;
+      --line: rgba(235, 240, 232, 0.18);
+      --paper: #f5f5ed;
+      --white: #f5f6ef;
+      --muted: #b6c0b8;
+      --yellow: #f7c948;
+      --yellow-deep: #e7b52d;
+      --green: #3ddc84;
+      --green-dark: #0d2b1b;
+      --danger: #ff6b57;
+      --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+      --body: "Barlow", "Trebuchet MS", system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-hard: 0 6px 0 rgba(3, 8, 4, 0.9);
+      --container: 1180px;
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
-      overscroll-behavior: none;
     }
-    input, textarea, select {
-      font-size: 16px;
-    }
-    button, [role="button"], .cta-glow {
-      touch-action: manipulation;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    h1, h2, h3 { text-wrap: balance; }
-    p { text-wrap: pretty; }
     body {
-      background-color: #0f172a;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--ink);
       background-image:
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
+        linear-gradient(rgba(245, 246, 239, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 246, 239, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
     }
-    .font-display {
-      font-family: "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", "Helvetica Neue Condensed", "Roboto Condensed", sans-serif;
-      font-stretch: condensed;
-    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 0.94; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    a { color: inherit; }
+    button, a { touch-action: manipulation; }
+    img, svg { display: block; max-width: 100%; }
+    ::selection { background: var(--yellow); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    .container { width: min(var(--container), calc(100% - 40px)); margin-inline: auto; }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
     .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
       fill: none;
       stroke: currentColor;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+    .icon-fill { fill: currentColor; stroke: none; }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      transform: translateY(-180%);
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
     .hazard {
-      background-image: repeating-linear-gradient(-45deg, #f59e0b 0 12px, #0f172a 12px 24px);
+      height: 7px;
+      background-image: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, var(--ink) 14px 28px);
     }
-    .tag-caution {
-      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+
+    /* Cabeçalho */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 22px;
     }
-    .wa-demo { position: relative; }
-    .wa-demo::after {
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(247, 201, 72, 0.55);
+      background: var(--yellow);
+      color: var(--ink);
+      transform: rotate(-4deg);
+    }
+    .brand-mark .icon { width: 23px; height: 23px; }
+    .brand-name {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .brand-name span { color: var(--yellow); }
+    .brand-tagline {
+      display: none;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(18, 26, 34, 0.85);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.12);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow-x: clip;
+      padding-block: clamp(34px, 6vw, 72px) clamp(44px, 7vw, 88px);
+    }
+    .hero-grid {
+      display: grid;
+      align-items: center;
+      gap: clamp(44px, 7vw, 72px);
+    }
+    .work-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 9px 14px 9px 12px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+    }
+    .work-order .icon { width: 16px; height: 16px; }
+    .hero h1 {
+      max-width: 12ch;
+      font-size: clamp(3.15rem, 8.2vw, 5.8rem);
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+    .hero h1 span { display: block; color: var(--yellow); }
+    .hero-lede {
+      max-width: 36rem;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      line-height: 1.65;
+    }
+    .hero-lede strong { color: var(--white); font-weight: 700; }
+    .button {
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      box-shadow: var(--shadow-hard);
+      color: var(--green-dark);
+      cursor: pointer;
+      font-family: var(--display);
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.035em;
+      line-height: 1;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 180ms ease;
+    }
+    .button .icon-fill { width: 23px; height: 23px; }
+    .button:hover { background: #52e892; box-shadow: 0 8px 0 rgba(3, 8, 4, 0.9); transform: translateY(-2px); }
+    .button:active { box-shadow: 0 2px 0 rgba(3, 8, 4, 0.9); transform: translateY(4px); }
+    .hero-actions { margin-top: 30px; }
+    .hero-actions .button { width: 100%; }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 18px;
+      margin: 18px 0 0;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      list-style: none;
+    }
+    .hero-trust li { display: flex; align-items: center; gap: 7px; }
+    .hero-trust .icon { width: 15px; height: 15px; color: var(--green); }
+
+    .phone-stage {
+      position: relative;
+      width: min(100%, 380px);
+      margin-inline: auto;
+      padding: 22px 16px 34px;
+    }
+    .phone-stage::before {
       content: "";
       position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      border: 2px solid #22c55e;
+      z-index: -1;
+      top: 12%;
+      left: 50%;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(247, 201, 72, 0.3);
+      border-radius: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      box-shadow: 0 0 0 28px rgba(247, 201, 72, 0.035), 0 0 0 56px rgba(247, 201, 72, 0.02);
+    }
+    .phone {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      width: min(100%, 292px);
+      margin-inline: auto;
+      padding: 7px;
+      border: 1px solid rgba(245, 246, 239, 0.34);
+      border-radius: 34px;
+      background: #252d33;
+      box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform: rotate(2.4deg);
+    }
+    .phone-screen {
+      overflow: hidden;
+      border: 1px solid rgba(245, 246, 239, 0.12);
+      border-radius: 27px;
+      background: #080e13;
+    }
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      color: #96a29c;
+      font-size: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .phone-notch { width: 52px; height: 13px; border-radius: 20px; background: #020405; }
+    .phone-url {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #1b252d;
+      background: #0d141a;
+      color: #aeb8b2;
+      font-size: 8px;
+    }
+    .phone-url .icon { width: 11px; height: 11px; color: #7e8b84; }
+    .phone-url span {
+      flex: 1;
+      overflow: hidden;
+      padding: 4px 6px;
+      border-radius: 3px;
+      background: #1b252d;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .demo { display: grid; gap: 10px; padding: 11px; }
+    .demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .demo-brand { display: flex; align-items: center; gap: 7px; }
+    .demo-brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(247, 201, 72, 0.42);
+      background: rgba(247, 201, 72, 0.1);
+      color: var(--yellow);
+    }
+    .demo-brand-mark .icon { width: 17px; height: 17px; }
+    .demo-name {
+      color: var(--white);
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .demo-sub {
+      margin-top: 3px;
+      color: var(--yellow);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      padding: 4px 6px;
+      border: 1px solid rgba(61, 220, 132, 0.3);
+      background: rgba(61, 220, 132, 0.08);
+      color: #70e7a5;
+      font-size: 7px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .open-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .demo-hero {
+      padding: 12px;
+      border: 1px solid rgba(247, 201, 72, 0.26);
+      background: #111a20;
+    }
+    .demo-hero-label {
+      color: var(--green);
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .demo-hero-title {
+      margin-top: 5px;
+      color: var(--white);
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+    .demo-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 9px;
+      color: #c1cac4;
+      font-size: 8px;
+    }
+    .demo-location .icon { width: 11px; height: 11px; color: var(--yellow); }
+    .demo-services { display: grid; gap: 6px; }
+    .demo-service {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      border: 1px solid #26313a;
+      background: #111a20;
+      color: #dce3dd;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .demo-service span { display: flex; align-items: center; gap: 6px; }
+    .demo-service .icon { width: 13px; height: 13px; color: var(--yellow); }
+    .demo-service b { color: #7f8c85; font-size: 12px; font-weight: 400; }
+    .demo-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 33px;
+      border-radius: 4px;
+      background: #25d366;
+      color: #04130a;
+      font-family: var(--display);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .demo-cta .icon-fill { width: 14px; height: 14px; }
+    .demo-map {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px;
+      border: 1px solid #202b32;
+      background: #0b1217;
+    }
+    .demo-map-icon {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      flex: none;
+      place-items: center;
+      background: rgba(247, 201, 72, 0.12);
+      color: var(--yellow);
+    }
+    .demo-map-icon .icon { width: 13px; height: 13px; }
+    .demo-map strong { display: block; color: #dce3dd; font-size: 8px; }
+    .demo-map small { display: block; color: #839088; font-size: 7px; }
+
+    .lead-note, .map-note {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      max-width: 190px;
+      padding: 10px 12px;
+      border: 1px solid rgba(245, 246, 239, 0.24);
+      background: #182128;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.9);
+      color: var(--white);
+      font-size: 0.7rem;
+      line-height: 1.35;
+    }
+    .lead-note { top: 88px; left: -4px; }
+    .map-note { right: -4px; bottom: 100px; }
+    .lead-note-icon, .map-note-icon {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #07130b;
+    }
+    .lead-note-icon .icon-fill, .map-note-icon .icon { width: 14px; height: 14px; }
+    .map-note-icon { background: rgba(247, 201, 72, 0.14); color: var(--yellow); }
+    .lead-note strong, .map-note strong { display: block; font-size: 0.73rem; line-height: 1.25; }
+    .lead-note span, .map-note span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.66rem; }
+    .sticker {
+      position: absolute;
+      z-index: 4;
+      top: 3px;
+      right: -2px;
+      display: grid;
+      width: 78px;
+      height: 78px;
+      place-content: center;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      color: var(--ink);
+      text-align: center;
+      transform: rotate(8deg);
+    }
+    .sticker strong {
+      font-family: var(--display);
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.8;
+    }
+    .sticker span {
+      margin-top: 4px;
+      font-size: 0.55rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .stage-caption {
+      position: relative;
+      z-index: 4;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .stage-caption strong { color: var(--white); }
+
+    .hero-facts {
+      display: grid;
+      gap: 0;
+      margin: clamp(38px, 6vw, 62px) 0 0;
+      padding: 0;
+      border-block: 1px solid var(--line);
+      list-style: none;
+    }
+    .hero-facts li {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .hero-facts li + li { border-top: 1px solid var(--line); }
+    .hero-facts .icon { color: var(--yellow); }
+    .hero-facts strong { color: var(--white); font-weight: 700; }
+
+    /* Benefícios */
+    .benefits {
+      padding-block: clamp(56px, 8vw, 100px);
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .section-heading {
+      display: grid;
+      gap: 18px;
+      align-items: end;
+    }
+    .benefits h2, .offer h2 {
+      max-width: 18ch;
+      font-size: clamp(2.65rem, 6.2vw, 4.7rem);
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+    .benefits h2 em {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 0.1em;
+      padding: 0.04em 0.12em 0.09em;
+      background: var(--ink);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      color: var(--yellow);
+      font-style: normal;
+      line-height: 1.01;
+    }
+    .offer h2 em { color: var(--yellow); font-style: normal; }
+    .benefits .section-heading > p {
+      max-width: 30rem;
+      color: #3c3b27;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+    .benefit-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: clamp(32px, 5vw, 48px);
+    }
+    .benefit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 245px;
+      padding: clamp(20px, 3vw, 30px);
+      border: 1px solid rgba(11, 16, 22, 0.32);
+      background: rgba(245, 245, 237, 0.34);
+    }
+    .benefit-icon { display: inline-flex; color: #203023; }
+    .benefit-icon .icon { width: 27px; height: 27px; }
+    .benefit-header { display: flex; align-items: center; gap: 12px; }
+    .benefit h3 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+    .benefit p { margin-top: 10px; font-size: 0.94rem; font-weight: 500; line-height: 1.55; }
+    .benefit-dark {
+      border-color: #24312b;
+      background: var(--ink-soft);
+      color: var(--white);
+    }
+    .benefit-dark .benefit-icon { color: var(--yellow); }
+    .benefit-dark p { color: var(--muted); }
+    .benefit-chat .benefit-header { margin-bottom: 20px; }
+    .chat {
+      display: grid;
+      gap: 8px;
+      margin-top: auto;
+      padding: 13px;
+      border: 1px solid #2a353e;
+      background: #0a1117;
+    }
+    .bubble {
+      max-width: 90%;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      line-height: 1.4;
+    }
+    .bubble time { margin-left: 6px; font-size: 0.63rem; opacity: 0.66; white-space: nowrap; }
+    .bubble-client {
+      justify-self: end;
+      border-radius: 7px 7px 2px 7px;
+      background: #28343d;
+      color: var(--white);
+    }
+    .bubble-shop {
+      justify-self: start;
+      border-radius: 7px 7px 7px 2px;
+      background: #25d366;
+      color: #04130a;
+      font-weight: 600;
+    }
+    .benefit-deadline { background: #f9d56d; }
+    .benefit .deadline-number {
+      margin-top: auto;
+      font-family: var(--display);
+      font-size: clamp(5rem, 12vw, 8rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 0.72;
+    }
+    .benefit .deadline-number span {
+      display: block;
+      margin-top: 16px;
+      color: #353a28;
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .benefit-map .benefit-header { margin-bottom: 18px; }
+    .map-preview {
+      display: grid;
+      gap: 11px;
+      margin-top: auto;
+      padding: 14px;
+      border: 1px solid rgba(11, 16, 22, 0.24);
+      background: var(--paper);
+    }
+    .map-route {
+      position: relative;
+      height: 44px;
+      overflow: hidden;
+      border: 1px solid #d4d5c7;
+      background:
+        linear-gradient(112deg, transparent 44%, #d7d8ca 44% 48%, transparent 48%),
+        linear-gradient(18deg, transparent 58%, #d7d8ca 58% 62%, transparent 62%),
+        #ecece1;
+    }
+    .map-route::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 26px;
+      width: 1px;
+      height: 20px;
+      background: var(--ink);
+      transform: rotate(28deg);
+    }
+    .map-route::after {
+      content: "";
+      position: absolute;
+      top: 11px;
+      right: 24px;
+      width: 9px;
+      height: 9px;
+      border: 4px solid var(--green-dark);
+      border-radius: 50% 50% 50% 0;
+      background: var(--green);
+      transform: rotate(-45deg);
+    }
+    .map-preview p {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      overflow: hidden;
+      color: #28352d;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .map-preview p::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #168b4d; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .service-tags span {
+      padding: 6px 9px;
+      border: 1px solid #3c4a42;
+      background: rgba(245, 246, 239, 0.05);
+      color: #dce3dd;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Oferta */
+    .offer { padding-block: clamp(58px, 9vw, 108px) 0; }
+    .offer-grid { display: grid; align-items: center; gap: clamp(40px, 7vw, 64px); }
+    .offer h2 em { color: var(--yellow); }
+    .offer-copy > p {
+      max-width: 33rem;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+    .offer-points {
+      display: grid;
+      gap: 13px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .offer-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .offer-points .icon { width: 18px; height: 18px; margin-top: 2px; color: var(--green); }
+    .offer-points strong { color: var(--white); }
+
+    .price-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #ffe59b;
+      background: var(--yellow);
+      box-shadow: 12px 12px 0 rgba(247, 201, 72, 0.12);
+      color: var(--ink);
+    }
+    .price-card .hazard { height: 6px; }
+    .price-body { padding: clamp(22px, 4vw, 34px); }
+    .price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(11, 16, 22, 0.26);
+    }
+    .price-label {
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .price-save {
+      padding: 5px 7px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: var(--display);
+      font-size: 0.83rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .price-old { margin-top: 17px; color: #44462f; font-size: 0.86rem; font-weight: 600; }
+    .price-old s { text-decoration-thickness: 2px; }
+    .price-number {
+      margin-top: 4px;
+      font-family: var(--display);
+      font-size: clamp(4.5rem, 11vw, 6.4rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.85;
+    }
+    .price-number small {
+      font-family: var(--body);
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      vertical-align: 14px;
+    }
+    .price-installment { margin-top: 8px; color: #45472f; font-size: 0.86rem; font-weight: 600; }
+    .price-divider { margin: 20px 0; border: 0; border-top: 1px dashed rgba(11, 16, 22, 0.44); }
+    .bonus { display: flex; align-items: flex-start; gap: 10px; }
+    .bonus-icon {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--green);
+    }
+    .bonus-icon .icon { width: 14px; height: 14px; }
+    .bonus p { color: #30321f; font-size: 0.86rem; line-height: 1.5; }
+    .bonus strong { color: var(--ink); }
+    .scarce {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 17px;
+      padding: 11px 12px;
+      border: 1px solid rgba(11, 16, 22, 0.36);
+      background: rgba(255, 255, 255, 0.28);
+      font-size: 0.83rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .scarce .icon { width: 17px; height: 17px; margin-top: 1px; flex: none; }
+    .price-card .button {
+      width: 100%;
+      margin-top: 20px;
+      background: var(--ink);
+      box-shadow: 0 5px 0 #1e6b3c;
+      color: var(--white);
+    }
+    .price-card .button:hover { background: #17251f; }
+    .price-contact { margin-top: 11px; color: #393b26; font-size: 0.75rem; font-weight: 600; text-align: center; }
+
+    .other-business {
+      margin-top: clamp(42px, 7vw, 70px);
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: rgba(18, 26, 34, 0.72);
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.65;
+      text-align: center;
+    }
+    .other-business strong { color: var(--white); }
+    .text-link {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration-line: underline;
+      text-decoration-color: rgba(247, 201, 72, 0.62);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      transition: color 160ms ease, text-decoration-color 160ms ease;
+    }
+    .text-link:hover { color: var(--yellow); text-decoration-color: var(--yellow); }
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: clamp(44px, 7vw, 70px);
+      padding-block: 24px 8.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-align: center;
+    }
+    .footer-wa { display: inline-flex; align-items: center; gap: 8px; color: var(--white); font-weight: 600; text-decoration: none; }
+    .footer-wa .icon-fill { width: 17px; height: 17px; color: var(--green); }
+    .footer-wa:hover { color: var(--yellow); }
+
+    .floating-wa {
+      position: fixed;
+      z-index: 40;
+      right: 24px;
+      bottom: 24px;
+      display: none;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      border: 1px solid #0a311b;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 9px 0 rgba(3, 8, 4, 0.75);
+      color: #06150c;
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+    .floating-wa .icon-fill { width: 28px; height: 28px; }
+    .floating-wa:hover { box-shadow: 0 11px 0 rgba(3, 8, 4, 0.75); transform: translateY(-2px); }
+    .floating-wa:active { box-shadow: 0 4px 0 rgba(3, 8, 4, 0.75); transform: translateY(3px); }
+
+    .mobile-bar {
+      position: fixed;
+      z-index: 50;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      visibility: hidden;
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
+      border-top: 1px solid #334039;
+      background: #111a20;
       opacity: 0;
-      pointer-events: none;
+      transform: translateY(100%);
+      transition: transform 220ms var(--ease-out), opacity 180ms ease, visibility 0s linear 220ms;
+    }
+    .mobile-bar.is-visible {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 220ms var(--ease-out), opacity 180ms ease;
+    }
+    .mobile-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(100%, 520px); margin-inline: auto; }
+    .mobile-price { color: var(--white); font-family: var(--display); font-size: 1.6rem; font-weight: 900; line-height: 0.9; }
+    .mobile-price span { color: var(--yellow); font-family: var(--body); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+    .mobile-deadline { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--green); font-size: 0.66rem; font-weight: 700; }
+    .mobile-deadline::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .mobile-bar .button { min-height: 44px; padding: 10px 13px; font-size: 0.92rem; box-shadow: 0 3px 0 rgba(3, 8, 4, 0.9); white-space: nowrap; }
+    .mobile-bar .button .icon-fill { width: 18px; height: 18px; }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes stage-in {
+      from { opacity: 0; transform: translateY(24px) rotate(-1deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0); }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .wa-demo::after { animation: wa-ring 2.8s var(--ease-out) 0.9s 2; }
+      .hero-copy { animation: rise-in 620ms var(--ease-out) both; }
+      .phone-stage { animation: stage-in 760ms var(--ease-out) 90ms both; }
+      .hero-facts { animation: rise-in 620ms var(--ease-out) 220ms both; }
     }
-    @keyframes wa-ring {
-      0% { opacity: 0.85; transform: scale(1); }
-      55%, 100% { opacity: 0; transform: scale(1.45); }
+
+    @media (min-width: 640px) {
+      .brand-tagline { display: block; }
+      .hero-actions .button { width: auto; min-width: 372px; }
+      .hero-facts { grid-template-columns: repeat(3, 1fr); }
+      .hero-facts li + li { border-top: 0; border-left: 1px solid var(--line); padding-left: 20px; }
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+      .phone-stage { padding-inline: 8px; }
+      .lead-note { left: -10px; }
+      .map-note { right: -10px; }
     }
-    .cta-glow {
-      transform: translateZ(0);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 18px -12px rgba(2, 6, 23, 0.95);
-      transition: transform 180ms var(--ease-out), box-shadow 180ms ease, background-color 180ms ease;
+    @media (min-width: 768px) {
+      .availability { padding: 9px 14px; font-size: 0.8rem; }
+      .offer-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .site-footer { flex-direction: row; padding-bottom: 34px; text-align: left; }
     }
-    .cta-glow:active { transform: scale(0.96); }
-    .cartao-servico {
-      position: relative;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 32px -24px rgba(0, 0, 0, 0.9);
-      transition: transform 180ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.07fr) minmax(360px, 0.93fr); }
+      .hero-copy { padding-top: 0; }
+      .hero-actions .button { min-width: 390px; }
+      .phone-stage { width: min(100%, 430px); }
+      .phone { width: 318px; }
+      .sticker { right: 4px; }
+      .lead-note { top: 108px; left: -2px; max-width: 205px; }
+      .map-note { right: -2px; bottom: 118px; max-width: 196px; }
+      .stage-caption { margin-top: 4px; }
+      .section-heading { grid-template-columns: minmax(0, 1.42fr) minmax(280px, 0.58fr); gap: clamp(32px, 5vw, 64px); }
+      .benefit-grid { grid-template-columns: repeat(12, 1fr); }
+      .benefit-whatsapp { grid-column: span 7; }
+      .benefit-deadline { grid-column: span 5; }
+      .benefit-map { grid-column: span 5; }
+      .benefit-services { grid-column: span 7; }
+      .offer-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
+      .price-card { max-width: 540px; justify-self: end; width: 100%; }
+      .floating-wa { display: grid; }
+      .mobile-bar { display: none; }
     }
-    .cartao-servico::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 2px;
-      background: #f59e0b;
-      transform: scaleX(0.16);
-      transform-origin: left;
-      transition: transform 220ms var(--ease-out);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .cta-glow:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 14px 26px -14px rgba(2, 6, 23, 1); }
-      .cartao-servico:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.4); background-color: rgba(17, 26, 45, 0.95); }
-      .cartao-servico:hover::before { transform: scaleX(1); }
+    @media (max-width: 420px) {
+      .container { width: min(var(--container), calc(100% - 30px)); }
+      .hero h1 { font-size: clamp(2.8rem, 14.5vw, 3.35rem); }
+      .brand-name { font-size: 1.62rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .phone-stage { padding-inline: 10px; }
+      .lead-note { left: -2px; max-width: 170px; }
+      .map-note { right: -2px; max-width: 170px; }
+      .sticker { width: 66px; height: 66px; right: 0; }
+      .sticker strong { font-size: 1.6rem; }
+      .phone { width: min(100%, 264px); }
+      .offer-points { grid-template-columns: 1fr; }
+      .price-card { box-shadow: 7px 7px 0 rgba(247, 201, 72, 0.12); }
+      .price-top { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .mobile-bar .button { padding-inline: 10px; font-size: 0.83rem; }
+      .mobile-price { font-size: 1.4rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden bg-transparent font-sans text-slate-200 antialiased selection:bg-[#22c55e] selection:text-[#052e16]">
+<body class="site">
   <!-- Biblioteca SVG local: ícones leves, consistentes e sem dependências externas -->
-  <svg xmlns="http://www.w3.org/2000/svg" class="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
     <defs>
       <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
       <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -136,7 +1022,6 @@
       <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M12 2v1M22 12h-1"/></symbol>
       <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.8-4.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="m13 7-3 5h4l-3 5"/></symbol>
       <symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="icon-droplet" viewBox="0 0 24 24"><path d="M12 2.7S5 10.1 5 14.5a7 7 0 0 0 14 0C19 10.1 12 2.7 12 2.7Z"/><path d="M9 16a3 3 0 0 0 3 2"/></symbol>
       <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.6 18a2 2 0 0 0 1.8 3h15.2a2 2 0 0 0 1.8-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
       <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
       <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
@@ -144,212 +1029,160 @@
     </defs>
   </svg>
 
-  <a href="#oferta" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#22c55e] focus:px-4 focus:py-3 focus:font-bold focus:text-[#052e16]">Ir para a oferta</a>
-  <div class="h-1.5 w-full hazard" aria-hidden="true"></div>
+  <a href="#oferta" class="skip-link">Ir para a oferta</a>
+  <div class="hazard" aria-hidden="true"></div>
 
-  <header class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-    <div class="flex items-center gap-3">
-      <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-400/10 text-amber-400">
-        <svg class="icon h-5 w-5" aria-hidden="true"><use href="#icon-wrench"/></svg>
+  <header class="site-header container">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon"><use href="#icon-wrench"/></svg>
       </span>
-      <div class="flex items-baseline gap-2">
-        <span class="font-display text-2xl font-black uppercase tracking-tight text-white">Klima<span class="text-amber-400">dev</span></span>
-        <span class="hidden border-l border-slate-700 pl-2 text-xs font-semibold uppercase tracking-widest text-slate-400 sm:inline">Sites para oficinas</span>
-      </div>
+      <span class="brand-name">Klima<span>dev</span></span>
+      <span class="brand-tagline">Sites para<br>oficinas</span>
     </div>
-    <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-semibold text-slate-300">
-      <span class="h-2 w-2 shrink-0 rounded-full bg-[#22c55e] shadow-[0_0_0_4px_rgba(34,197,94,0.1)]" aria-hidden="true"></span>
-      <span class="sm:hidden">Pronto em 48h</span>
-      <span class="hidden sm:inline">Entrega em até 48h</span>
+    <span class="availability">
+      <span class="availability-dot" aria-hidden="true"></span>
+      Entrega em até 48h
     </span>
   </header>
 
   <main>
     <!-- Dobra 1: proposta de valor -->
-    <section id="inicio" class="relative mx-auto w-full max-w-6xl overflow-hidden px-5 pb-20 pt-8 sm:px-8 sm:pb-28 sm:pt-12 lg:pt-16">
-      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div class="absolute inset-0" style="background-image: radial-gradient(85% 55% at 18% -6%, rgba(251, 191, 36, 0.12), transparent 62%)"></div>
-      </div>
-      <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-        <div>
-          <p class="tag-caution font-display mb-5 inline-flex items-center gap-2 bg-amber-400 px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-[#1c1200]">
-            <svg class="icon h-3.5 w-3.5 shrink-0" aria-hidden="true"><use href="#icon-wrench"/></svg>
-            O.S. Fim de Ano · Vagas limitadas
+    <section id="inicio" class="hero container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="work-order">
+            <svg class="icon" aria-hidden="true"><use href="#icon-wrench"/></svg>
+            O.S. Fim de Ano · 5 vagas
           </p>
-          <h1 class="font-display max-w-3xl text-[2.15rem] font-black leading-[1.04] tracking-[-0.015em] text-white sm:text-[2.9rem] lg:text-[3.15rem]">
-            Encha os elevadores da sua oficina <span class="text-amber-400">antes das viagens de fim de ano.</span>
-          </h1>
-          <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Site profissional da sua mecânica no ar em até 48 horas, com botão de WhatsApp, mapa e lista de serviços.
+          <h1>Encha os elevadores da sua oficina <span>antes das viagens.</span></h1>
+          <p class="hero-lede">
+            Site profissional da sua mecânica no ar em <strong>até 48 horas</strong>, com botão de WhatsApp, mapa e lista de serviços. O cliente encontra. O celular toca.
           </p>
-          <div class="mt-8 max-w-xl">
-            <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="cta-glow inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-[#22c55e] py-4 pl-3.5 pr-4 text-center text-base font-black uppercase tracking-wide text-[#052e16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22c55e]">
-              <svg class="h-6 w-6 shrink-0 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-              <span class="sm:whitespace-nowrap">Quero ver um modelo pronto</span>
+          <div class="hero-actions">
+            <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="button">
+              <svg class="icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+              Quero ver um modelo pronto
             </a>
           </div>
+          <ul class="hero-trust">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Sem mensalidade</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Aprova antes de publicar</li>
+          </ul>
         </div>
 
-        <!-- Mockup construído em HTML/CSS, sem imagens externas: prévia real do site -->
-        <div class="relative mx-auto w-full max-w-[350px] lg:mx-auto">
-          <div class="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] sm:-inset-10" style="background-image: radial-gradient(60% 55% at 50% 32%, rgba(251, 191, 36, 0.14), transparent 72%)" aria-hidden="true"></div>
-          <div class="rounded-[2.4rem] border border-slate-600/70 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 p-2 shadow-2xl shadow-black/60 ring-1 ring-white/5" aria-hidden="true">
-            <div class="overflow-hidden rounded-[1.9rem] border border-slate-700 bg-[#090f1d]">
-              <div class="flex items-center justify-between bg-[#0b1324] px-4 py-2 text-[9px] tabular-nums text-slate-400"><span>9:41</span><span class="h-4 w-14 rounded-full bg-slate-950"></span><span>5G</span></div>
-              <div class="flex items-center gap-1.5 border-b border-slate-800 bg-slate-950/80 px-3 py-2 text-[9px]">
-                <svg class="icon h-3 w-3 shrink-0 text-slate-500" aria-hidden="true"><use href="#icon-lock"/></svg>
-                <span class="flex-1 truncate rounded bg-slate-800 px-2 py-1 text-slate-300">suaoficina.com.br</span>
+        <!-- Mockup construído em HTML/CSS, sem imagens externas -->
+        <div class="phone-stage">
+          <div class="sticker" aria-hidden="true"><strong>48h</strong><span>para publicar</span></div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-status"><span>9:41</span><span class="phone-notch"></span><span>5G</span></div>
+              <div class="phone-url">
+                <svg class="icon"><use href="#icon-lock"/></svg>
+                <span>suaoficina.com.br</span>
               </div>
-              <div class="space-y-3 p-3.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#icon-wrench"/></svg></span>
+              <div class="demo">
+                <div class="demo-head">
+                  <div class="demo-brand">
+                    <span class="demo-brand-mark"><svg class="icon"><use href="#icon-wrench"/></svg></span>
                     <div>
-                      <p class="font-display text-lg font-black uppercase leading-none text-white">Auto Center</p>
-                      <p class="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-amber-400">Sua oficina aqui</p>
+                      <p class="demo-name">Auto Center</p>
+                      <p class="demo-sub">Sua oficina aqui</p>
                     </div>
                   </div>
-                  <span class="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-2 py-1 text-[8px] font-bold text-[#4ade80]"><span class="h-1.5 w-1.5 rounded-full bg-[#22c55e]"></span>Aberto</span>
+                  <span class="open-pill">Aberto</span>
                 </div>
-                <div class="rounded-xl border border-amber-400/20 bg-slate-900/70 p-3.5">
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-[#4ade80]">Seu carro pronto para a viagem</p>
-                  <p class="mt-1.5 font-display text-[1.3rem] font-black uppercase leading-tight text-white">Revisão preventiva com diagnóstico completo.</p>
-                  <div class="mt-3 flex items-center gap-1.5 text-[9px] text-slate-300"><svg class="icon h-3 w-3 text-amber-400" aria-hidden="true"><use href="#icon-map-pin"/></svg>Atendimento na sua região</div>
+                <div class="demo-hero">
+                  <p class="demo-hero-label">Seu carro pronto para a viagem</p>
+                  <p class="demo-hero-title">Revisão com diagnóstico completo.</p>
+                  <div class="demo-location"><svg class="icon"><use href="#icon-map-pin"/></svg>Atendimento na sua região</div>
                 </div>
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2.5">
-                    <span class="flex items-center gap-2 text-[11px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-shield-check"/></svg>Revisão para viagem</span><span class="text-xs text-slate-500">›</span>
-                  </div>
-                  <div class="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2.5">
-                    <span class="flex items-center gap-2 text-[11px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-wrench"/></svg>Freios e suspensão</span><span class="text-xs text-slate-500">›</span>
-                  </div>
-                  <div class="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2.5">
-                    <span class="flex items-center gap-2 text-[11px] font-bold text-slate-200"><svg class="icon h-4 w-4 text-amber-400" aria-hidden="true"><use href="#icon-bolt"/></svg>Injeção eletrônica</span><span class="text-xs text-slate-500">›</span>
-                  </div>
+                <div class="demo-services">
+                  <div class="demo-service"><span><svg class="icon"><use href="#icon-shield-check"/></svg>Revisão para viagem</span><b>›</b></div>
+                  <div class="demo-service"><span><svg class="icon"><use href="#icon-wrench"/></svg>Freios e suspensão</span><b>›</b></div>
+                  <div class="demo-service"><span><svg class="icon"><use href="#icon-bolt"/></svg>Injeção eletrônica</span><b>›</b></div>
                 </div>
-                <div class="wa-demo flex items-center justify-center gap-1.5 rounded-lg bg-[#22c55e] px-3 py-3 text-[10px] font-black uppercase tracking-wide text-[#052e16] shadow-lg shadow-black/30"><svg class="h-3.5 w-3.5 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>Pedir orçamento agora</div>
-                <div class="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2">
-                  <span class="flex h-7 w-7 items-center justify-center rounded-md bg-amber-400/15 text-amber-400"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
-                  <div><p class="text-[9px] font-bold text-slate-200">Estamos perto de você</p><p class="text-[8px] text-slate-500">Toque para ver a rota no mapa</p></div>
+                <div class="demo-cta"><svg class="icon-fill"><use href="#icon-whatsapp"/></svg>Pedir orçamento agora</div>
+                <div class="demo-map">
+                  <span class="demo-map-icon"><svg class="icon"><use href="#icon-map-pin"/></svg></span>
+                  <div><strong>Estamos perto de você</strong><small>Toque para ver a rota no mapa</small></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="mt-4 grid grid-cols-2 gap-2.5" aria-hidden="true">
-            <div class="flex items-start gap-2.5 rounded-xl border border-[#22c55e]/30 bg-[#0b1324]/95 px-3 py-2.5 shadow-lg shadow-black/40">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#22c55e] text-[#052e16]"><svg class="h-3.5 w-3.5 fill-current"><use href="#icon-whatsapp"/></svg></span>
-              <span>
-                <span class="block text-[11px] font-bold leading-tight text-white">Novo orçamento</span>
-                <span class="mt-0.5 block text-[10px] leading-tight text-slate-400">chegou pelo WhatsApp</span>
-              </span>
-            </div>
-            <div class="flex items-start gap-2.5 rounded-xl border border-slate-700 bg-[#0b1324]/95 px-3 py-2.5 shadow-lg shadow-black/40">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-400/15 text-amber-400"><svg class="icon h-3.5 w-3.5"><use href="#icon-map-pin"/></svg></span>
-              <span>
-                <span class="block text-[11px] font-bold leading-tight text-white">No Google Maps</span>
-                <span class="mt-0.5 block text-[10px] leading-tight text-slate-400">com rota até você</span>
-              </span>
-            </div>
+          <div class="lead-note" aria-hidden="true">
+            <span class="lead-note-icon"><svg class="icon-fill"><use href="#icon-whatsapp"/></svg></span>
+            <span><strong>Novo orçamento</strong><span>chegou pelo WhatsApp</span></span>
           </div>
-          <p class="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-300">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22c55e]" aria-hidden="true"></span>
-            É nesse botão que o pedido de orçamento chega.
-          </p>
+          <div class="map-note" aria-hidden="true">
+            <span class="map-note-icon"><svg class="icon"><use href="#icon-map-pin"/></svg></span>
+            <span><strong>No Google Maps</strong><span>com rota até você</span></span>
+          </div>
+          <p class="stage-caption">É nesse botão que o pedido de orçamento chega. <strong>Prévia real do site.</strong></p>
         </div>
       </div>
+
+      <ul class="hero-facts">
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg><span><strong>WhatsApp direto:</strong> o cliente já cai orçando.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg><span><strong>Mapa integrado:</strong> sua oficina fica fácil de achar.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg><span><strong>Publicação em 48h:</strong> sem reunião demorada.</span></li>
+      </ul>
     </section>
 
     <!-- Dobra 2: entregáveis -->
-    <section id="beneficios" class="border-y border-slate-800 bg-[#0b1220]/90">
-      <div class="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div class="max-w-3xl">
-          <h2 class="font-display text-3xl font-black leading-[1.1] tracking-[-0.015em] text-white sm:text-4xl lg:text-[2.75rem]">Tudo o que sua oficina precisa para <span class="text-amber-400">não perder serviço</span> para a concorrência</h2>
+    <section id="beneficios" class="benefits">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Tudo o que sua oficina precisa para <em>não perder serviço.</em></h2>
+          <p>Da busca no Google ao orçamento no WhatsApp: cada parte tem uma função. Nada de site bonito que não traz cliente.</p>
         </div>
-        <!-- Mobile: checklist compacto em formato de Ordem de Serviço (O.S.) -->
-        <ol class="mt-8 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/70 sm:hidden">
-          <li class="flex items-start gap-3.5 p-4">
-            <span class="font-display mt-0.5 text-sm font-black text-amber-400">01</span>
-            <div>
-              <h3 class="font-display text-base font-black text-white">Botão direto no WhatsApp</h3>
-              <p class="mt-0.5 text-sm text-slate-300">O cliente clica e já cai orçando com você.</p>
+
+        <div class="benefit-grid">
+          <article class="benefit benefit-dark benefit-whatsapp benefit-chat">
+            <div class="benefit-header">
+              <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chat"/></svg></span>
+              <h3>Botão direto no WhatsApp</h3>
             </div>
-          </li>
-          <li class="flex items-start gap-3.5 p-4">
-            <span class="font-display mt-0.5 text-sm font-black text-amber-400">02</span>
-            <div>
-              <h3 class="font-display text-base font-black text-white">No ar em até 48h</h3>
-              <p class="mt-0.5 text-sm text-slate-300">A gente monta tudo, você aprova no celular.</p>
-            </div>
-          </li>
-          <li class="flex items-start gap-3.5 p-4">
-            <span class="font-display mt-0.5 text-sm font-black text-amber-400">03</span>
-            <div>
-              <h3 class="font-display text-base font-black text-white">Apareça no mapa</h3>
-              <p class="mt-0.5 text-sm text-slate-300">Quem busca revisão ou guincho na região te acha primeiro.</p>
-            </div>
-          </li>
-          <li class="flex items-start gap-3.5 p-4">
-            <span class="font-display mt-0.5 text-sm font-black text-amber-400">04</span>
-            <div>
-              <h3 class="font-display text-base font-black text-white">Menu claro de serviços</h3>
-              <p class="mt-0.5 text-sm text-slate-300">Freios, suspensão, injeção, ar e revisão de viagem.</p>
-            </div>
-          </li>
-        </ol>
-        <!-- Desktop/Tablet: bento assimétrico -->
-        <div class="mt-10 hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-6">
-          <article class="cartao-servico flex flex-col overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-4">
-            <div class="flex items-center gap-3">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#icon-chat"/></svg></span>
-              <h3 class="font-display text-xl font-black leading-tight text-white">Botão direto no WhatsApp</h3>
-            </div>
-            <p class="mt-2.5 max-w-md text-sm leading-relaxed text-slate-300">O cliente clica e já cai orçando com você ou com seu atendente.</p>
-            <div class="mt-4 space-y-2 rounded-lg border border-slate-800/90 bg-slate-950/60 p-3">
-              <div class="ml-auto w-fit max-w-[85%] rounded-lg rounded-br-sm bg-slate-800 px-3 py-1.5 text-xs text-slate-200">
-                Oi, tem horário pra revisão hoje? <span class="ml-1.5 text-[10px] text-slate-400">14:02</span>
-              </div>
-              <div class="w-fit max-w-[85%] rounded-lg rounded-bl-sm bg-[#22c55e] px-3 py-1.5 text-xs font-semibold text-[#052e16]">
-                Temos! Me manda o modelo do carro. <span class="ml-1.5 text-[10px] text-[#052e16]/80">14:03 ✓✓</span>
-              </div>
+            <p>O cliente clica e já cai orçando com você ou com seu atendente.</p>
+            <div class="chat" aria-label="Exemplo de conversa no WhatsApp">
+              <div class="bubble bubble-client">Oi, tem horário pra revisão hoje? <time>14:02</time></div>
+              <div class="bubble bubble-shop">Temos! Me manda o modelo do carro. <time>14:03 ✓✓</time></div>
             </div>
           </article>
-          <article class="cartao-servico flex flex-col justify-between overflow-hidden rounded-xl border border-amber-400/30 bg-amber-400/10 p-5 lg:col-span-2">
-            <div class="flex items-center justify-between">
-              <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/15 text-amber-300"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#icon-clock"/></svg></span>
-              <span class="font-display text-4xl font-black leading-none text-white">48h</span>
+
+          <article class="benefit benefit-deadline">
+            <div class="benefit-header">
+              <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+              <h3>Do briefing ao site no ar</h3>
             </div>
-            <div class="mt-4">
-              <h3 class="font-display text-lg font-black leading-tight text-white">Do briefing ao site no ar</h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-amber-100">Sem reunião demorada: a gente monta e você aprova no celular.</p>
+            <p>Sem reunião demorada: a gente monta e você aprova no celular.</p>
+            <p class="deadline-number">48h<span>para publicar</span></p>
+          </article>
+
+          <article class="benefit benefit-map">
+            <div class="benefit-header">
+              <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
+              <h3>Apareça no mapa</h3>
+            </div>
+            <p>Quem procura guincho ou revisão na sua cidade te encontra primeiro.</p>
+            <div class="map-preview" aria-hidden="true">
+              <div class="map-route"></div>
+              <p>Oficina Mecânica · Aberto agora · 1,2 km</p>
             </div>
           </article>
-          <article class="cartao-servico flex flex-col justify-between overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-2">
-            <div>
-              <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
-                <h3 class="font-display text-xl font-black leading-tight text-white">Apareça no mapa</h3>
-              </div>
-              <p class="mt-2.5 text-sm leading-relaxed text-slate-300">Quem procura guincho ou revisão na sua cidade te encontra primeiro.</p>
+
+          <article class="benefit benefit-dark benefit-services">
+            <div class="benefit-header">
+              <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"/></svg></span>
+              <h3>Menu claro de serviços</h3>
             </div>
-            <div class="mt-4 flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-300" aria-hidden="true">
-              <span class="h-2 w-2 shrink-0 rounded-full bg-[#22c55e]"></span>
-              <span class="truncate font-medium">Oficina Mecânica · Aberto agora · 1,2 km</span>
-            </div>
-          </article>
-          <article class="cartao-servico flex flex-col justify-between overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900/80 p-5 lg:col-span-4">
-            <div>
-              <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 text-amber-400"><svg class="icon h-5 w-5" aria-hidden="true"><use href="#icon-wrench"/></svg></span>
-                <h3 class="font-display text-xl font-black leading-tight text-white">Menu claro de serviços</h3>
-              </div>
-              <p class="mt-2.5 max-w-md text-sm leading-relaxed text-slate-300">Seus serviços em destaque, do jeito que o cliente entende.</p>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-200">Freios</span>
-              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-200">Suspensão</span>
-              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-200">Injeção eletrônica</span>
-              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-200">Ar-condicionado</span>
-              <span class="rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs font-semibold text-slate-200">Revisão para viagem</span>
+            <p>Seus serviços em destaque, do jeito que o cliente entende.</p>
+            <div class="service-tags">
+              <span>Freios</span>
+              <span>Suspensão</span>
+              <span>Injeção eletrônica</span>
+              <span>Ar-condicionado</span>
+              <span>Revisão para viagem</span>
             </div>
           </article>
         </div>
@@ -357,80 +1190,88 @@
     </section>
 
     <!-- Dobra 3: oferta e fechamento -->
-    <section id="oferta" class="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <h2 class="font-display text-3xl font-black leading-[1.1] tracking-[-0.015em] text-white sm:text-4xl lg:text-[2.75rem]">Aproveite a alta <span class="text-amber-400">demanda de revisões</span> de Dezembro</h2>
-          <p class="mt-4 max-w-md text-base leading-relaxed text-slate-300">Enquanto seus futuros clientes pesquisam onde revisar o carro antes da viagem, sua oficina precisa estar pronta para ser encontrada.</p>
-          <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
-            <li class="flex items-start gap-2.5"><svg class="icon mt-0.5 h-4 w-4 shrink-0 text-[#22c55e]" aria-hidden="true"><use href="#icon-check"/></svg><span><strong class="text-white">Zero mensalidade:</strong> o site é seu, sem taxa fixa de agência.</span></li>
-            <li class="flex items-start gap-2.5"><svg class="icon mt-0.5 h-4 w-4 shrink-0 text-[#22c55e]" aria-hidden="true"><use href="#icon-check"/></svg><span><strong class="text-white">Aprova antes de ir ao ar:</strong> você vê funcionando no seu celular.</span></li>
-            <li class="flex items-start gap-2.5"><svg class="icon mt-0.5 h-4 w-4 shrink-0 text-[#22c55e]" aria-hidden="true"><use href="#icon-check"/></svg><span><strong class="text-white">Sem dor de cabeça:</strong> não precisa saber mexer em computador.</span></li>
+    <section id="oferta" class="offer container">
+      <div class="offer-grid">
+        <div class="offer-copy">
+          <h2>Aproveite a alta <em>demanda de revisões</em> de dezembro.</h2>
+          <p>Enquanto seus futuros clientes pesquisam onde revisar o carro antes da viagem, sua oficina precisa estar pronta para ser encontrada.</p>
+          <ul class="offer-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span><strong>Zero mensalidade:</strong> o site é seu, sem taxa fixa de agência.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span><strong>Aprova antes de ir ao ar:</strong> você vê funcionando no seu celular.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span><strong>Sem dor de cabeça:</strong> não precisa saber mexer em computador.</span></li>
           </ul>
         </div>
-        <div class="overflow-hidden rounded-2xl border border-amber-400/35 bg-[#111a2d] shadow-2xl shadow-black/40 ring-1 ring-white/5">
-          <div class="h-1.5 w-full hazard" aria-hidden="true"></div>
-          <div class="p-6 sm:p-8">
-            <div class="mb-6 flex flex-col items-start gap-2 border-b border-slate-700/70 pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400 sm:text-xs sm:tracking-[0.18em]">Oferta de entrada</span>
-              <span class="whitespace-nowrap rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-1 text-[11px] font-black uppercase tracking-wide text-amber-300 sm:px-2.5 sm:text-xs">Economize R$ 500</span>
+
+        <article class="price-card">
+          <div class="hazard" aria-hidden="true"></div>
+          <div class="price-body">
+            <div class="price-top">
+              <span class="price-label">Oferta de entrada<br>Campanha de fim de ano</span>
+              <span class="price-save">Economize R$ 500</span>
             </div>
-            <p class="text-sm font-semibold text-slate-400">De <s class="text-slate-500">R$ 850,00</s> por apenas:</p>
-            <p class="font-display mt-1 text-5xl font-black leading-none tracking-tight text-white sm:text-6xl">R$ 350 <span class="align-top text-base font-bold uppercase tracking-normal text-amber-400">à vista</span></p>
-            <p class="mt-2 text-sm text-slate-300">ou em até 12x de R$ 34,90 no cartão, ou à vista no Pix</p>
-            <div class="my-6 border-t border-dashed border-slate-700"></div>
-            <div class="flex items-start gap-3">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#22c55e]/15 text-[#22c55e]"><svg class="icon h-4 w-4" aria-hidden="true"><use href="#icon-check"/></svg></span>
-              <p class="text-sm leading-relaxed text-slate-300"><strong class="text-white">Bônus incluso:</strong> Hospedagem rápida inclusa + Configuração do Botão WhatsApp + Suporte direto.</p>
+            <p class="price-old">De <s>R$ 850,00</s> por apenas:</p>
+            <p class="price-number">R$ 350 <small>à vista</small></p>
+            <p class="price-installment">ou em até 12x de R$ 34,90 no cartão, ou no Pix</p>
+            <hr class="price-divider">
+            <div class="bonus">
+              <span class="bonus-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span>
+              <p><strong>Bônus incluso:</strong> hospedagem rápida, configuração do botão de WhatsApp e suporte direto.</p>
             </div>
-            <div class="mt-5 flex items-start gap-3 rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-3">
-              <svg class="icon mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true"><use href="#icon-alert"/></svg>
-              <p class="text-sm font-bold leading-snug text-amber-200">Apenas 5 vagas disponíveis para entrega nesta semana antes do recesso.</p>
+            <div class="scarce">
+              <svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg>
+              <p>Apenas 5 vagas para entrega nesta semana, antes do recesso.</p>
             </div>
-            <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="cta-glow mt-6 inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-[#22c55e] py-4 pl-3.5 pr-4 text-center text-base font-black uppercase tracking-wide text-[#052e16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22c55e]">
-              <svg class="h-6 w-6 shrink-0 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-              <span class="sm:whitespace-nowrap">Garantir meu site com desconto agora</span>
+            <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="button">
+              <svg class="icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+              Garantir meu site com desconto
             </a>
-            <p class="mt-3 text-center text-xs text-slate-400">Você fala direto com Kauã Lima, da Klimadev (RS).</p>
+            <p class="price-contact">Você fala direto com Kauã Lima, da Klimadev (RS).</p>
           </div>
-        </div>
+        </article>
       </div>
-      <div class="mx-auto mt-14 max-w-2xl rounded-xl border border-slate-800 bg-slate-900/40 px-5 py-4 text-center text-xs leading-relaxed text-slate-400 sm:text-sm">
-        <p><strong class="font-semibold text-slate-200">Não tem oficina mecânica?</strong> Estética automotiva, auto elétrica, funilaria, loja ou prestador de serviço: a condição de R$ 350 vale para o seu negócio também. <a href="https://wa.me/5551999309404?text=Ol%C3%A1!%20N%C3%A3o%20tenho%20oficina%20mec%C3%A2nica%2C%20mas%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-200 underline decoration-amber-400/50 underline-offset-4 transition-colors hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Chamar no WhatsApp</a></p>
-        <p class="mt-2">Ou <a href="https://wa.me/5551999309404?text=Ol%C3%A1!%20Quero%20indicar%20um%20dono%20de%20oficina%20para%20ganhar%20os%20R%24%2050%20no%20Pix." target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-200 underline decoration-amber-400/50 underline-offset-4 transition-colors hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">indique um dono de oficina</a> e ganhe R$ 50 no Pix se ele fechar o site.</p>
+
+      <div class="other-business">
+        <p><strong>Não tem oficina mecânica?</strong> Estética automotiva, auto elétrica, funilaria, loja ou prestador de serviço: a condição de R$ 350 vale para o seu negócio também. <a href="https://wa.me/5551999309404?text=Ol%C3%A1!%20N%C3%A3o%20tenho%20oficina%20mec%C3%A2nica%2C%20mas%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" class="text-link">Chamar no WhatsApp</a></p>
+        <p>Ou <a href="https://wa.me/5551999309404?text=Ol%C3%A1!%20Quero%20indicar%20um%20dono%20de%20oficina%20para%20ganhar%20os%20R%24%2050%20no%20Pix." target="_blank" rel="noopener noreferrer" class="text-link">indique um dono de oficina</a> e ganhe R$ 50 no Pix se ele fechar o site.</p>
       </div>
-      <footer class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pb-28 pt-6 text-center text-xs text-slate-400 sm:flex-row sm:pb-10 sm:text-left">
+
+      <footer class="site-footer">
         <p>© 2026 Klimadev · Desenvolvido por Kauã Lima, RS</p>
-        <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 font-semibold text-slate-200 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-[#22c55e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#22c55e]"><svg class="h-4 w-4 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>(51) 99930-9404 · Falar com a Klimadev</a>
+        <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" class="footer-wa">
+          <svg class="icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+          (51) 99930-9404 · Falar com a Klimadev
+        </a>
       </footer>
     </section>
   </main>
-  <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full bg-[#22c55e] text-[#052e16] shadow-lg shadow-black/40 transition-transform duration-150 ease-out hover:scale-105 active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e] md:flex" aria-label="Falar no WhatsApp">
-    <svg class="h-7 w-7 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+
+  <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="floating-wa" aria-label="Falar no WhatsApp">
+    <svg class="icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
   </a>
-  <!-- Barra fixa de conversão exclusiva do mobile: preço + prazo + CTA na zona do polegar -->
-  <div id="barra-mobile" class="pointer-events-none fixed inset-x-0 bottom-0 z-50 translate-y-full border-t border-slate-700/80 bg-[#0b1220]/95 px-4 pt-3 opacity-0 backdrop-blur-md transition-[transform,opacity] duration-200 ease-out md:hidden" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));">
-    <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
+
+  <!-- Barra fixa de conversão exclusiva do mobile -->
+  <div id="barra-mobile" class="mobile-bar" aria-hidden="true">
+    <div class="mobile-bar-inner">
       <div>
-        <p class="font-display text-xl font-black leading-none text-white">R$ 350 <span class="text-xs font-bold uppercase text-amber-400">à vista</span></p>
-        <p class="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#4ade80]"><span class="h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden="true"></span>Pronto em 48h</p>
+        <p class="mobile-price">R$ 350 <span>à vista</span></p>
+        <p class="mobile-deadline">Pronto em 48h</p>
       </div>
-      <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="cta-glow inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-4 py-2.5 text-sm font-black uppercase tracking-wide text-[#052e16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22c55e]">
-        <svg class="h-4 w-4 shrink-0 fill-current" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-        <span>Pedir modelo</span>
+      <a href="https://wa.me/5551999309404?text=Ol%C3%A1%2C%20vi%20a%20condi%C3%A7%C3%A3o%20especial%20de%20fim%20de%20ano%20para%20sites%20de%20oficina%20mec%C3%A2nica%20e%20quero%20ver%20um%20modelo%20pronto!" target="_blank" rel="noopener noreferrer" role="button" class="button">
+        <svg class="icon-fill" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+        Pedir modelo
       </a>
     </div>
   </div>
+
   <script>
     (function () {
       var barra = document.getElementById('barra-mobile');
       var inicio = document.getElementById('inicio');
       if (!barra || !inicio || !('IntersectionObserver' in window)) return;
       new IntersectionObserver(function (entradas) {
-        var fora = !entradas[0].isIntersecting;
-        barra.classList.toggle('translate-y-full', !fora);
-        barra.classList.toggle('opacity-0', !fora);
-        barra.classList.toggle('pointer-events-none', !fora);
+        var visivel = !entradas[0].isIntersecting;
+        barra.classList.toggle('is-visible', visivel);
+        barra.setAttribute('aria-hidden', visivel ? 'false' : 'true');
       }, { threshold: 0.05 }).observe(inicio);
     })();
   </script>
@@ -444,3 +1285,4 @@
     }, { passive: true });
   </script>
 </body>
+</html>
