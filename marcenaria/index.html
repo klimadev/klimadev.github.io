@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Site-portfólio para marcenaria em até 48h | Klimadev</title>
+  <meta name="description" content="Site-portfólio para apresentar projetos, materiais e serviços da sua marcenaria por R$ 360,20 à vista, sem mensalidade, com entrega em até 48h.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f2f3f0">
+  <link rel="canonical" href="https://klimadev.github.io/marcenaria/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Klimadev">
+  <meta property="og:title" content="Site-portfólio para sua marcenaria, no ar em até 48h.">
+  <meta property="og:description" content="Projetos, materiais, serviços e região em uma página clara por R$ 360,20 à vista, sem mensalidade.">
+  <meta property="og:url" content="https://klimadev.github.io/marcenaria/">
+  <meta property="og:image" content="https://klimadev.github.io/marcenaria/assets/hero-cozinha-1600.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
+  <meta property="og:image:alt" content="Fotografia ilustrativa de cozinha planejada com armários de madeira clara">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Site-portfólio para marcenaria em até 48h | Klimadev">
+  <meta name="twitter:description" content="Uma apresentação clara dos seus projetos, sem mensalidade e com aprovação antes da publicação.">
+  <meta name="twitter:image" content="https://klimadev.github.io/marcenaria/assets/hero-cozinha-1600.webp">
+  <meta name="twitter:image:alt" content="Fotografia ilustrativa de cozinha planejada com armários de madeira clara">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/hero-cozinha-1280.avif" as="image" type="image/avif" imagesrcset="./assets/hero-cozinha-640.avif 640w, ./assets/hero-cozinha-1280.avif 1280w, ./assets/hero-cozinha-1600.avif 1600w" imagesizes="(min-width: 960px) 46vw, (min-width: 560px) calc(100vw - 76px), calc(100vw - 52px)" fetchpriority="high">
+  <style>
+@font-face {font-family: "Bricolage Grotesque"; src: url("./assets/bricolage-grotesque-latin.woff2") format("woff2"); font-style: normal; font-weight: 200 800; font-display: swap;} @font-face {font-family: "Archivo"; src: url("./assets/archivo-latin.woff2") format("woff2"); font-style: normal; font-weight: 400 700; font-display: swap;}
+:root {--paper: #f2f3f0; --surface: #fcfcfa; --ink: #141a22; --muted: #53606d; --line: #c8cec9; --cobalt: #293dc7; --cobalt-dark: #1d2d98; --focus: #293dc7; --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif; --font-text: "Archivo", "Helvetica Neue", sans-serif; --shell: 1180px; --gutter: 20px;} *, *::before, *::after {box-sizing: border-box;}
+html {color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;} body {margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 1rem; line-height: 1.6; text-rendering: optimizeLegibility;}
+img, svg {display: block; max-width: 100%;} a, button, summary {touch-action: manipulation;}
+a, button {-webkit-user-select: none; user-select: none;} a {color: inherit;}
+button, input, textarea, select {font: inherit;} h1, h2, h3, p, figure {margin: 0;}
+h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {display: none !important;}
+:focus-visible {outline: 3px solid var(--focus); outline-offset: 4px;} ::selection {background: #cbd2ff; color: var(--ink);}
+.shell {width: min(var(--shell), calc(100% - (2 * var(--gutter)))); margin-inline: auto;} .sr-only {position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;}
+.skip-link {position: fixed; z-index: 100; top: 12px; left: 12px; padding: 12px 18px; background: var(--ink); color: #fff; text-decoration: none; transform: translateY(-180%);} .skip-link:focus {transform: translateY(0);}
+.site-header {border-bottom: 1px solid var(--line); background: var(--paper);} .header-inner {min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px;}
+.brand {display: inline-flex; align-items: center; gap: 11px; min-width: 0;} .brand-mark {width: 32px; height: 32px; flex: 0 0 auto; fill: none; stroke: var(--cobalt); stroke-width: 1.6;}
+.brand-name {display: block; font-family: var(--font-display); font-size: 1.1rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.025em;} .brand-byline {display: block; margin-top: 4px; color: var(--muted); font-size: 0.72rem; line-height: 1.2;}
+.header-note {color: var(--muted); font-size: 0.82rem; line-height: 1.35; text-align: right;} .hero {padding-block: 42px 56px;}
+.hero-grid {display: grid; gap: 42px; align-items: center;} .hero-copy {max-width: 690px;}
+.hero-kicker {display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: var(--cobalt); font-size: 0.84rem; font-weight: 650;} .hero-kicker::before {content: ""; width: 26px; height: 2px; flex: 0 0 auto; background: currentColor;}
+.hero h1 {max-width: 760px; font-size: clamp(2.55rem, 11vw, 4.5rem); font-weight: 720; line-height: 0.99; letter-spacing: -0.052em;} .hero-lead {max-width: 610px; margin-top: 24px; color: var(--muted); font-size: 1.04rem; line-height: 1.62;}
+.hero-offer {display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: baseline; max-width: 540px; margin-top: 26px; padding-block: 17px; border-block: 1px solid var(--line);} .hero-price {grid-row: span 2; font-family: var(--font-display); font-size: clamp(1.85rem, 8vw, 2.5rem); font-weight: 720; line-height: 1; letter-spacing: -0.045em; white-space: nowrap;}
+.hero-installments {font-size: 0.9rem; font-weight: 600; line-height: 1.4;} .hero-payment-note {color: var(--muted); font-size: 0.78rem; line-height: 1.4;}
+.hero-actions {display: grid; gap: 12px; margin-top: 26px;} .button {min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border: 1px solid transparent; border-radius: 3px; font-weight: 650; line-height: 1.3; text-align: center; text-decoration: none; transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;}
+.button-primary {background: var(--cobalt); color: #fff;} .button-primary:active {background: var(--cobalt-dark);}
+.button-secondary {border-color: var(--line); background: transparent; color: var(--ink);} .button-secondary:active {border-color: var(--ink); background: var(--surface);}
+.hero-reassurance {margin-top: 14px; color: var(--muted); font-size: 0.79rem;} .hero-figure {position: relative; width: calc(100% - 12px); margin-left: 0; padding-top: 24px;}
+.measure-x {position: absolute; top: 0; left: 0; right: 22px; height: 14px; border-top: 1px solid var(--muted);} .measure-x::before, .measure-x::after {content: ""; position: absolute; top: -5px; width: 1px; height: 10px; background: var(--muted);}
+.measure-x::before {left: 0;} .measure-x::after {right: 0;}
+.measure-x span {position: absolute; top: -12px; left: 50%; padding-inline: 10px; background: var(--paper); color: var(--muted); font-size: 0.7rem; line-height: 22px; white-space: nowrap; transform: translateX(-50%);} .hero-image-wrap {position: relative; aspect-ratio: 4 / 3; background: #dfe2dc;}
+.hero-image-wrap::after {content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255, 255, 255, 0.64); pointer-events: none;} .hero-image-wrap img {width: 100%; height: 100%; object-fit: cover;}
+.measure-y {position: absolute; top: 24px; right: -12px; bottom: 38px; width: 14px; border-right: 1px solid var(--muted);} .measure-y::before, .measure-y::after {content: ""; position: absolute; right: -5px; width: 10px; height: 1px; background: var(--muted);}
+.measure-y::before {top: 0;} .measure-y::after {bottom: 0;}
+.hero-figure figcaption {display: flex; justify-content: space-between; gap: 14px; padding-top: 12px; padding-right: 2px; color: var(--muted); font-size: 0.72rem; line-height: 1.4;} .hero-figure figcaption span:last-child {text-align: right;}
+.site-footer {border-top: 1px solid var(--line); padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); background: var(--surface);} .footer-inner {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; color: var(--muted); font-size: 0.78rem;}
+.footer-inner strong {color: var(--ink); font-weight: 650;}
+@media (min-width: 560px) {
+  :root {--gutter: 28px;}
+  .hero {padding-block: 56px 72px;}
+  .hero-actions {grid-template-columns: minmax(230px, auto) minmax(210px, auto); justify-content: start;}
+  .hero-figure {width: calc(100% - 20px);}
+}
+@media (min-width: 960px) {
+  :root {--gutter: 36px;}
+  .header-inner {min-height: 84px;}
+  .header-note {font-size: 0.88rem;}
+  .hero {padding-block: 66px 86px;}
+  .hero-grid {grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(44px, 6vw, 86px);}
+  .hero h1 {font-size: clamp(4rem, 5.35vw, 5.05rem);}
+  .hero-lead {font-size: 1.09rem;}
+  .hero-figure {margin-top: 18px;}
+  .hero-image-wrap {aspect-ratio: 4 / 4.35;}
+}
+@media (min-width: 1440px) {
+  .hero h1 {font-size: 5.15rem;}
+}
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover {background: var(--cobalt-dark);}
+  .button-secondary:hover {border-color: var(--cobalt); color: var(--cobalt); background: var(--surface);}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto;}
+  *, *::before, *::after {scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;}
+}
+.single-link {padding-block: 72px; border-bottom: 1px solid var(--line); background: var(--surface);}
+.single-link-intro {display: grid; gap: 22px;}
+.single-link h2, .demonstration-head h2 {max-width: 820px; font-size: clamp(2.15rem, 8vw, 3.8rem); font-weight: 680; line-height: 1.04; letter-spacing: -0.045em;}
+.single-link-intro > p {max-width: 520px; color: var(--muted); font-size: 1.02rem;}
+.benefit-list {display: grid; gap: 28px; margin: 42px 0 0; padding: 0; list-style: none;}
+.benefit-list li {padding-top: 18px; border-top: 2px solid var(--ink);}
+.benefit-list h3 {font-size: 1.22rem; font-weight: 680; line-height: 1.2; letter-spacing: -0.025em;}
+.benefit-list p {margin-top: 9px; color: var(--muted); font-size: 0.92rem;}
+.demonstration {padding-block: 72px; background: #151c26; color: #f7f8f5;}
+.demonstration :focus-visible {outline-color: #b7c2ff;}
+.demo-label {margin-bottom: 18px; color: #bdc7ff; font-size: 0.82rem; font-weight: 650;}
+.demonstration-head > p:last-child {max-width: 630px; margin-top: 20px; color: #c4ccd6; font-size: 1rem;}
+.demo-site {margin-top: 38px; border: 1px solid #46505f; background: #f7f7f4; color: var(--ink);}
+.demo-site-bar {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 16px 18px; border-bottom: 1px solid var(--line);}
+.demo-brand {font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em;}
+.demo-site-bar p {color: var(--muted); font-size: 0.72rem;}
+.demo-intro {display: grid;}
+.demo-intro-copy {padding: 30px 22px;}
+.demo-intro-copy > p:first-child {margin-bottom: 12px; color: var(--cobalt); font-size: 0.78rem; font-weight: 650;}
+.demo-intro h3 {max-width: 480px; font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 680; line-height: 1.02; letter-spacing: -0.045em;}
+.demo-intro-copy > p:last-child {max-width: 460px; margin-top: 18px; color: var(--muted); font-size: 0.92rem;}
+.demo-intro-media {aspect-ratio: 4 / 3; background: #dfe2dc;}
+.demo-intro-media img, .project-media img {width: 100%; height: 100%; object-fit: cover;}
+.demo-gallery {padding: 0 18px 28px;}
+.demo-gallery-head {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-block: 22px; border-top: 1px solid var(--line);}
+.demo-gallery-head h3 {font-size: 1.35rem; font-weight: 680; letter-spacing: -0.025em;}
+.demo-gallery-head p {color: var(--muted); font-size: 0.75rem;}
+.project-gallery {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px;}
+.project {min-width: 0;}
+.project--a, .project--d {grid-column: 1 / -1;}
+.project-media {aspect-ratio: 4 / 5; overflow: hidden; background: #dfe2dc;}
+.project--a .project-media, .project--d .project-media {aspect-ratio: 4 / 3;}
+.project figcaption {padding-top: 11px;}
+.project-category {color: var(--cobalt); font-size: 0.72rem; font-weight: 650;}
+.project h4 {margin: 4px 0 0; font-family: var(--font-display); font-size: 1.04rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em;}
+.demo-specs {display: grid; margin: 0; padding: 0 18px 28px;}
+.demo-specs > div {padding-block: 15px; border-top: 1px solid var(--line);}
+.demo-specs dt {font-family: var(--font-display); font-weight: 650;}
+.demo-specs dd {margin: 4px 0 0; color: var(--muted); font-size: 0.82rem;}
+.demo-action {display: grid; gap: 12px; margin-top: 28px;}
+.demo-action p {color: #c4ccd6; font-size: 0.8rem;}
+@media (min-width: 700px) {
+  .single-link-intro {grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr); align-items: end;}
+  .benefit-list {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;}
+  .demo-intro {grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); align-items: stretch;}
+  .demo-intro-copy {display: flex; flex-direction: column; justify-content: center; padding: 42px 32px;}
+  .demo-intro-media {aspect-ratio: auto; min-height: 390px;}
+  .demo-gallery {padding: 0 26px 32px;}
+  .project-gallery {grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 34px 20px;}
+  .project--a, .project--d {grid-column: span 7;}
+  .project--b, .project--c {grid-column: span 5;}
+  .project--a .project-media, .project--d .project-media {aspect-ratio: 4 / 3.45;}
+  .project h4 {font-size: 1.16rem;}
+  .demo-specs {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0 26px 32px;}
+  .demo-action {grid-template-columns: auto 1fr; align-items: center; gap: 20px;}
+}
+@media (min-width: 1100px) {
+  .single-link, .demonstration {padding-block: 100px;}
+  .demo-site-bar {padding-inline: 28px;}
+  .demo-intro-copy {padding: 56px 46px;}
+  .demo-gallery {padding: 0 36px 40px;}
+  .demo-specs {padding: 0 36px 36px;}
+}
+.included, .process, .offer {padding-block: 72px;}
+.included {background: var(--surface);}
+.included-grid {display: grid; gap: 38px;}
+.included h2, .process h2, .offer h2 {font-size: clamp(2.15rem, 8vw, 3.65rem); font-weight: 680; line-height: 1.04; letter-spacing: -0.045em;}
+.included-intro > p, .process-intro > p, .offer-copy > p {max-width: 510px; margin-top: 18px; color: var(--muted);}
+.deliverable-list {display: grid; gap: 0; margin: 0; padding: 0; list-style: none;}
+.deliverable-list li {position: relative; padding: 18px 0 18px 26px; border-top: 1px solid var(--line);}
+.deliverable-list li:last-child {border-bottom: 1px solid var(--line);}
+.deliverable-list li::before {content: ""; position: absolute; top: 27px; left: 1px; width: 8px; height: 8px; background: var(--cobalt);}
+.deliverable-list strong {display: block; font-family: var(--font-display); font-size: 1.08rem; font-weight: 650; line-height: 1.3;}
+.deliverable-list p {margin-top: 5px; color: var(--muted); font-size: 0.88rem;}
+.experience {padding-block: 72px; background: var(--ink); color: #f7f8f5;}
+.experience :focus-visible {outline-color: #b7c2ff;}
+.experience-head {display: grid; gap: 20px;}
+.experience h2 {max-width: 760px; font-size: clamp(2.1rem, 8vw, 3.65rem); font-weight: 680; line-height: 1.04; letter-spacing: -0.045em;}
+.experience-head > p {max-width: 470px; color: #c4ccd6;}
+.journey-list {display: grid; gap: 24px; margin: 42px 0 0; padding: 0; list-style: none;}
+.journey-list li {position: relative; padding-top: 16px; border-top: 1px solid #5c6673;}
+.journey-step {color: #bdc7ff; font-size: 0.76rem; font-weight: 650;}
+.journey-list h3 {margin-top: 8px; font-size: 1.2rem; font-weight: 650;}
+.journey-list p {margin-top: 8px; color: #c4ccd6; font-size: 0.88rem;}
+.process {background: var(--paper);}
+.process-intro {max-width: 760px;}
+.process-grid {display: grid; gap: 36px; margin-top: 38px;}
+.process-photo {aspect-ratio: 4 / 4.5; overflow: hidden; background: #dfe2dc;}
+.process-photo img {width: 100%; height: 100%; object-fit: cover;}
+.process-photo figcaption {padding-top: 10px; color: var(--muted); font-size: 0.72rem;}
+.process-steps {margin: 0; padding: 0; list-style: none;}
+.process-steps li {display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding-block: 20px; border-top: 1px solid var(--line);}
+.process-steps li:last-child {border-bottom: 1px solid var(--line);}
+.process-number {display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--cobalt); color: var(--cobalt); font-family: var(--font-display); font-weight: 700;}
+.process-steps h3 {font-size: 1.2rem; font-weight: 650;}
+.process-steps p {margin-top: 7px; color: var(--muted); font-size: 0.9rem;}
+.offer {border-top: 1px solid #bcc5f1; background: #e4e8fa;}
+.offer-grid {display: grid; gap: 34px; align-items: center;}
+.offer-price {margin-top: 26px; font-family: var(--font-display); font-size: clamp(3rem, 13vw, 5.2rem); font-weight: 730; line-height: 0.95; letter-spacing: -0.055em;}
+.offer-price-note {margin-top: 8px; font-weight: 650;}
+.offer-terms {margin: 22px 0 26px; padding-block: 16px; border-block: 1px solid #aeb8e5; color: var(--muted); font-size: 0.9rem;}
+.offer-terms strong {color: var(--ink);}
+.offer .button {justify-self: start;}
+@media (min-width: 600px) {
+  .journey-list {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media (min-width: 820px) {
+  .included-grid {grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 70px;}
+  .experience-head {grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr); align-items: end;}
+  .journey-list {grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;}
+  .process-grid {grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 64px; align-items: start;}
+  .process-photo {position: sticky; top: 24px;}
+  .offer-grid {grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr); gap: 70px;}
+}
+@media (min-width: 1100px) {
+  .included, .experience, .process, .offer {padding-block: 100px;}
+  .deliverable-list {grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px;}
+  .deliverable-list li:nth-last-child(2) {border-bottom: 1px solid var(--line);}
+}
+.faq {padding-block: 72px; background: var(--surface);}
+.faq-grid {display: grid; gap: 36px;}
+.faq h2 {font-size: clamp(2.15rem, 8vw, 3.65rem); font-weight: 680; line-height: 1.04; letter-spacing: -0.045em;}
+.faq-intro > p {max-width: 440px; margin-top: 18px; color: var(--muted);}
+.faq-list {border-bottom: 1px solid var(--line);}
+.faq-list details {border-top: 1px solid var(--line);}
+.faq-list summary {position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; padding: 15px 2px; font-family: var(--font-display); font-size: 1.04rem; font-weight: 650; line-height: 1.35; cursor: pointer; -webkit-user-select: none; user-select: none;}
+.faq-list summary::-webkit-details-marker {display: none;}
+.faq-list summary::after {content: "+"; flex: 0 0 26px; color: var(--cobalt); font-family: var(--font-text); font-size: 1.5rem; font-weight: 400; line-height: 1; text-align: right;}
+.faq-list details[open] summary::after {content: "−";}
+.faq-list details > p {max-width: 680px; padding: 0 38px 22px 2px; color: var(--muted); font-size: 0.92rem;}
+.faq-action {display: grid; gap: 12px; margin-top: 28px;}
+.faq-action p {color: var(--muted); font-size: 0.8rem;}
+.final-cta {padding-block: 72px; background: var(--cobalt); color: #fff;}
+.final-cta :focus-visible {outline-color: #fff;}
+.final-cta-inner {display: grid; gap: 28px; align-items: end;}
+.final-cta h2 {max-width: 800px; font-size: clamp(2.3rem, 9vw, 4.5rem); font-weight: 680; line-height: 1; letter-spacing: -0.05em;}
+.final-cta p {max-width: 590px; margin-top: 18px; color: #e2e6ff;}
+.button-light {background: #fff; color: var(--cobalt-dark);}
+.button-light:active {background: #e4e8fa;}
+.mobile-bar {display: none;}
+@media (max-width: 767px) {
+  body.has-mobile-bar {padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));}
+  .mobile-bar {position: fixed; z-index: 80; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); border-top: 1px solid #46505f; background: #151c26; color: #fff; box-shadow: 0 -6px 24px rgba(20, 26, 34, 0.16);}
+  .mobile-bar-info {min-width: 0; line-height: 1.25;}
+  .mobile-bar-info strong {display: block; font-family: var(--font-display); font-size: 0.92rem; font-weight: 650;}
+  .mobile-bar-info small {display: block; margin-top: 4px; color: #c4ccd6; font-size: 0.68rem;}
+  .mobile-bar .button {min-height: 48px; padding: 11px 15px; font-size: 0.84rem;}
+  .mobile-bar :focus-visible {outline-color: #b7c2ff;}
+}
+@media (min-width: 820px) {
+  .faq-grid {grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 70px;}
+  .faq-action {grid-template-columns: auto 1fr; align-items: center; gap: 20px;}
+  .final-cta-inner {grid-template-columns: minmax(0, 1fr) auto; gap: 54px;}
+}
+@media (min-width: 1100px) {
+  .faq, .final-cta {padding-block: 100px;}
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq-list summary:hover {color: var(--cobalt);}
+  .button-light:hover {background: #e4e8fa;}
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand" aria-label="Klimadev, por Lima WebVision">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 12h28M6 20h28M6 28h28M12 6v28M28 6v28"></path>
+          <circle cx="20" cy="20" r="5"></circle>
+        </svg>
+        <span>
+          <strong class="brand-name">Klimadev</strong>
+          <small class="brand-byline">por Lima WebVision</small>
+        </span>
+      </div>
+      <p class="header-note">Sites-portfólio<br>para marcenarias</p>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Seu trabalho, bem apresentado</p>
+          <h1 id="hero-title">Site-portfólio para sua marcenaria, no ar em até 48h.</h1>
+          <p class="hero-lead">Apresente projetos, materiais, serviços e região de atendimento em uma página clara, com um caminho direto para conversar no WhatsApp.</p>
+          <div class="hero-offer" aria-label="Investimento">
+            <strong class="hero-price">R$ 360,20</strong>
+            <span class="hero-installments">à vista ou 12x de R$ 30,02</span>
+            <span class="hero-payment-note">Total parcelado: R$ 360,24 · sem mensalidade</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Quero%20meu%20site-portf%C3%B3lio%20para%20marcenaria.%20Pode%20me%20explicar%20os%20pr%C3%B3ximos%20passos%3F" target="_blank" rel="noopener noreferrer" data-whatsapp="hero" data-content="site_portfolio_marcenaria">Quero meu site no WhatsApp<span class="sr-only"> (nova aba)</span></a>
+            <a class="button button-secondary" href="#demonstracao">Ver modelo demonstrativo</a>
+          </div>
+          <p class="hero-reassurance">Você revisa e aprova antes de qualquer publicação.</p>
+        </div>
+        <figure class="hero-figure">
+          <div class="measure-x" aria-hidden="true"><span>Apresentação sob medida</span></div>
+          <div class="hero-image-wrap">
+            <picture>
+              <source type="image/avif" srcset="./assets/hero-cozinha-640.avif 640w, ./assets/hero-cozinha-1280.avif 1280w, ./assets/hero-cozinha-1600.avif 1600w" sizes="(min-width: 960px) 46vw, (min-width: 560px) calc(100vw - 76px), calc(100vw - 52px)">
+              <img src="./assets/hero-cozinha-1280.webp" srcset="./assets/hero-cozinha-640.webp 640w, ./assets/hero-cozinha-1280.webp 1280w, ./assets/hero-cozinha-1600.webp 1600w" sizes="(min-width: 960px) 46vw, (min-width: 560px) calc(100vw - 76px), calc(100vw - 52px)" width="1600" height="1067" alt="Fotografia ilustrativa de cozinha com armários de madeira clara, ilha central e bancadas brancas" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <div class="measure-y" aria-hidden="true"></div>
+          <figcaption>
+            <span>Imagem ilustrativa</span>
+            <span>Projetos e detalhes no mesmo endereço</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="single-link" aria-labelledby="single-link-title">
+      <div class="shell">
+        <div class="single-link-intro">
+          <h2 id="single-link-title">Em vez de mandar dezenas de fotos soltas, envie um único link</h2>
+          <p>O WhatsApp continua sendo o canal da conversa. O portfólio organiza o que você quer mostrar antes de ela começar.</p>
+        </div>
+        <ul class="benefit-list">
+          <li>
+            <h3>Projetos com contexto</h3>
+            <p>Cada ambiente pode ter sua descrição, materiais e detalhes, sem depender da ordem das fotos na galeria do celular.</p>
+          </li>
+          <li>
+            <h3>O essencial fácil de encontrar</h3>
+            <p>Serviços, região de atendimento e formas de contato ficam reunidos em uma leitura simples, no celular e no computador.</p>
+          </li>
+          <li>
+            <h3>Conversa sem retrabalho</h3>
+            <p>Você envia um endereço e a pessoa escolhe o que quer ver antes de chamar no WhatsApp para falar sobre o próprio projeto.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="demonstracao" class="demonstration" aria-labelledby="demonstracao-title">
+      <div class="shell">
+        <div class="demonstration-head">
+          <p class="demo-label">Modelo demonstrativo • projeto fictício</p>
+          <h2 id="demonstracao-title">Seus ambientes apresentados como uma galeria, não como um álbum de fotos.</h2>
+          <p>A Prumo é uma marca inventada para esta demonstração. O conteúdo mostra uma possível organização; não representa cliente ou projeto entregue pela Klimadev.</p>
+        </div>
+        <div class="demo-site">
+          <div class="demo-site-bar">
+            <strong class="demo-brand">PRUMO</strong>
+            <p>Marcenaria fictícia · móveis sob medida</p>
+          </div>
+          <div class="demo-intro">
+            <div class="demo-intro-copy">
+              <p>Porto Alegre e região</p>
+              <h3>Móveis que organizam o espaço e a rotina.</h3>
+              <p>Cozinhas, dormitórios e living apresentados por ambiente, com espaço para explicar materiais, acabamentos e possibilidades de cada projeto.</p>
+            </div>
+            <div class="demo-intro-media">
+              <picture>
+                <source type="image/avif" srcset="./assets/demo-cozinha-640.avif 640w, ./assets/demo-cozinha-1280.avif 1280w, ./assets/demo-cozinha-1600.avif 1600w" sizes="(min-width: 700px) 56vw, 100vw">
+                <img src="./assets/demo-cozinha-1280.webp" srcset="./assets/demo-cozinha-640.webp 640w, ./assets/demo-cozinha-1280.webp 1280w, ./assets/demo-cozinha-1600.webp 1600w" sizes="(min-width: 700px) 56vw, 100vw" width="1600" height="1068" alt="Fotografia ilustrativa de cozinha com armários amadeirados, forno embutido e iluminação sob a bancada" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+          <div class="demo-gallery">
+            <div class="demo-gallery-head">
+              <h3>Projetos por ambiente</h3>
+              <p>Imagens ilustrativas · conteúdo fictício</p>
+            </div>
+            <div class="project-gallery">
+              <figure class="project project--a">
+                <div class="project-media">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/projeto-cozinha-640.avif 640w, ./assets/projeto-cozinha-1280.avif 1280w" sizes="(min-width: 700px) 55vw, (min-width: 560px) calc(100vw - 94px), calc(100vw - 78px)">
+                    <img src="./assets/projeto-cozinha-1280.webp" srcset="./assets/projeto-cozinha-640.webp 640w, ./assets/projeto-cozinha-1280.webp 1280w" sizes="(min-width: 700px) 55vw, (min-width: 560px) calc(100vw - 94px), calc(100vw - 78px)" width="1280" height="854" alt="Fotografia ilustrativa de cozinha com frentes amadeiradas, armários superiores brancos e mesa redonda" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption>
+                  <p class="project-category">Cozinha</p>
+                  <h4>Frentes amadeiradas e bancada clara</h4>
+                </figcaption>
+              </figure>
+              <figure class="project project--b">
+                <div class="project-media">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/projeto-living-640.avif 640w, ./assets/projeto-living-1280.avif 1280w" sizes="(min-width: 700px) 36vw, 50vw">
+                    <img src="./assets/projeto-living-1280.webp" srcset="./assets/projeto-living-640.webp 640w, ./assets/projeto-living-1280.webp 1280w" sizes="(min-width: 700px) 36vw, 50vw" width="1280" height="854" alt="Fotografia ilustrativa de living com painel de madeira, rack claro e mesa de apoio" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption>
+                  <p class="project-category">Living</p>
+                  <h4>Painel e rack em composição contínua</h4>
+                </figcaption>
+              </figure>
+              <figure class="project project--c">
+                <div class="project-media">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/projeto-dormitorio-640.avif 640w, ./assets/projeto-dormitorio-1280.avif 1280w" sizes="(min-width: 700px) 36vw, 50vw">
+                    <img src="./assets/projeto-dormitorio-1280.webp" srcset="./assets/projeto-dormitorio-640.webp 640w, ./assets/projeto-dormitorio-1280.webp 1280w" sizes="(min-width: 700px) 36vw, 50vw" width="1280" height="854" alt="Fotografia ilustrativa de dormitório com guarda-roupa de madeira e portas de vidro" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption>
+                  <p class="project-category">Dormitório</p>
+                  <h4>Marcenaria integrada ao descanso</h4>
+                </figcaption>
+              </figure>
+              <figure class="project project--d">
+                <div class="project-media">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/projeto-closet-640.avif 640w, ./assets/projeto-closet-1280.avif 1280w" sizes="(min-width: 700px) 55vw, (min-width: 560px) calc(100vw - 94px), calc(100vw - 78px)">
+                    <img src="./assets/projeto-closet-1280.webp" srcset="./assets/projeto-closet-640.webp 640w, ./assets/projeto-closet-1280.webp 1280w" sizes="(min-width: 700px) 55vw, (min-width: 560px) calc(100vw - 94px), calc(100vw - 78px)" width="1280" height="854" alt="Fotografia ilustrativa de closet com prateleiras de madeira e estrutura metálica escura" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption>
+                  <p class="project-category">Dormitório · closet</p>
+                  <h4>Prateleiras desenhadas para o espaço</h4>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <dl class="demo-specs">
+            <div>
+              <dt>Ambientes</dt>
+              <dd>Categorias para separar cozinhas, dormitórios, living e outros projetos.</dd>
+            </div>
+            <div>
+              <dt>Materiais e acabamentos</dt>
+              <dd>Espaço para explicar escolhas e detalhes construtivos de cada trabalho.</dd>
+            </div>
+            <div>
+              <dt>Serviços e região</dt>
+              <dd>Informações objetivas para situar o atendimento antes da conversa.</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="demo-action">
+          <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20demonstrativo%20e%20quero%20um%20site-portf%C3%B3lio%20para%20minha%20marcenaria." target="_blank" rel="noopener noreferrer" data-whatsapp="demo" data-content="modelo_demonstrativo_prumo">Quero um site assim<span class="sr-only"> (nova aba)</span></a>
+          <p>No seu site, as imagens e informações da demonstração dão lugar aos seus próprios projetos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="included" aria-labelledby="included-title">
+      <div class="shell included-grid">
+        <div class="included-intro">
+          <h2 id="included-title">O que está incluído</h2>
+          <p>O essencial para transformar suas fotos e informações em uma apresentação organizada da marcenaria.</p>
+        </div>
+        <ul class="deliverable-list">
+          <li>
+            <strong>Apresentação da marcenaria</strong>
+            <p>Nome, descrição e uma mensagem clara sobre o trabalho que você realiza.</p>
+          </li>
+          <li>
+            <strong>Projetos por ambiente</strong>
+            <p>Galeria com suas fotografias, categorias e descrições de cada projeto.</p>
+          </li>
+          <li>
+            <strong>Materiais e acabamentos</strong>
+            <p>Espaço para explicar escolhas, detalhes e possibilidades do seu trabalho.</p>
+          </li>
+          <li>
+            <strong>Serviços e região</strong>
+            <p>O que você oferece e onde atende, apresentados de forma objetiva.</p>
+          </li>
+          <li>
+            <strong>WhatsApp e localização</strong>
+            <p>Botão para iniciar a conversa e mapa quando fizer sentido para o atendimento.</p>
+          </li>
+          <li>
+            <strong>Leitura no celular e no computador</strong>
+            <p>Layout responsivo para projetos, informações e contato em diferentes telas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <div class="experience-head">
+          <h2 id="experience-title">Um caminho claro entre o primeiro clique e a conversa.</h2>
+          <p>A página conduz a leitura sem esconder o contato nem exigir uma busca por informações em mensagens antigas.</p>
+        </div>
+        <ol class="journey-list">
+          <li>
+            <span class="journey-step">1. Link</span>
+            <h3>Uma entrada única</h3>
+            <p>A pessoa abre o endereço e entende que trabalho a marcenaria apresenta.</p>
+          </li>
+          <li>
+            <span class="journey-step">2. Projetos</span>
+            <h3>Ambientes e detalhes</h3>
+            <p>Ela navega pelas fotos e lê o contexto de cada tipo de projeto.</p>
+          </li>
+          <li>
+            <span class="journey-step">3. Serviços e região</span>
+            <h3>Informações para decidir</h3>
+            <p>Serviços e área de atendimento ajudam a situar a próxima conversa.</p>
+          </li>
+          <li>
+            <span class="journey-step">4. WhatsApp</span>
+            <h3>Contato com contexto</h3>
+            <p>Quando quiser, a pessoa abre uma conversa para falar sobre o próprio espaço.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="process-intro">
+          <h2 id="process-title">Do material que você já tem ao site aprovado.</h2>
+          <p>Você acompanha a montagem e só autoriza a publicação depois de revisar o resultado.</p>
+        </div>
+        <div class="process-grid">
+          <figure class="process-figure">
+            <div class="process-photo">
+              <picture>
+                <source type="image/avif" srcset="./assets/processo-medicao-640.avif 640w, ./assets/processo-medicao-1280.avif 1280w" sizes="(min-width: 820px) 34vw, 100vw">
+                <img src="./assets/processo-medicao-1280.webp" srcset="./assets/processo-medicao-640.webp 640w, ./assets/processo-medicao-1280.webp 1280w" sizes="(min-width: 820px) 34vw, 100vw" width="1280" height="1920" alt="Fotografia ilustrativa de mãos medindo uma peça de madeira com régua e lápis" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>Precisão no trabalho. Clareza na apresentação.</figcaption>
+          </figure>
+          <ol class="process-steps">
+            <li>
+              <span class="process-number" aria-hidden="true">1</span>
+              <div>
+                <h3>Você envia os materiais pelo WhatsApp</h3>
+                <p>Fotos dos projetos, nome da marcenaria, serviços, materiais, acabamentos, região e informações de contato.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number" aria-hidden="true">2</span>
+              <div>
+                <h3>A montagem organiza o conteúdo</h3>
+                <p>A Klimadev reúne as fotos e informações em um site-portfólio com estrutura clara e leitura responsiva.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number" aria-hidden="true">3</span>
+              <div>
+                <h3>Você revisa e aprova no celular</h3>
+                <p>A montagem é apresentada para sua conferência antes de qualquer publicação.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number" aria-hidden="true">4</span>
+              <div>
+                <h3>Publicação em até 48h</h3>
+                <p>A entrega é feita em até 48h e a publicação acontece somente depois da sua aprovação.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer" aria-labelledby="offer-title">
+      <div class="shell offer-grid">
+        <div class="offer-copy">
+          <h2 id="offer-title">Seu site-portfólio completo, sem mensalidade.</h2>
+          <p>Projetos, materiais, serviços, região e WhatsApp em uma apresentação que você aprova antes de publicar.</p>
+        </div>
+        <div class="offer-purchase">
+          <p class="offer-price">R$ 360,20</p>
+          <p class="offer-price-note">à vista ou 12x de R$ 30,02</p>
+          <p class="offer-terms">Total parcelado: <strong>R$ 360,24</strong><br>Pagamento único. <strong>Sem mensalidade.</strong></p>
+          <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Quero%20contratar%20o%20site-portf%C3%B3lio%20para%20marcenaria%20de%20R%24%20360%2C20.%20Como%20come%C3%A7amos%3F" target="_blank" rel="noopener noreferrer" data-whatsapp="offer" data-content="oferta_site_portfolio_marcenaria">Quero meu site-portfólio<span class="sr-only"> (nova aba)</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="duvidas" class="faq" aria-labelledby="faq-title">
+      <div class="shell">
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <h2 id="faq-title">Dúvidas antes de montar seu site</h2>
+            <p>Respostas diretas sobre escopo, materiais, prazo e apresentação.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Quanto custa o site-portfólio?</summary>
+              <p>O valor é R$ 360,20 à vista ou 12 parcelas de R$ 30,02, totalizando R$ 360,24 no parcelado.</p>
+            </details>
+            <details>
+              <summary>Existe mensalidade?</summary>
+              <p>Não. A oferta apresentada para o site-portfólio não tem mensalidade.</p>
+            </details>
+            <details>
+              <summary>Em quanto tempo o site é entregue?</summary>
+              <p>A entrega é feita em até 48h. A publicação acontece somente depois da sua aprovação.</p>
+            </details>
+            <details>
+              <summary>Posso revisar antes de publicar?</summary>
+              <p>Sim. Você confere a montagem no celular e aprova antes de o site ser publicado.</p>
+            </details>
+            <details>
+              <summary>O que está incluído?</summary>
+              <p>Apresentação da marcenaria, galeria de projetos, materiais e acabamentos, serviços, região, botão para WhatsApp, layout responsivo e mapa quando fizer sentido para o atendimento.</p>
+            </details>
+            <details>
+              <summary>Quais materiais preciso enviar?</summary>
+              <p>Fotos dos projetos, nome da marcenaria, serviços, materiais e acabamentos utilizados, região de atendimento e informações de contato. Se houver mapa, também os dados de localização. O envio é feito pelo WhatsApp.</p>
+            </details>
+            <details>
+              <summary>Funciona no celular? Como ficam WhatsApp e mapa?</summary>
+              <p>O layout é preparado para celular e computador. O botão abre uma conversa no WhatsApp, e o mapa pode ser incluído quando for aplicável ao seu atendimento.</p>
+            </details>
+            <details>
+              <summary>O site garante clientes ou posição no Google?</summary>
+              <p>Não. Não há garantia de clientes, vendas ou ranking no Google. O site organiza a apresentação dos seus projetos e o caminho para entrar em contato.</p>
+            </details>
+          </div>
+        </div>
+        <div class="faq-action">
+          <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Ainda%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20site-portf%C3%B3lio%20para%20marcenaria." target="_blank" rel="noopener noreferrer" data-whatsapp="faq" data-content="duvidas_site_portfolio_marcenaria">Tirar uma dúvida no WhatsApp<span class="sr-only"> (nova aba)</span></a>
+          <p>A conversa abre com uma mensagem pronta para você revisar antes de enviar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="shell final-cta-inner">
+        <div>
+          <h2 id="final-title">Seus projetos merecem mais do que uma sequência de fotos soltas.</h2>
+          <p>Reúna sua marcenaria em um site-portfólio claro, sem mensalidade, com entrega em até 48h e aprovação antes da publicação.</p>
+        </div>
+        <a class="button button-light" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Quero%20apresentar%20os%20projetos%20da%20minha%20marcenaria%20em%20um%20site-portf%C3%B3lio.%20Vamos%20conversar%3F" target="_blank" rel="noopener noreferrer" data-whatsapp="final" data-content="encerramento_site_portfolio_marcenaria">Chamar Kauã no WhatsApp<span class="sr-only"> (nova aba)</span></a>
+      </div>
+    </section>
+  </main>
+  <aside class="mobile-bar" data-mobile-bar aria-label="Oferta para marcenaria" hidden>
+    <div class="mobile-bar-info">
+      <strong>R$ 360,20 · até 48h</strong>
+      <small>Sem mensalidade</small>
+    </div>
+    <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Quero%20meu%20site-portf%C3%B3lio%20para%20marcenaria%20por%20R%24%20360%2C20." target="_blank" rel="noopener noreferrer" data-whatsapp="mobile_bar" data-content="barra_mobile_marcenaria">Quero meu site<span class="sr-only"> (nova aba)</span></a>
+  </aside>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span><strong>Klimadev</strong> · sites com clareza e propósito.</span>
+      <span>© 2026 Lima WebVision</span>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      "use strict";
+
+      if (!window.fbq) {
+        const fbq = function () {
+          if (fbq.callMethod) {
+            fbq.callMethod.apply(fbq, arguments);
+          } else {
+            fbq.queue.push(arguments);
+          }
+        };
+        window.fbq = fbq;
+        window._fbq = fbq;
+        fbq.push = fbq;
+        fbq.loaded = true;
+        fbq.version = "2.0";
+        fbq.queue = [];
+      }
+      window.fbq("init", "2343654493149726");
+      window.fbq("track", "PageView");
+
+      window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+
+      let marketingLoaded = false;
+      const loadMarketing = () => {
+        if (marketingLoaded) return;
+        marketingLoaded = true;
+        [
+          "https://connect.facebook.net/en_US/fbevents.js",
+          "https://www.clarity.ms/tag/zm9lhbc1rc"
+        ].forEach((src) => {
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = src;
+          document.head.appendChild(script);
+        });
+      };
+      window.addEventListener("load", () => {
+        window.setTimeout(loadMarketing, 12000);
+      }, { once: true });
+      ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
+        window.addEventListener(eventName, loadMarketing, { once: true, passive: true });
+      });
+
+      const query = new URLSearchParams(window.location.search);
+      const attribution = {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((key) => {
+        const value = query.get(key);
+        if (value) attribution[key] = value;
+      });
+      document.querySelectorAll('a[data-whatsapp][href^="https://wa.me/"]').forEach((link) => {
+        link.addEventListener("click", () => {
+          window.fbq("trackCustom", "whatsapp_click", {
+            cta_location: link.dataset.whatsapp,
+            content_name: link.dataset.content,
+            ...attribution
+          });
+        });
+      });
+
+      const demo = document.getElementById("demonstracao");
+      let sampleSent = false;
+      if (demo && "IntersectionObserver" in window) {
+        demo.style.position = "relative";
+        const sampleMarker = document.createElement("span");
+        sampleMarker.setAttribute("aria-hidden", "true");
+        sampleMarker.style.cssText = "position:absolute;top:55%;left:0;width:1px;height:1px;pointer-events:none";
+        demo.appendChild(sampleMarker);
+        const sampleObserver = new IntersectionObserver((entries, observer) => {
+          if (sampleSent || !entries.some((entry) => entry.isIntersecting)) return;
+          sampleSent = true;
+          window.fbq("trackCustom", "sample_view", {
+            content_category: "case_demo",
+            content_name: "marcenaria_prumo_demo"
+          });
+          observer.disconnect();
+        }, { rootMargin: "0px 0px -20% 0px", threshold: 0 });
+        sampleObserver.observe(sampleMarker);
+      }
+
+      const mobileBar = document.querySelector("[data-mobile-bar]");
+      const afterDemo = document.querySelector(".included");
+      const finalCta = document.querySelector(".final-cta");
+      const mobileViewport = window.matchMedia("(max-width: 767px)");
+      let passedDemo = false;
+      let finalNear = false;
+      const syncMobileBar = () => {
+        const show = mobileViewport.matches && passedDemo && !finalNear;
+        if (mobileBar) mobileBar.hidden = !show;
+        document.body.classList.toggle("has-mobile-bar", show);
+      };
+      if (mobileBar && afterDemo && finalCta && "IntersectionObserver" in window) {
+        const barObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === afterDemo) {
+              passedDemo = entry.boundingClientRect.top <= window.innerHeight * 0.75;
+            }
+            if (entry.target === finalCta) {
+              finalNear = entry.isIntersecting;
+            }
+          });
+          syncMobileBar();
+        }, { rootMargin: "0px 0px -25% 0px", threshold: 0 });
+        barObserver.observe(afterDemo);
+        barObserver.observe(finalCta);
+      }
+      if (mobileViewport.addEventListener) {
+        mobileViewport.addEventListener("change", syncMobileBar);
+      } else {
+        mobileViewport.addListener(syncMobileBar);
+      }
+      syncMobileBar();
+    })();
+  </script>
+</body>
+</html>

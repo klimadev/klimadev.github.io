@@ -1,0 +1,18 @@
+Origens das fotografias
+=======================
+Todas são imagens ilustrativas; não representam clientes nem projetos entregues pela Klimadev.
+Licença: Pexels — uso gratuito conforme https://www.pexels.com/license/
+Modificações: redimensionamento e conversão local para AVIF/WebP; enquadramento responsivo via CSS.
+
+hero-cozinha — Curtis Adams — https://www.pexels.com/photo/36777974/
+demo-cozinha — Max Vakhtbovych — https://www.pexels.com/photo/6436792/
+projeto-cozinha — Mateusz Pielech — https://www.pexels.com/photo/29252573/
+projeto-living — Max Vakhtbovych — https://www.pexels.com/photo/6265834/
+projeto-dormitorio — Max Vakhtbovych — https://www.pexels.com/photo/6585609/
+projeto-closet — Max Vakhtbovych — https://www.pexels.com/photo/6585617/
+processo-medicao — Tima Miroshnichenko — https://www.pexels.com/photo/6791507/
+
+Tipografia
+==========
+Bricolage Grotesque e Archivo: arquivos WOFF2 locais reutilizados do projeto.
+Licença das famílias: SIL Open Font License 1.1.
