@@ -60,6 +60,37 @@ h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {dis
 .hero-figure figcaption {display: flex; justify-content: space-between; gap: 14px; padding-top: 12px; padding-right: 2px; color: var(--muted); font-size: 0.72rem; line-height: 1.4;} .hero-figure figcaption span:last-child {text-align: right;}
 .site-footer {border-top: 1px solid var(--line); padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); background: var(--surface);} .footer-inner {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; color: var(--muted); font-size: 0.78rem;}
 .footer-inner strong {color: var(--ink); font-weight: 650;}
+@media (max-width: 559px) {
+  .hero {padding-block: 28px 36px;}
+  .hero-grid {gap: 28px;}
+  .hero-kicker {margin-bottom: 14px;}
+  .hero h1 {font-size: clamp(2.35rem, 10.2vw, 3rem);}
+  .hero-lead {margin-top: 18px; font-size: 0.98rem; line-height: 1.5;}
+  .hero-offer {margin-top: 20px; padding-block: 14px;}
+  .hero-actions {gap: 10px; margin-top: 20px;}
+  .hero-reassurance {margin-top: 12px;}
+  .hero-figure {padding-top: 18px;}
+  .hero-payment-note {font-size: 0.875rem; font-weight: 500; line-height: 1.35;}
+  .hero-payment-note strong {color: var(--ink); font-weight: 700;}
+  .measure-x {height: 8px;}
+  .measure-x span {display: none;}
+}
+.process-action {display: none;}
+@media (max-width: 359px) {
+  .project--b, .project--c {grid-column: 1 / -1;}
+}
+@media (max-width: 340px) {
+  .site-header .header-inner {min-height: 64px;}
+  .hero {padding-top: 20px;}
+  .hero-kicker {margin-bottom: 10px;}
+  .hero h1 {font-size: 2.2rem;}
+  .hero-lead {margin-top: 14px; font-size: 0.94rem;}
+  .hero-offer {margin-top: 16px; padding-block: 12px;}
+  .hero-actions {margin-top: 16px;}
+}
+@media (min-width: 768px) {
+  .process-action {display: block; margin-top: 36px;}
+}
 @media (min-width: 560px) {
   :root {--gutter: 28px;}
   .hero {padding-block: 56px 72px;}
@@ -274,11 +305,11 @@ h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {dis
         <div class="hero-copy">
           <p class="hero-kicker">Seu trabalho, bem apresentado</p>
           <h1 id="hero-title">Site-portfólio para sua marcenaria, no ar em até 48h.</h1>
-          <p class="hero-lead">Apresente projetos, materiais, serviços e região de atendimento em uma página clara, com um caminho direto para conversar no WhatsApp.</p>
+          <p class="hero-lead">Projetos, materiais, serviços e região em um único link, com orçamento direto pelo WhatsApp.</p>
           <div class="hero-offer" aria-label="Investimento">
             <strong class="hero-price">R$ 360,20</strong>
             <span class="hero-installments">à vista ou 12x de R$ 30,02</span>
-            <span class="hero-payment-note">Total parcelado: R$ 360,24 · sem mensalidade</span>
+            <span class="hero-payment-note">Total parcelado: <strong>R$ 360,24</strong> · <strong>sem mensalidade</strong></span>
           </div>
           <div class="hero-actions">
             <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Quero%20meu%20site-portf%C3%B3lio%20para%20marcenaria.%20Pode%20me%20explicar%20os%20pr%C3%B3ximos%20passos%3F" target="_blank" rel="noopener noreferrer" data-whatsapp="hero" data-content="site_portfolio_marcenaria">Quero meu site no WhatsApp<span class="sr-only"> (nova aba)</span></a>
@@ -540,6 +571,9 @@ h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {dis
             </li>
           </ol>
         </div>
+        <div class="process-action">
+          <a class="button button-primary" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20como%20funciona%20a%20montagem%20e%20quero%20meu%20site-portf%C3%B3lio%20para%20marcenaria." target="_blank" rel="noopener noreferrer" data-whatsapp="process" data-content="processo_site_portfolio_marcenaria">Quero meu site-portfólio no WhatsApp<span class="sr-only"> (nova aba)</span></a>
+        </div>
       </div>
     </section>
 
@@ -682,7 +716,15 @@ h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {dis
         const value = query.get(key);
         if (value) attribution[key] = value;
       });
+      const creative = query.get("creative") || attribution.utm_content || attribution.utm_campaign;
+      const creativeLabel = creative ? creative.replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 100) : "";
       document.querySelectorAll('a[data-whatsapp][href^="https://wa.me/"]').forEach((link) => {
+        if (creativeLabel) {
+          const destination = new URL(link.href);
+          const message = destination.searchParams.get("text") || "";
+          destination.searchParams.set("text", `${message}\n\nOrigem: anúncio ${creativeLabel}`);
+          link.href = destination.toString();
+        }
         link.addEventListener("click", () => {
           window.fbq("trackCustom", "whatsapp_click", {
             cta_location: link.dataset.whatsapp,
@@ -713,35 +755,39 @@ h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {dis
       }
 
       const mobileBar = document.querySelector("[data-mobile-bar]");
-      const afterDemo = document.querySelector(".included");
-      const finalCta = document.querySelector(".final-cta");
+      const heroCta = document.querySelector('a[data-whatsapp="hero"]');
+      const inlineCtas = Array.from(document.querySelectorAll('a[data-whatsapp]:not([data-whatsapp="mobile_bar"])'));
       const mobileViewport = window.matchMedia("(max-width: 767px)");
-      let passedDemo = false;
-      let finalNear = false;
+      let framePending = false;
       const syncMobileBar = () => {
-        const show = mobileViewport.matches && passedDemo && !finalNear;
-        if (mobileBar) mobileBar.hidden = !show;
-        document.body.classList.toggle("has-mobile-bar", show);
+        if (!mobileBar || !heroCta) return;
+        const heroPassed = heroCta.getBoundingClientRect().bottom < 0;
+        const barHeight = mobileBar.hidden ? 0 : mobileBar.getBoundingClientRect().height;
+        const usableBottom = window.innerHeight - barHeight;
+        const inlineCtaUsable = inlineCtas.some((cta) => {
+          const rect = cta.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= usableBottom;
+        });
+        const show = mobileViewport.matches && heroPassed && !inlineCtaUsable;
+        if (mobileBar.hidden === show) mobileBar.hidden = !show;
+        if (document.body.classList.contains("has-mobile-bar") !== show) {
+          document.body.classList.toggle("has-mobile-bar", show);
+        }
       };
-      if (mobileBar && afterDemo && finalCta && "IntersectionObserver" in window) {
-        const barObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.target === afterDemo) {
-              passedDemo = entry.boundingClientRect.top <= window.innerHeight * 0.75;
-            }
-            if (entry.target === finalCta) {
-              finalNear = entry.isIntersecting;
-            }
-          });
+      const requestSync = () => {
+        if (framePending) return;
+        framePending = true;
+        window.requestAnimationFrame(() => {
           syncMobileBar();
-        }, { rootMargin: "0px 0px -25% 0px", threshold: 0 });
-        barObserver.observe(afterDemo);
-        barObserver.observe(finalCta);
-      }
+          framePending = false;
+        });
+      };
+      window.addEventListener("scroll", requestSync, { passive: true });
+      window.addEventListener("resize", requestSync);
       if (mobileViewport.addEventListener) {
-        mobileViewport.addEventListener("change", syncMobileBar);
+        mobileViewport.addEventListener("change", requestSync);
       } else {
-        mobileViewport.addListener(syncMobileBar);
+        mobileViewport.addListener(requestSync);
       }
       syncMobileBar();
     })();
