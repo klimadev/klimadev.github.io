@@ -699,13 +699,11 @@ h1, h2, h3 {font-family: var(--font-display); text-wrap: balance;} [hidden] {dis
         ].forEach((src) => {
           const script = document.createElement("script");
           script.async = true;
+          script.fetchPriority = "low";
           script.src = src;
           document.head.appendChild(script);
         });
       };
-      window.addEventListener("load", () => {
-        window.setTimeout(loadMarketing, 12000);
-      }, { once: true });
       ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
         window.addEventListener(eventName, loadMarketing, { once: true, passive: true });
       });
