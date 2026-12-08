@@ -8,27 +8,34 @@ window.fbq=window.fbq||function(){(window.fbq.queue=window.fbq.queue||[]).push(a
 !function(){
 var video=document.querySelector("video.phone-video"),toggle=document.querySelector(".video-toggle"),screen=document.querySelector(".phone-screen"),controls=document.querySelector(".video-secondary-controls"),sound=document.querySelector(".video-sound"),fullscreen=document.querySelector(".video-fullscreen");
 if(!video||!toggle||!screen||!controls||!sound||!fullscreen)return;
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)"),loaded=false,shouldPlay=!reduced.matches;
-function loadSources(){if(!loaded){loaded=true;for(var sources=video.querySelectorAll("source[data-src]"),i=0;i<sources.length;i++)sources[i].src=sources[i].getAttribute("data-src");video.load()}}
-function play(){return video.paused?video.play():Promise.resolve()}
-function syncPlayback(){var playing=!video.paused;toggle.classList.toggle("is-playing",playing);toggle.setAttribute("aria-pressed",String(playing));toggle.setAttribute("aria-label",playing?"Pausar vídeo":"Assistir ao case");toggle.querySelector("span").textContent=playing?"Pausar vídeo":"Assistir ao case"}
-function pause(){if(shouldPlay&&!video.paused)video.pause();syncPlayback()}
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)"),loaded=false;
+function loadSources(){if(loaded)return;loaded=true;for(var sources=video.querySelectorAll("source[data-src]"),i=0;i<sources.length;i++)sources[i].src=sources[i].getAttribute("data-src");video.load()}
+function syncPlayback(){var playing=!video.paused&&!video.ended;toggle.classList.toggle("is-playing",playing);toggle.setAttribute("aria-pressed",String(playing));toggle.setAttribute("aria-label",playing?"Pausar vídeo":"Assistir à demonstração");toggle.querySelector("span").textContent=playing?"Pausar vídeo":"Assistir à demonstração"}
 function syncSound(){var audible=!video.muted&&video.volume>0;sound.classList.toggle("has-sound",audible);sound.setAttribute("aria-pressed",String(audible));sound.setAttribute("aria-label",audible?"Desativar som":"Ativar som");sound.querySelector("span").textContent=audible?"Som ativo":"Ativar som"}
 function syncFullscreen(){var active=document.fullscreenElement===screen||document.webkitFullscreenElement===screen;fullscreen.classList.toggle("is-fullscreen",active);fullscreen.setAttribute("aria-pressed",String(active));fullscreen.setAttribute("aria-label",active?"Sair da tela cheia":"Ver em tela cheia");fullscreen.title=active?"Sair da tela cheia":"Tela cheia"}
-loadSources();toggle.hidden=false;controls.hidden=false;
+toggle.hidden=false;controls.hidden=false;
 if(!screen.requestFullscreen&&!video.webkitEnterFullscreen)fullscreen.hidden=true;
-toggle.addEventListener("click",function(){if(video.paused){shouldPlay=true;loadSources();var request=play();request&&request.catch&&request.catch(syncPlayback)}else{shouldPlay=false;video.pause()}syncPlayback()});
+toggle.addEventListener("click",function(){if(video.paused||video.ended){loadSources();var request=video.play();request&&request.catch&&request.catch(syncPlayback)}else video.pause();syncPlayback()});
 sound.addEventListener("click",function(){if(video.muted||video.volume===0){video.muted=false;video.volume=1}else video.muted=true;syncSound()});
 fullscreen.addEventListener("click",function(){if(document.fullscreenElement===screen){document.exitFullscreen();return}if(screen.requestFullscreen){var request=screen.requestFullscreen();request&&request.catch&&request.catch(function(){if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()})}else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()});
-video.addEventListener("play",syncPlayback);video.addEventListener("pause",syncPlayback);video.addEventListener("volumechange",syncSound);
+video.addEventListener("play",syncPlayback);video.addEventListener("pause",syncPlayback);video.addEventListener("ended",syncPlayback);video.addEventListener("volumechange",syncSound);
 document.addEventListener("fullscreenchange",syncFullscreen);document.addEventListener("webkitfullscreenchange",syncFullscreen);
-document.addEventListener("visibilitychange",function(){pause();if(!document.hidden&&!reduced.matches&&shouldPlay)play().catch(syncPlayback)});
-reduced.addEventListener&&reduced.addEventListener("change",function(){if(reduced.matches){shouldPlay=false;video.pause()}syncPlayback()});
-if("IntersectionObserver"in window)new IntersectionObserver(function(entries){var entry=entries[0];if(entry.isIntersecting&&!reduced.matches&&shouldPlay)play().catch(syncPlayback);else if(!entry.isIntersecting)pause()},{threshold:.1}).observe(video);
-if(!reduced.matches)play().catch(syncPlayback);syncPlayback();syncSound();syncFullscreen()
+document.addEventListener("visibilitychange",function(){if(document.hidden&&!video.paused)video.pause()});
+reduced.addEventListener&&reduced.addEventListener("change",function(){if(reduced.matches&&!video.paused)video.pause()});
+if("IntersectionObserver"in window)new IntersectionObserver(function(entries){if(!entries[0].isIntersecting&&!video.paused)video.pause()},{threshold:.1}).observe(video);
+syncPlayback();syncSound();syncFullscreen()
 }()
 </script> <script>
 !function(){var n=!1;function t(n){var t=document.createElement("script");t.async=!0,t.src=n,document.head.appendChild(t)}function e(){n||(n=!0,t("https://connect.facebook.net/en_US/fbevents.js"),t("https://www.clarity.ms/tag/zm9lhbc1rc"))}window.addEventListener("load",function(){window.setTimeout(e,12e3)},{once:!0}),["pointerdown","keydown","touchstart"].forEach(function(n){window.addEventListener(n,e,{once:!0,passive:!0})})}()
 </script> <script>
-document.addEventListener("click",function(t){var e=t.target.closest?t.target.closest('a[href*="wa.me/5551999309404"]'):null;if(e&&"function"==typeof fbq){var a=(e.getAttribute("aria-label")||e.textContent||"").trim().slice(0,60);fbq("track","Lead",{content_name:a||"whatsapp"})}},{passive:!0})
+!function(){
+var query=new URLSearchParams(window.location.search),utmKeys=["utm_source","utm_medium","utm_campaign","utm_term","utm_content"],utms={};
+utmKeys.forEach(function(key){if(query.has(key))utms[key]=query.get(key)});
+function track(name,location,contentName){var payload={cta_location:location,content_name:contentName};utmKeys.forEach(function(key){if(Object.prototype.hasOwnProperty.call(utms,key))payload[key]=utms[key]});window.fbq("trackCustom",name,payload)}
+document.addEventListener("click",function(event){var link=event.target.closest?event.target.closest('a[href^="https://wa.me/5551999309404"]'):null;if(link)track("whatsapp_click",link.getAttribute("data-cta-location"),link.getAttribute("data-content-name"))},{passive:true});
+var sample=document.querySelector(".case-player"),sampleTracked=false;
+if(sample&&"IntersectionObserver"in window){var sampleObserver=new IntersectionObserver(function(entries){if(!sampleTracked&&entries[0].isIntersecting){sampleTracked=true;track("sample_view","case_demo","case_shift_up_works");sampleObserver.disconnect()}},{threshold:.55});sampleObserver.observe(sample)}
+var video=document.querySelector("video.phone-video"),playTracked=false,completeTracked=false;
+if(video){video.addEventListener("play",function(){if(!playTracked){playTracked=true;track("video_play","case_video","case_shift_up_works")}});video.addEventListener("ended",function(){if(!completeTracked){completeTracked=true;track("video_complete","case_video","case_shift_up_works")}})}
+}()
 </script> </body> </html> 

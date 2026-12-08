@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelo de loja mobile para marcenaria | Klimadev</title>
+<meta name="description" content="Veja um modelo de catálogo mobile interativo para sua marcenaria ou loja. Pronto em até 48h por R$ 360,20 à vista, sem mensalidade.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="canonical" href="https://klimadev.github.io/marcenaria2/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Klimadev">
+<meta property="og:title" content="Modelo de loja mobile para sua marcenaria, em até 48h.">
+<meta property="og:description" content="Catálogo interativo com fotos dos seus projetos por R$ 360,20 à vista, sem mensalidade.">
+<meta property="og:url" content="https://klimadev.github.io/marcenaria2/">
+<meta property="og:image" content="https://klimadev.github.io/marcenaria2/assets/demo-cozinha-1280.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="853">
+<meta property="og:image:alt" content="Modelo demonstrativo de catálogo mobile de marcenaria">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modelo de loja mobile para marcenaria | Klimadev">
+<meta name="twitter:description" content="Catálogo interativo demonstrativo por R$ 360,20 à vista, sem mensalidade.">
+<meta name="twitter:image" content="https://klimadev.github.io/marcenaria2/assets/demo-cozinha-1280.webp">
+<link rel="icon" href="/marcenaria2/icons/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/marcenaria2/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="/marcenaria2/icons/apple-touch-icon.png">
+<link rel="manifest" href="/marcenaria2/icons/site.webmanifest">
+<style>
+:root{--bg:#F7F5F0;--card:#fff;--green:#2D5339;--green-d:#23422E;--ink:#1A1D1A;--muted:#737772;--gold:#E5A93C;--line:#EAE7DF;--r:20px;--nav-h:64px;--demo-h:52px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:430px;margin-inline:auto;padding-inline:16px}
+@media(min-width:520px){body{background:#E9E5DB}.wrap{background:var(--bg);min-height:100dvh;box-shadow:0 0 40px rgba(26,29,26,.12)}}
+/* demo bar */
+.demo-bar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff}
+.demo-in{display:flex;align-items:center;gap:10px;min-height:var(--demo-h);padding:8px 16px;max-width:430px;margin-inline:auto}
+.demo-in p{flex:1;font-size:.78rem;line-height:1.35}
+.demo-in strong{color:#9BC49F}
+.demo-cta{flex:0 0 auto;background:#22c55e;color:#052e16;font-weight:700;font-size:.8rem;border-radius:9999px;padding:9px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+/* header */
+.app-header{position:sticky;top:var(--demo-h);z-index:30;background:var(--bg);padding-top:10px}
+.head-row{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;position:relative}
+.icon-btn svg{width:24px;height:24px}
+.brand{text-align:center;line-height:1.1}
+.brand .logo{display:flex;align-items:center;gap:6px;justify-content:center;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.brand .sub{font-size:.62rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.cart-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.search-row{display:flex;gap:8px;margin-top:8px}
+.search-box{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:9999px;padding:0 16px;min-height:46px}
+.search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--muted)}
+.search-box input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:.9rem;color:var(--ink)}
+.filter-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.filter-btn svg{width:20px;height:20px}
+.filter-btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9999px;padding:9px 16px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:40px}
+.pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+/* hero */
+.hero{position:relative;border-radius:24px;overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:2px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(180deg,rgba(26,29,26,0) 40%,rgba(26,29,26,.45))}
+.hero-copy h1{color:#fff;font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;max-width:230px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero-copy p{color:rgba(255,255,255,.92);font-size:.88rem;margin-top:6px}
+.hero-btn{align-self:flex-start;margin-top:14px;background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#CFC9BB}
+.dots span:first-child{background:var(--green);width:18px;border-radius:4px}
+/* grid */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px}
+.section-head h2{font-size:1.2rem;letter-spacing:-.02em}
+.see-all{background:none;border:0;color:var(--ink);font-weight:600;font-size:.85rem;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.card{background:transparent}
+.card-media{position:relative;border-radius:var(--r);overflow:hidden;background:#E4DFD2;aspect-ratio:1/1.05}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.tag-new{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:.68rem;font-weight:700;border-radius:9999px;padding:5px 10px}
+.fav-btn{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.fav-btn svg{width:19px;height:19px}
+.fav-btn[aria-pressed="true"]{color:#C0392B}
+.fav-btn[aria-pressed="true"] svg path{fill:currentColor}
+.card-body{padding:10px 2px 0}
+.card-body h3{font-size:.92rem;font-weight:700;letter-spacing:-.01em}
+.price{font-weight:800;margin-top:2px}
+.rate{color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:4px;margin-top:2px}
+.rate .star{color:var(--gold);font-size:.85rem}
+.card-row{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.add-btn{width:42px;height:42px;border-radius:50%;border:0;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.add-btn svg{width:19px;height:19px}
+.add-btn:active{background:var(--green-d)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 12px;font-size:.9rem}
+/* value props */
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 8px}
+.prop{text-align:center;padding-inline:4px}
+.prop svg{width:24px;height:24px;margin-inline:auto;color:var(--ink)}
+.prop strong{display:block;font-size:.78rem;margin-top:6px;line-height:1.25}
+.prop span{font-size:.68rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);text-align:center;padding:10px 20px 4px}
+/* cart bar */
+.cart-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);width:min(398px,calc(100% - 32px));z-index:35;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(26,29,26,.18);display:flex;align-items:center;gap:10px;padding:10px 12px}
+.cart-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E4DFD2;flex:0 0 auto}
+.cart-bar .info{flex:1;min-width:0;line-height:1.25}
+.cart-bar .info span{display:block;font-size:.75rem;color:var(--muted)}
+.cart-bar .info strong{font-size:.95rem}
+.cart-go{background:var(--green);color:#fff;border:0;border-radius:9999px;padding:12px 18px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:46px;flex:0 0 auto}
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav .row{max-width:430px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,1fr);min-height:var(--nav-h)}
+.nav-item{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.66rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:var(--nav-h);position:relative}
+.nav-item svg{width:22px;height:22px}
+.nav-item[aria-current="page"]{color:var(--green)}
+.nav-item .dot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--green)}
+/* toast */
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:60;background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* modal */
+.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(26,29,26,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:14px 22px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:#DDD8CB;margin:0 auto 16px}
+.sheet h2{font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
+.sheet p{color:var(--muted);font-size:.92rem;margin-top:10px}
+.sheet .anchor{font-weight:800;color:var(--green-d);font-size:1rem;margin-top:12px}
+.sheet .cta-wa{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#052e16;font-weight:800;font-size:1rem;border-radius:9999px;padding:16px 20px;text-decoration:none;min-height:56px}
+.sheet .cta-wa svg{width:22px;height:22px}
+.sheet .keep{background:none;border:0;color:var(--muted);font-weight:600;margin-top:10px;min-height:46px;cursor:pointer;font-size:.9rem}
+.drawer{border-top:1px solid var(--line);background:var(--card)}
+.drawer nav{max-width:430px;margin-inline:auto;padding:8px 16px 12px;display:grid;gap:2px}
+.drawer button{text-align:left;background:none;border:0;padding:13px 6px;font-weight:600;font-size:.95rem;cursor:pointer;border-radius:10px;min-height:48px}
+.drawer button:active{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <div class="demo-in">
+    <p>👁️ <strong>LOJA DEMO</strong> · Tenha um catálogo assim em até 48h. R$ 360,20 à vista.</p>
+    <a class="demo-cta" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="sticky_demo" data-content="modelo_loja_mobile_oakory">Falar no WhatsApp</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="app-header" id="topo">
+    <div class="head-row">
+      <button class="icon-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="brand">
+        <span class="logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D5339" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M5 18v2M19 18v2"/></svg>
+          Oakory
+        </span>
+        <span class="sub">Home &amp; Living</span>
+      </div>
+      <button class="icon-btn" id="cartBtn" aria-label="Ver carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+    <div class="search-row">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Buscar móveis e decoração</span>
+        <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off">
+      </label>
+      <button class="filter-btn" id="favFilterBtn" aria-pressed="false" aria-label="Mostrar somente favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="pills" id="pills" role="group" aria-label="Categorias">
+      <button class="pill" data-filter="todos" aria-pressed="true">Todos</button>
+      <button class="pill" data-filter="salas" aria-pressed="false">Salas</button>
+      <button class="pill" data-filter="quartos" aria-pressed="false">Quartos</button>
+      <button class="pill" data-filter="jantar" aria-pressed="false">Jantar</button>
+      <button class="pill" data-filter="escritorio" aria-pressed="false">Escritório</button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <nav aria-label="Menu demonstrativo">
+      <button data-nav-filter="todos">Todos os móveis</button>
+      <button data-nav-filter="salas">Salas</button>
+      <button data-nav-filter="quartos">Quartos</button>
+      <button data-nav-filter="jantar">Jantar</button>
+      <button data-nav-filter="escritorio">Escritório</button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" aria-label="Destaque">
+      <img src="./assets/demo-cozinha-1280.webp" alt="Ambiente com móveis sob medida em verde e madeira" width="1280" height="853" fetchpriority="high" decoding="async">
+      <div class="hero-copy">
+        <h1>Móveis sob medida para a sua casa</h1>
+        <p>Design, conforto e durabilidade.</p>
+        <button class="hero-btn" id="heroBtn">Ver Coleção
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <section aria-labelledby="popularTitle">
+      <div class="section-head">
+        <h2 id="popularTitle">Popular Picks</h2>
+        <button class="see-all" id="seeAllBtn">Ver tudo
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="props" aria-label="Benefícios">
+      <div class="prop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+        <strong>Entrega Rápida</strong><span>Em todo o Brasil</span>
+      </div>
+      <div class="prop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <strong>Compra Segura</strong><span>Garantia de fábrica</span>
+      </div>
+      <div class="prop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <strong>Garantia de 30 dias</strong><span>Sob medida</span>
+      </div>
+    </section>
+    <p class="note">Modelo demonstrativo da Klimadev — produtos e preços fictícios, só para mostrar como ficaria a sua loja/catálogo.</p>
+  </main>
+</div>
+
+<div class="cart-bar" id="cartBar" hidden>
+  <img class="cart-thumb" src="./assets/projeto-living-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+  <div class="info"><span id="cartBarLabel">1 item no carrinho</span><strong id="cartBarTotal">R$ 0,00</strong></div>
+  <button class="cart-go" id="cartGoBtn">Ver carrinho →</button>
+</div>
+
+<nav class="bottom-nav" aria-label="Navegação do modelo">
+  <div class="row">
+    <button class="nav-item" data-nav="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg>Início
+    </button>
+    <button class="nav-item" data-nav="categorias">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Categorias
+    </button>
+    <button class="nav-item" data-nav="favoritos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>Favoritos<span class="dot" id="favDot" hidden></span>
+    </button>
+    <button class="nav-item" data-nav="pedidos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8 5 4H3"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Pedidos
+    </button>
+    <button class="nav-item" data-nav="perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/></svg>Perfil
+    </button>
+  </div>
+</nav>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="sheetTitle">💡 Gostou deste modelo de loja/catálogo?</h2>
+    <p>Esta é uma aplicação demonstrativa desenvolvida pela Klimadev. Criamos uma loja ou catálogo interativo exatamente como este, adaptado com as fotos e produtos da sua marcenaria/loja, pronto em até 48 horas.</p>
+    <p class="anchor">Apenas R$ 360,20 à vista (sem mensalidades).</p>
+    <a class="cta-wa" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_modal" data-content="modal_demo_loja_oakory">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.2L2.5 21l3.9-1A10 10 0 1 1 12 2Zm5.4 14.1c-.2-.1-1.25-.6-1.45-.68-.2-.07-.34-.1-.49.1-.15.21-.57.68-.7.82-.13.14-.26.15-.48.05a6.1 6.1 0 0 1-3-2.6c-.23-.4.23-.37.65-1.22a.5.5 0 0 0-.02-.48c-.06-.1-.49-1.18-.67-1.61-.18-.43-.36-.37-.49-.38h-.42c-.15 0-.38.06-.58.25-.2.2-.76.75-.76 1.83s.79 2.12.9 2.27c.11.15 1.55 2.37 3.76 3.32.52.23.93.36 1.25.46.52.17 1 .15 1.37.09.42-.06 1.29-.53 1.47-1.04.18-.51.18-.95.13-1.04-.05-.09-.2-.15-.42-.25Z"/></svg>
+      Falar com o Desenvolvedor no WhatsApp
+    </a>
+    <button class="keep" id="sheetClose">Continuar explorando o modelo</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Item adicionado ao carrinho!</div>
+
+<script>
+(() => {
+"use strict";
+/* Meta Pixel (stub) + Clarity: carregam só na primeira interação, sem pesar o LCP */
+if (!window.fbq) {
+  const fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
+  window.fbq = fbq; window._fbq = fbq; fbq.push = fbq; fbq.loaded = true; fbq.version = "2.0"; fbq.queue = [];
+}
+window.fbq("init", "2343654493149726");
+window.fbq("track", "PageView");
+window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+let marketingLoaded = false;
+const loadMarketing = () => {
+  if (marketingLoaded) return; marketingLoaded = true;
+  ["https://connect.facebook.net/en_US/fbevents.js", "https://www.clarity.ms/tag/zntie51q77"].forEach((src) => {
+    const s = document.createElement("script"); s.async = true; s.fetchPriority = "low"; s.src = src; document.head.appendChild(s);
+  });
+};
+["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, loadMarketing, { once: true, passive: true }));
+
+/* Atribuição UTM + Origem no wa.me + whatsapp_click */
+const query = new URLSearchParams(window.location.search);
+const attribution = {};
+["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((k) => { const v = query.get(k); if (v) attribution[k] = v; });
+const creative = query.get("creative") || attribution.utm_content || attribution.utm_campaign || "";
+const creativeLabel = creative ? creative.replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 100) : "";
+document.querySelectorAll('a[data-whatsapp][href^="https://wa.me/"]').forEach((link) => {
+  if (creativeLabel) {
+    const d = new URL(link.href);
+    d.searchParams.set("text", (d.searchParams.get("text") || "") + "\n\nOrigem: anúncio " + creativeLabel);
+    link.href = d.toString();
+  }
+  link.addEventListener("click", () => {
+    window.fbq("trackCustom", "whatsapp_click", {
+      placement: "oakory_demo_model", action: "cta_whatsapp",
+      cta_location: link.dataset.whatsapp, content_name: link.dataset.content, ...attribution
+    });
+  });
+});
+const track = (event, params) => window.fbq("trackCustom", event, { placement: "oakory_demo_model", ...params, ...attribution });
+
+/* Catálogo mock */
+const fmt = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const PRODUCTS = [
+  { id: 1, name: "Poltrona Luna", price: 890, rate: "4.8", reviews: 142, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Poltrona verde em sala de estar", pos: "center" },
+  { id: 2, name: "Mesa de Centro Nova", price: 629, rate: "4.7", reviews: 96, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Mesa de madeira em ambiente de jantar", pos: "center" },
+  { id: 3, name: "Rack TV Aria", price: 1490, rate: "4.6", reviews: 92, cat: "salas", img: "./assets/projeto-closet-640.webp", alt: "Móvel planejado em madeira clara", pos: "30% center" },
+  { id: 4, name: "Guarda-roupa Prumo", price: 2490, rate: "4.9", reviews: 118, cat: "quartos", img: "./assets/projeto-dormitorio-640.webp", alt: "Quarto com móveis planejados", pos: "center" },
+  { id: 5, name: "Sofá Harper", price: 3290, rate: "4.8", reviews: 215, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Sofá em sala ampla", pos: "15% center" },
+  { id: 6, name: "Cozinha Planejada", price: 5990, rate: "4.9", reviews: 167, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Cozinha planejada com armários", pos: "70% center" },
+  { id: 7, name: "Closet Sob Medida", price: 3990, rate: "4.7", reviews: 84, cat: "quartos", img: "./assets/projeto-closet-640.webp", alt: "Closet organizado em madeira", pos: "65% center" },
+  { id: 8, name: "Mesa de Escritório Home", price: 1190, rate: "4.6", reviews: 73, cat: "escritorio", img: "./assets/projeto-dormitorio-640.webp", alt: "Mesa de trabalho em ambiente claro", pos: "20% center" }
+];
+const grid = document.getElementById("productGrid");
+const heartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>';
+const cartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>';
+const state = { filter: "todos", query: "", favOnly: false, favs: new Set(), cart: [] };
+
+function render() {
+  const list = PRODUCTS.filter((p) =>
+    (state.filter === "todos" || p.cat === state.filter) &&
+    (!state.favOnly || state.favs.has(p.id)) &&
+    (!state.query || (p.name + " " + p.cat).toLowerCase().includes(state.query))
+  );
+  grid.innerHTML = list.length ? list.map((p) => `
+    <article class="card">
+      <div class="card-media">
+        <img src="${p.img}" alt="${p.alt}" width="640" height="640" loading="lazy" decoding="async" style="object-position:${p.pos}">
+        ${p.id === 5 ? '<span class="tag-new">Novo</span>' : ""}
+        <button class="fav-btn" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="Favoritar ${p.name}">${heartSVG}</button>
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="card-row"><span class="price">${fmt(p.price)}</span>
+          <button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho">${cartSVG}</button>
+        </div>
+        <span class="rate"><span class="star" aria-hidden="true">★</span> ${p.rate} (${p.reviews})</span>
+      </div>
+    </article>`).join("")
+    : '<p class="empty">Nenhum item encontrado neste modelo.</p>';
+}
+
+/* Toast */
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+/* Carrinho (mock) */
+const badge = document.getElementById("cartBadge"), cartBar = document.getElementById("cartBar");
+const cartLabel = document.getElementById("cartBarLabel"), cartTotal = document.getElementById("cartBarTotal");
+function syncCart(p) {
+  const n = state.cart.length, total = state.cart.reduce((s, id) => s + PRODUCTS.find((x) => x.id === id).price, 0);
+  badge.hidden = n === 0; badge.textContent = n;
+  cartBar.hidden = n === 0;
+  cartLabel.textContent = n === 1 ? "1 item no carrinho" : n + " itens no carrinho";
+  cartTotal.textContent = fmt(total);
+  return { n, total };
+}
+
+/* Modal de conversão */
+const backdrop = document.getElementById("sheetBackdrop");
+let lastFocus = null;
+function openSheet(source) {
+  lastFocus = document.activeElement;
+  backdrop.hidden = false;
+  document.getElementById("sheetClose").focus({ preventScroll: true });
+  track("demo_modal_open", { content_name: "modal_demo_loja_oakory", cta_location: source, cart_items: state.cart.length });
+}
+function closeSheet() {
+  backdrop.hidden = true;
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden) closeSheet(); });
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+document.getElementById("cartBtn").addEventListener("click", () => openSheet("cart_icon"));
+document.getElementById("cartGoBtn").addEventListener("click", () => openSheet("cart_bar"));
+document.getElementById("heroBtn").addEventListener("click", () => openSheet("hero_ver_colecao"));
+document.getElementById("seeAllBtn").addEventListener("click", () => openSheet("ver_tudo"));
+
+/* Grid: favorito + adicionar */
+grid.addEventListener("click", (e) => {
+  const fav = e.target.closest("[data-fav]"), add = e.target.closest("[data-add]");
+  if (fav) {
+    const id = +fav.dataset.fav;
+    if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+    fav.setAttribute("aria-pressed", state.favs.has(id));
+    document.getElementById("favDot").hidden = state.favs.size === 0;
+    if (state.favOnly) render();
+    return;
+  }
+  if (add) {
+    const p = PRODUCTS.find((x) => x.id === +add.dataset.add);
+    state.cart.push(p.id);
+    const { n, total } = syncCart();
+    showToast("Item adicionado ao carrinho!");
+    track("add_to_cart_demo", { content_name: p.name, value: total, currency: "BRL", cart_items: n });
+  }
+});
+
+/* Filtros: pílulas, busca, favoritos */
+const pills = document.getElementById("pills");
+function setFilter(f) {
+  state.filter = f;
+  pills.querySelectorAll(".pill").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === f));
+  render();
+}
+pills.addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) setFilter(b.dataset.filter); });
+document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value.trim().toLowerCase(); render(); });
+const favFilterBtn = document.getElementById("favFilterBtn");
+favFilterBtn.addEventListener("click", () => {
+  state.favOnly = !state.favOnly;
+  favFilterBtn.setAttribute("aria-pressed", state.favOnly);
+  render();
+});
+
+/* Drawer do menu */
+const drawer = document.getElementById("drawer"), menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", () => {
+  const open = drawer.hidden;
+  drawer.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", open);
+});
+drawer.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-nav-filter]");
+  if (!b) return;
+  drawer.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+  setFilter(b.dataset.navFilter);
+  document.getElementById("popularTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* Bottom nav */
+document.querySelector(".bottom-nav").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-nav]"); if (!b) return;
+  const nav = b.dataset.nav;
+  document.querySelectorAll(".nav-item").forEach((x) => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "page");
+  if (nav === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+  else if (nav === "categorias") pills.scrollIntoView({ behavior: "smooth", block: "center" });
+  else if (nav === "favoritos") { state.favOnly = !state.favOnly; favFilterBtn.setAttribute("aria-pressed", state.favOnly); render(); if (state.favOnly) document.getElementById("popularTitle").scrollIntoView({ behavior: "smooth" }); }
+  else openSheet("bottom_nav_" + nav);
+});
+
+/* sample_view ao ver o grid */
+let sampleSent = false;
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver((entries) => {
+    if (sampleSent || !entries.some((x) => x.isIntersecting)) return;
+    sampleSent = true;
+    track("sample_view", { content_category: "demo_model", content_name: "oakory_catalogo_demo" });
+    obs.disconnect();
+  }, { rootMargin: "0px 0px -20% 0px", threshold: 0 });
+  obs.observe(grid);
+}
+
+render();
+})();
+</script>
+</body>
+</html>
