@@ -27,10 +27,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/marcenaria2/icons/apple-touch-icon.png">
 <link rel="manifest" href="/marcenaria2/icons/site.webmanifest">
 <style>
-:root{--bg:#F7F5F0;--card:#fff;--green:#2D5339;--green-d:#23422E;--ink:#1A1D1A;--muted:#5E615C;--gold:#E5A93C;--line:#EAE7DF;--r:20px;--nav-h:64px;--demo-h:52px;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--container-tablet:920px;--container-desktop:1200px}
+:root{--bg:#F7F5F0;--card:#fff;--green:#2D5339;--green-d:#23422E;--ink:#1A1D1A;--muted:#5E615C;--gold:#E5A93C;--line:#EAE7DF;--r:20px;--nav-h:64px;--demo-h:52px;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--container-tablet:920px;--container-desktop:1200px;--shadow-sm:0 2px 8px rgba(26,29,26,.06);--shadow-md:0 8px 24px rgba(26,29,26,.1);--shadow-lg:0 16px 48px rgba(26,29,26,.16);--glass:rgba(255,255,255,.82);--z-sheet:60;--z-nav:40;--z-header:30}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+body.locked{overflow:hidden;overscroll-behavior:contain}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -40,13 +41,15 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .wrap{max-width:430px;margin-inline:auto;padding-inline:16px}
 @media(min-width:520px) and (max-width:767px){body{background:#E9E5DB}.wrap{background:var(--bg);min-height:100dvh;box-shadow:0 0 40px rgba(26,29,26,.12)}}
 /* demo bar */
-.demo-bar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff}
+.demo-bar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;animation:demoIn 400ms var(--ease-out)}
+@keyframes demoIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
 .demo-in{display:flex;align-items:center;gap:10px;min-height:var(--demo-h);padding:8px 16px;max-width:430px;margin-inline:auto}
 .demo-in p{flex:1;font-size:.78rem;line-height:1.35}
 .demo-in strong{color:#9BC49F}
 .demo-cta{flex:0 0 auto;background:#22c55e;color:#052e16;font-weight:700;font-size:.8rem;border-radius:9999px;padding:9px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 /* header */
-.app-header{position:sticky;top:var(--demo-h);z-index:30;background:var(--bg);padding-top:10px}
+.app-header{position:sticky;top:var(--demo-h);z-index:30;background:var(--bg);padding-top:10px;animation:headerIn 400ms var(--ease-out)}
+@keyframes headerIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 .head-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:56px}
 .head-start{display:flex;align-items:center;gap:8px}
 .head-center{flex:1 1 100%;display:flex;justify-content:center;order:3}
@@ -57,10 +60,11 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .brand .sub{font-size:.62rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
 .icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;position:relative}
 .icon-btn svg{width:24px;height:24px}
-.cart-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cart-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;animation:badgePop 300ms var(--ease-out)}
+@keyframes badgePop{0%{transform:scale(0.8);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 .search-box{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:9999px;padding:0 16px;min-height:46px}
 .search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--muted)}
-.search-box input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:.9rem;color:var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;color:var(--ink)}
 .filter-btn{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 .filter-btn svg{width:20px;height:20px}
 .filter-btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
@@ -69,23 +73,32 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pill{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9999px;padding:9px 16px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:44px}
 .pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 /* hero */
-.hero{position:relative;border-radius:24px;overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:2px}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{position:relative;border-radius:24px;overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:2px;box-shadow:var(--shadow-lg);animation:heroIn 600ms var(--ease-out)}
+@keyframes heroIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 600ms var(--ease-out)}
 .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(180deg,rgba(26,29,26,0) 40%,rgba(26,29,26,.45))}
 .hero-copy h1{color:#fff;font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;max-width:230px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero-copy p{color:rgba(255,255,255,.92);font-size:.88rem;margin-top:6px}
-.hero-btn{align-self:flex-start;margin-top:14px;background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.hero-btn{align-self:flex-start;margin-top:14px;background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow-md)}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
-.dots span{width:7px;height:7px;border-radius:50%;background:#CFC9BB}
+.dots span{width:7px;height:7px;border-radius:50%;background:#CFC9BB;transition:width 200ms var(--ease-out),background 200ms var(--ease-out)}
 .dots span:first-child{background:var(--green);width:18px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.hero:hover img{transform:scale(1.06)}}
 /* grid */
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px}
 .section-head h2{font-size:1.2rem;letter-spacing:-.02em}
 .see-all{background:none;border:0;color:var(--ink);font-weight:600;font-size:.85rem;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:40px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
-.card{background:transparent}
-.card-media{position:relative;border-radius:var(--r);overflow:hidden;background:#E4DFD2;aspect-ratio:1/1.05}
-.card-media img{width:100%;height:100%;object-fit:cover}
+.card{background:transparent;opacity:0;transform:translateY(12px);animation:cardIn 400ms var(--ease-out) forwards}
+.card:nth-child(1){animation-delay:0ms}.card:nth-child(2){animation-delay:40ms}.card:nth-child(3){animation-delay:80ms}.card:nth-child(4){animation-delay:120ms}
+.card:nth-child(5){animation-delay:160ms}.card:nth-child(6){animation-delay:200ms}.card:nth-child(7){animation-delay:240ms}.card:nth-child(8){animation-delay:280ms}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.card-media{position:relative;border-radius:var(--r);overflow:hidden;background:#E4DFD2;aspect-ratio:1/1.05;box-shadow:var(--shadow-sm);transition:box-shadow 250ms var(--ease-out),transform 250ms var(--ease-out)}
+.card-media img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 500ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-media{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .card:hover .card-media img{transform:scale(1.05)}
+}
 .tag-new{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:.68rem;font-weight:700;border-radius:9999px;padding:5px 10px}
 .fav-btn{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 .fav-btn svg{width:20px;height:20px}
@@ -97,7 +110,9 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .rate{color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:4px;margin-top:2px}
 .rate .star{color:var(--gold);font-size:.85rem}
 .card-row{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
-.add-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.add-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden}
+.add-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.2);border-radius:50%;transform:scale(0);opacity:0;transition:transform 300ms var(--ease-out),opacity 300ms var(--ease-out)}
+.add-btn:active::after{transform:scale(1.5);opacity:1;transition:0ms}
 .add-btn svg{width:20px;height:20px}
 .add-btn:active{background:var(--green-d)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 12px;font-size:.9rem}
@@ -109,41 +124,45 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .prop span{font-size:.68rem;color:var(--muted)}
 .note{font-size:.78rem;color:var(--muted);text-align:center;padding:10px 20px 4px}
 /* cart bar */
-.cart-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);width:min(398px,calc(100% - 32px));z-index:35;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(26,29,26,.18);display:flex;align-items:center;gap:10px;padding:10px 12px}
+.cart-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);width:min(398px,calc(100% - 32px));z-index:35;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;padding:10px 12px;animation:cartIn 300ms var(--ease-out)}
+@keyframes cartIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 .cart-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E4DFD2;flex:0 0 auto}
 .cart-bar .info{flex:1;min-width:0;line-height:1.25}
 .cart-bar .info span{display:block;font-size:.75rem;color:var(--muted)}
 .cart-bar .info strong{font-size:.95rem;font-variant-numeric:tabular-nums}
 .cart-go{background:var(--green);color:#fff;border:0;border-radius:9999px;padding:12px 18px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:46px;flex:0 0 auto}
 /* bottom nav */
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.92);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:navIn 500ms var(--ease-out)}
+@keyframes navIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
 .bottom-nav .row{max-width:430px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,1fr);min-height:var(--nav-h)}
 .nav-item{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.66rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:var(--nav-h);position:relative}
 .nav-item svg{width:22px;height:22px}
 .nav-item[aria-current="page"]{color:var(--green)}
 .nav-item .dot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--green)}
 /* toast */
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:60;background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:60;background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow-lg)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* modal */
-.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(26,29,26,.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 240ms var(--ease-out)}
+.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(26,29,26,.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 300ms var(--ease-out);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .sheet-backdrop.open{opacity:1;pointer-events:auto}
-.sheet{background:#fff;width:min(92vw,480px);border-radius:24px;padding:26px;text-align:center;opacity:0;transform:scale(0.96);transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+.sheet{background:#fff;width:min(92vw,480px);border-radius:24px;padding:26px;text-align:center;opacity:0;transform:scale(0.94);transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out);box-shadow:var(--shadow-lg)}
 .sheet-backdrop.open .sheet{opacity:1;transform:scale(1)}
-.sheet .grab{width:40px;height:4px;border-radius:2px;background:#DDD8CB;margin:0 auto 16px}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:#DDD8CB;margin:0 auto 16px;cursor:grab;touch-action:none;position:relative}
+.sheet .grab::before{content:'';position:absolute;top:-8px;left:-20px;right:-20px;bottom:-8px}
 .sheet h2{font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
 .sheet p{color:var(--muted);font-size:.92rem;margin-top:10px}
 .sheet .anchor{font-weight:800;color:var(--green-d);font-size:1rem;margin-top:12px}
-.sheet .cta-wa{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#052e16;font-weight:800;font-size:1rem;border-radius:9999px;padding:16px 20px;text-decoration:none;min-height:56px}
+.sheet .cta-wa{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#052e16;font-weight:800;font-size:1rem;border-radius:9999px;padding:16px 20px;text-decoration:none;min-height:56px;box-shadow:var(--shadow-md)}
 .sheet .cta-wa svg{width:22px;height:22px}
 .sheet .keep{background:none;border:0;color:var(--muted);font-weight:600;margin-top:10px;min-height:46px;cursor:pointer;font-size:.9rem}
-.drawer{border-top:1px solid var(--line);background:var(--card)}
+.drawer{border-top:1px solid var(--line);background:var(--card);animation:drawerIn 250ms var(--ease-out)}
+@keyframes drawerIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 .drawer nav{max-width:430px;margin-inline:auto;padding:8px 16px 12px;display:grid;gap:2px}
-.drawer button{text-align:left;background:none;border:0;padding:13px 6px;font-weight:600;font-size:.95rem;cursor:pointer;border-radius:10px;min-height:48px}
+.drawer button{text-align:left;background:none;border:0;padding:13px 6px;font-weight:600;font-size:.95rem;cursor:pointer;border-radius:10px;min-height:48px;transition:background 150ms var(--ease-out)}
 .drawer button:active{background:var(--bg)}
 @media (max-width: 767px){
   .sheet-backdrop{align-items:flex-end;justify-content:center}
-  .sheet{width:100%;max-width:430px;border-radius:24px 24px 0 0;transform:translateY(100%);transition:transform 280ms var(--ease-drawer),opacity 240ms var(--ease-out)}
+  .sheet{width:100%;max-width:430px;border-radius:24px 24px 0 0;transform:translateY(100%);transition:transform 320ms var(--ease-drawer),opacity 300ms var(--ease-out)}
   .sheet-backdrop.open .sheet{transform:translateY(0)}
 }
 /* polimento: press/hover, foco, digitos tabulares, quebra de texto */
@@ -154,7 +173,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 @media (hover:hover) and (pointer:fine){
   .pill:hover{background:#f3f1ea;border-color:#ddd6c6;color:var(--muted)}
   .pill[aria-pressed="true"]:hover{background:var(--green-d);color:#fff;border-color:var(--green-d)}
-  .add-btn:hover{background:#3a6b48}
+  .add-btn:hover{background:#3a6b48;box-shadow:var(--shadow-sm)}
   .see-all:hover,.cart-go:hover,.hero-btn:hover{opacity:.9}
 }
 @media (prefers-reduced-motion:reduce){
@@ -163,6 +182,18 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .sheet{transform:none}
   .sheet-backdrop.open .sheet{transform:none}
   .toast{transition:opacity 180ms var(--ease-out)}
+  .hero img,.card-media img{transition:none}
+  .hero:hover img,.card:hover .card-media img{transform:none}
+  .card:hover .card-media{transform:none}
+  .card{opacity:1;transform:none;animation:none}
+  .app-header{animation:none}
+  .demo-bar{animation:none}
+  .hero{animation:none}
+  .bottom-nav{animation:none}
+  .cart-bar{animation:none}
+  .drawer{animation:none}
+  .cart-badge{animation:none}
+  .add-btn::after{display:none}
 }
 /* tablet >=768 */
 @media(min-width:768px){
@@ -194,6 +225,150 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .demo-in{max-width:var(--container-desktop)}
   .grid{grid-template-columns:repeat(4,1fr);gap:20px 24px}
 }
+/* ===== App shell iOS 2026: sheets, gaveta, quick-view, carrinho ===== */
+.app-header{background:rgba(247,245,240,.82);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);transition:transform 320ms var(--ease-drawer),opacity 240ms var(--ease-out);border-bottom:1px solid rgba(234,231,223,.65)}
+.app-header.is-hidden{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events:none}
+.app-header.is-scrolled{box-shadow:0 8px 24px rgba(26,29,26,.07)}
+.icon-btn,.nav-item,.pill,.filter-btn,.add-btn,.fav-btn,.sheet .keep,.drawer button,.sheet-close{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.search-box:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(45,83,57,.14)}
+.search-box input::placeholder{color:#8A8D85}
+.clear-btn{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:#EDE9DE;color:var(--muted);display:none;align-items:center;justify-content:center;cursor:pointer}
+.search-box.has-value .clear-btn{display:inline-flex}
+.clear-btn svg{width:14px;height:14px!important}
+.pills{-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+.pill{scroll-snap-align:start}
+.pill[aria-pressed="true"]{box-shadow:var(--shadow-sm)}
+/* hero carrossel */
+.hero-track{display:flex;height:100%;transition:transform 560ms var(--ease-drawer);will-change:transform}
+.hero-slide{position:relative;flex:0 0 100%;height:100%}
+.hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.is-dragging .hero-track{transition:none}
+.hero .hero-copy{pointer-events:none}
+.hero .hero-copy .hero-btn{pointer-events:auto}
+.dots{position:absolute;left:0;right:0;bottom:10px;z-index:3}
+.dots button{width:22px;height:22px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.dots button span{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.65);transition:width 260ms var(--ease-out),background 200ms var(--ease-out);display:block}
+.dots button[aria-current="true"] span{background:#fff;width:20px}
+.hero{cursor:grab}
+.hero:active{cursor:grabbing}
+@media(min-width:768px){
+  .hero-track{height:100%}
+  .hero-slide{display:grid}
+  .hero-slide img{position:absolute;inset:0}
+  .hero .hero-copy{pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .card:not(.is-revealed){opacity:1}
+  .card.is-revealed{animation:none}
+  .fav-pop{animation:none}
+}
+@media(min-width:768px){.hero-track{height:100%}.hero-slide img{position:absolute}}
+/* cards: reveal + favorito pop */
+.card{will-change:transform,opacity}
+.card.is-revealed{animation:cardIn 520ms var(--ease-out) forwards}
+.card:not(.is-revealed){opacity:0}
+.fav-btn[aria-pressed="true"]{color:#C0392B}
+.fav-pop{animation:favPop 340ms var(--ease-out)}
+@keyframes favPop{0%{transform:scale(1)}35%{transform:scale(1.28)}65%{transform:scale(.92)}100%{transform:scale(1)}}
+.card h3{cursor:pointer}
+.card-media{cursor:pointer}
+/* fly-to-cart */
+.fly-dot{position:fixed;z-index:90;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:var(--shadow-md);pointer-events:none;left:0;top:0}
+/* bottom nav com labels */
+.nav-item span{font-size:.6rem;letter-spacing:.01em}
+.nav-item[aria-current="page"]::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--green)}
+.nav-item{transition:transform 160ms var(--ease-out),color 160ms var(--ease-out)}
+/* scrim compartilhado */
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(26,29,26,.48);opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-out);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.scrim.show{opacity:1;pointer-events:auto}
+/* gaveta lateral (menu) */
+.side-drawer{position:fixed;top:0;left:0;bottom:0;z-index:var(--z-sheet);width:min(84vw,340px);background:#fff;box-shadow:var(--shadow-lg);transform:translateX(-102%);transition:transform 380ms var(--ease-drawer);display:flex;flex-direction:column;will-change:transform}
+.side-drawer.open{transform:translateX(0)}
+.side-drawer .drawer-head{padding:calc(18px + env(safe-area-inset-top,0px)) 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+.side-drawer .drawer-brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.side-drawer .drawer-brand small{display:block;font-weight:600;font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.side-drawer nav{padding:10px 12px;display:grid;gap:2px;overflow-y:auto;overscroll-behavior:contain}
+.side-drawer nav button{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:13px 12px;font-weight:600;font-size:.95rem;cursor:pointer;border-radius:14px;min-height:50px;color:var(--ink);transition:background 150ms var(--ease-out)}
+.side-drawer nav button svg{width:20px;height:20px;color:var(--green);flex:0 0 auto}
+.side-drawer nav button:active{background:var(--bg)}
+.side-drawer nav button[aria-current="true"]{background:rgba(45,83,57,.09);color:var(--green-d)}
+.side-drawer .drawer-foot{margin-top:auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.45}
+.side-drawer .drawer-foot strong{color:var(--ink)}
+/* sheets inferiores */
+.sheet-backdrop{z-index:var(--z-sheet);align-items:flex-end;justify-content:center;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sheet{width:100%;max-width:430px;max-height:92dvh;overflow:hidden;border-radius:28px 28px 0 0;background:#fff;padding:0;text-align:left;display:flex;flex-direction:column;transform:translateY(102%);transition:transform 420ms var(--ease-drawer),opacity 280ms var(--ease-out);box-shadow:0 -12px 48px rgba(26,29,26,.22);will-change:transform}
+.sheet-backdrop.open .sheet{transform:translateY(0);opacity:1}
+.sheet .grab{flex:0 0 auto;width:100%;height:28px;margin:0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;cursor:grab;touch-action:none;position:relative;background:none}
+.sheet .grab::before{content:'';width:42px;height:5px;border-radius:99px;background:#D8D2C2;display:block;transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.sheet .grab:active::before{background:#B9B29E;transform:scaleX(1.12)}
+.sheet-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 20px calc(20px + env(safe-area-inset-bottom,0px));min-height:0}
+.sheet-sticky{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 34%);display:grid;gap:8px}
+.sheet .cta-wa{margin-top:0;width:100%}
+.sheet .keep{width:100%}
+.sheet-close{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#F1EEE3;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.sheet-close svg{width:18px;height:18px}
+.sheet .kicker{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.qv-media{position:relative;border-radius:20px;overflow:hidden;background:#E4DFD2;aspect-ratio:4/3;margin-top:6px}
+.qv-media img{width:100%;height:100%;object-fit:cover}
+.qv-meta{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.qv-rate{color:var(--muted);font-size:.82rem;display:flex;align-items:center;gap:4px}
+.sheet .qv-price{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.sheet .qv-desc{color:var(--muted);font-size:.92rem;margin-top:6px;line-height:1.55}
+.qv-actions{display:grid;grid-template-columns:1fr 52px;gap:10px}
+.qv-fav{width:52px;min-height:56px;border-radius:9999px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.qv-fav svg{width:22px;height:22px}
+.qv-fav[aria-pressed="true"]{color:#C0392B;border-color:#E8C9C4;background:#FDF3F1}
+.qv-fav[aria-pressed="true"] svg path{fill:currentColor}
+/* carrinho sheet */
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item:last-of-type{border-bottom:0}
+.cart-item img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#E4DFD2}
+.cart-item h4{font-size:.92rem;margin:0;letter-spacing:-.01em}
+.cart-item .ci-price{color:var(--muted);font-size:.82rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.qty{display:inline-flex;align-items:center;gap:2px;background:#F4F1E8;border-radius:9999px;padding:3px;margin-top:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-sm);color:var(--ink);transition:transform 140ms var(--ease-out)}
+.qty button:active{transform:scale(.92)}
+.qty button svg{width:15px;height:15px}
+.qty output{min-width:28px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.ci-right{text-align:right;display:grid;justify-items:end;gap:6px}
+.ci-line{font-weight:800;font-variant-numeric:tabular-nums}
+.ci-remove{background:none;border:0;color:#B3261E;font-weight:600;font-size:.8rem;cursor:pointer;padding:6px 2px;min-height:36px}
+.cart-empty{text-align:center;padding:34px 12px 8px;color:var(--muted)}
+.cart-empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+.cart-total-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 2px;font-variant-numeric:tabular-nums}
+.cart-total-row strong{font-size:1.25rem}
+/* filtros sheet */
+.opt-list{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-weight:600;font-size:.94rem;cursor:pointer;min-height:52px;color:var(--ink)}
+.opt svg{width:19px;height:19px;color:var(--green);opacity:0;transform:scale(.6);transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.opt[aria-checked="true"]{border-color:var(--green);background:rgba(45,83,57,.07)}
+.opt[aria-checked="true"] svg{opacity:1;transform:scale(1)}
+.opt-label{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:20px}
+.opt-label:first-child{margin-top:2px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px}
+.toggle-row b{font-size:.94rem}
+.toggle-row p{color:var(--muted);font-size:.8rem;margin-top:2px}
+.switch{position:relative;width:52px;height:32px;flex:0 0 auto;border-radius:99px;border:0;background:#D9D4C5;cursor:pointer;transition:background 200ms var(--ease-out)}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform 220ms var(--ease-drawer)}
+.switch[aria-checked="true"]{background:var(--green)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+@media(min-width:768px){
+  .sheet-backdrop{align-items:center;padding:24px}
+  .sheet{max-width:520px;border-radius:28px;transform:translateY(24px) scale(.97);opacity:0}
+  .sheet-backdrop.open .sheet{transform:none;opacity:1}
+  .sheet .grab{display:none}
+  .side-drawer{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .app-header{transition:opacity 180ms var(--ease-out)}
+  .hero-track{transition:none}
+  .fly-dot{display:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .app-header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bottom-nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .scrim{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 </style>
 </head>
 <body>
@@ -224,7 +399,8 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
           <label class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <span class="sr-only">Buscar móveis e decoração</span>
-            <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off">
+            <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off" enterkeyhint="search">
+            <button type="button" class="clear-btn" id="clearSearch" aria-label="Limpar busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
           </label>
           <button class="filter-btn" id="favFilterBtn" aria-pressed="false" aria-label="Mostrar somente favoritos">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -258,17 +434,41 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   </div>
 
   <main>
-    <section class="hero" aria-label="Destaque">
-      <img src="./assets/demo-cozinha-1280.webp" alt="Ambiente com móveis sob medida em verde e madeira" width="1280" height="853" fetchpriority="high" decoding="async">
-      <div class="hero-copy">
-        <h1>Móveis sob medida para a sua casa</h1>
-        <p>Design, conforto e durabilidade.</p>
-        <button class="hero-btn" id="heroBtn">Ver Coleção
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
-        </button>
+    <section class="hero" id="hero" aria-label="Destaque" aria-roledescription="carrossel">
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-slide">
+          <img src="./assets/demo-cozinha-1280.webp" alt="Ambiente com móveis sob medida em verde e madeira" width="1280" height="853" fetchpriority="high" decoding="async">
+          <div class="hero-copy">
+            <h1>Móveis sob medida para a sua casa</h1>
+            <p>Design, conforto e durabilidade.</p>
+            <button class="hero-btn" id="heroBtn">Ver Coleção
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hero-slide" aria-hidden="true">
+          <img src="./assets/projeto-living-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div class="hero-copy">
+            <h1>Salas pensadas para o seu dia a dia</h1>
+            <p>Racks, poltronas e estantes sob medida.</p>
+            <button class="hero-btn" data-hero-go="salas" tabindex="-1">Ver Salas
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hero-slide" aria-hidden="true">
+          <img src="./assets/projeto-dormitorio-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <div class="hero-copy">
+            <h1>Quartos e closets sob medida</h1>
+            <p>Organização que libera espaço.</p>
+            <button class="hero-btn" data-hero-go="quartos" tabindex="-1">Ver Quartos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
+      <div class="dots" id="heroDots" role="tablist" aria-label="Selecionar destaque"></div>
     </section>
-    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
 
     <section aria-labelledby="popularTitle">
       <div class="section-head">
@@ -277,7 +477,16 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
         </button>
       </div>
-      <div class="grid" id="productGrid"></div>
+      <div class="grid" id="productGrid">
+<article class="card is-revealed" data-card="1"><div class="card-media" data-open="1" role="button" tabindex="0" aria-label="Ver detalhes de Poltrona Luna"><img src="./assets/projeto-living-640.webp" alt="Poltrona verde em sala de estar" width="640" height="640" loading="lazy" decoding="async" style="object-position:center"><button class="fav-btn" data-fav="1" aria-pressed="false" aria-label="Favoritar Poltrona Luna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="1" tabindex="0" role="button" aria-label="Ver detalhes de Poltrona Luna">Poltrona Luna</h3><div class="card-row"><span class="price">R$ 890,00</span><button class="add-btn" data-add="1" aria-label="Adicionar Poltrona Luna ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.8 (142)</span></div></article>
+<article class="card is-revealed" data-card="2"><div class="card-media" data-open="2" role="button" tabindex="0" aria-label="Ver detalhes de Mesa de Centro Nova"><img src="./assets/projeto-cozinha-640.webp" alt="Mesa de madeira em ambiente de jantar" width="640" height="640" loading="lazy" decoding="async" style="object-position:center"><button class="fav-btn" data-fav="2" aria-pressed="false" aria-label="Favoritar Mesa de Centro Nova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="2" tabindex="0" role="button" aria-label="Ver detalhes de Mesa de Centro Nova">Mesa de Centro Nova</h3><div class="card-row"><span class="price">R$ 629,00</span><button class="add-btn" data-add="2" aria-label="Adicionar Mesa de Centro Nova ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.7 (96)</span></div></article>
+<article class="card is-revealed" data-card="3"><div class="card-media" data-open="3" role="button" tabindex="0" aria-label="Ver detalhes de Rack TV Aria"><img src="./assets/projeto-closet-640.webp" alt="Móvel planejado em madeira clara" width="640" height="640" loading="lazy" decoding="async" style="object-position:30% center"><button class="fav-btn" data-fav="3" aria-pressed="false" aria-label="Favoritar Rack TV Aria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="3" tabindex="0" role="button" aria-label="Ver detalhes de Rack TV Aria">Rack TV Aria</h3><div class="card-row"><span class="price">R$ 1.490,00</span><button class="add-btn" data-add="3" aria-label="Adicionar Rack TV Aria ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.6 (92)</span></div></article>
+<article class="card is-revealed" data-card="4"><div class="card-media" data-open="4" role="button" tabindex="0" aria-label="Ver detalhes de Guarda-roupa Prumo"><img src="./assets/projeto-dormitorio-640.webp" alt="Quarto com móveis planejados" width="640" height="640" loading="lazy" decoding="async" style="object-position:center"><button class="fav-btn" data-fav="4" aria-pressed="false" aria-label="Favoritar Guarda-roupa Prumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="4" tabindex="0" role="button" aria-label="Ver detalhes de Guarda-roupa Prumo">Guarda-roupa Prumo</h3><div class="card-row"><span class="price">R$ 2.490,00</span><button class="add-btn" data-add="4" aria-label="Adicionar Guarda-roupa Prumo ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.9 (118)</span></div></article>
+<article class="card is-revealed" data-card="5"><div class="card-media" data-open="5" role="button" tabindex="0" aria-label="Ver detalhes de Sofá Harper"><img src="./assets/projeto-living-640.webp" alt="Sofá em sala ampla" width="640" height="640" loading="lazy" decoding="async" style="object-position:15% center"><span class="tag-new">Novo</span><button class="fav-btn" data-fav="5" aria-pressed="false" aria-label="Favoritar Sofá Harper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="5" tabindex="0" role="button" aria-label="Ver detalhes de Sofá Harper">Sofá Harper</h3><div class="card-row"><span class="price">R$ 3.290,00</span><button class="add-btn" data-add="5" aria-label="Adicionar Sofá Harper ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.8 (215)</span></div></article>
+<article class="card is-revealed" data-card="6"><div class="card-media" data-open="6" role="button" tabindex="0" aria-label="Ver detalhes de Cozinha Planejada"><img src="./assets/projeto-cozinha-640.webp" alt="Cozinha planejada com armários" width="640" height="640" loading="lazy" decoding="async" style="object-position:70% center"><button class="fav-btn" data-fav="6" aria-pressed="false" aria-label="Favoritar Cozinha Planejada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="6" tabindex="0" role="button" aria-label="Ver detalhes de Cozinha Planejada">Cozinha Planejada</h3><div class="card-row"><span class="price">R$ 5.990,00</span><button class="add-btn" data-add="6" aria-label="Adicionar Cozinha Planejada ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.9 (167)</span></div></article>
+<article class="card is-revealed" data-card="7"><div class="card-media" data-open="7" role="button" tabindex="0" aria-label="Ver detalhes de Closet Sob Medida"><img src="./assets/projeto-closet-640.webp" alt="Closet organizado em madeira" width="640" height="640" loading="lazy" decoding="async" style="object-position:65% center"><button class="fav-btn" data-fav="7" aria-pressed="false" aria-label="Favoritar Closet Sob Medida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="7" tabindex="0" role="button" aria-label="Ver detalhes de Closet Sob Medida">Closet Sob Medida</h3><div class="card-row"><span class="price">R$ 3.990,00</span><button class="add-btn" data-add="7" aria-label="Adicionar Closet Sob Medida ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.7 (84)</span></div></article>
+<article class="card is-revealed" data-card="8"><div class="card-media" data-open="8" role="button" tabindex="0" aria-label="Ver detalhes de Mesa de Escritório Home"><img src="./assets/projeto-dormitorio-640.webp" alt="Mesa de trabalho em ambiente claro" width="640" height="640" loading="lazy" decoding="async" style="object-position:20% center"><button class="fav-btn" data-fav="8" aria-pressed="false" aria-label="Favoritar Mesa de Escritório Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="8" tabindex="0" role="button" aria-label="Ver detalhes de Mesa de Escritório Home">Mesa de Escritório Home</h3><div class="card-row"><span class="price">R$ 1.190,00</span><button class="add-btn" data-add="8" aria-label="Adicionar Mesa de Escritório Home ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.6 (73)</span></div></article>
+</div>
     </section>
 
     <section class="props" aria-label="Benefícios">
@@ -304,37 +513,66 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   <button class="cart-go" id="cartGoBtn">Ver carrinho →</button>
 </div>
 
+<div class="scrim" id="scrim"></div>
+
+<aside class="side-drawer" id="sideDrawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-brand">Oakory<small>Home &amp; Living</small></div>
+    <button class="icon-btn" id="sideDrawerClose" aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Categorias do menu">
+    <button data-nav-filter="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Todos os móveis</button>
+    <button data-nav-filter="salas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg>Salas</button>
+    <button data-nav-filter="quartos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>Quartos</button>
+    <button data-nav-filter="jantar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>Jantar</button>
+    <button data-nav-filter="escritorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg>Escritório</button>
+    <button data-nav-filter="__fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>Favoritos</button>
+  </nav>
+  <div class="drawer-foot"><strong>Modelo demonstrativo Klimadev</strong><br>Catálogo pronto em até 48h por R$ 360,20 à vista.</div>
+</aside>
+
 <nav class="bottom-nav" aria-label="Navegação do modelo">
   <div class="row">
     <button class="nav-item" data-nav="home" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg><span>Início</span>
     </button>
     <button class="nav-item" data-nav="categorias">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Categorias</span>
     </button>
     <button class="nav-item" data-nav="favoritos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg><span>Favoritos</span><span class="dot" id="favDot" hidden></span>
     </button>
     <button class="nav-item" data-nav="pedidos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12zM6 8 5 4H3"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12zM6 8 5 4H3"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Pedidos</span>
     </button>
     <button class="nav-item" data-nav="perfil">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/></svg><span>Perfil</span>
     </button>
   </div>
 </nav>
 
 <div class="sheet-backdrop" id="sheetBackdrop" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="grab" aria-hidden="true"></div>
-    <h2 id="sheetTitle">Gostou deste modelo de loja/catálogo?</h2>
-    <p>Esta é uma aplicação demonstrativa desenvolvida pela Klimadev. Criamos uma loja ou catálogo interativo exatamente como este, adaptado com as fotos e produtos da sua marcenaria/loja, pronto em até 48 horas.</p>
-    <p class="anchor">Apenas R$ 360,20 à vista (sem mensalidades).</p>
-    <a class="cta-wa" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_modal" data-content="modal_demo_loja_oakory">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-5a20 20 0 0 1 18-3zM1 14l3 3a10 10 0 0 0 3 4l1 1a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg>
-      Falar com o Desenvolvedor no WhatsApp
-    </a>
-    <button class="keep" id="sheetClose">Continuar explorando o modelo</button>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab" id="sheetGrab" aria-hidden="true"></div>
+    <button class="sheet-close" id="sheetCloseX" aria-label="Fechar" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="sheet-body" id="sheetBody">
+      <p class="kicker" id="sheetKicker">Modelo demonstrativo</p>
+      <h2 id="sheetTitle">Gostou deste modelo de loja/catálogo?</h2>
+      <p id="sheetText">Esta é uma aplicação demonstrativa desenvolvida pela Klimadev. Criamos uma loja ou catálogo interativo exatamente como este, adaptado com as fotos e produtos da sua marcenaria/loja, pronto em até 48 horas.</p>
+      <p class="anchor" id="sheetAnchor">Apenas R$ 360,20 à vista (sem mensalidades).</p>
+      <div id="sheetDynamic"></div>
+      <div class="sheet-sticky" id="sheetSticky">
+        <a class="cta-wa" id="sheetCta" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_modal" data-content="modal_demo_loja_oakory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-11a20 20 0 0 1 18-3zM1 14l3 3a10 10 0 0 0 3 4l1 1a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg>
+          <span id="sheetCtaLabel">Falar com o Desenvolvedor no WhatsApp</span>
+        </a>
+        <button class="keep" id="sheetClose">Continuar explorando o modelo</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -384,42 +622,66 @@ const track = (event, params) => window.fbq("trackCustom", event, { placement: "
 /* Catálogo mock */
 const fmt = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const PRODUCTS = [
-  { id: 1, name: "Poltrona Luna", price: 890, rate: "4.8", reviews: 142, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Poltrona verde em sala de estar", pos: "center" },
-  { id: 2, name: "Mesa de Centro Nova", price: 629, rate: "4.7", reviews: 96, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Mesa de madeira em ambiente de jantar", pos: "center" },
-  { id: 3, name: "Rack TV Aria", price: 1490, rate: "4.6", reviews: 92, cat: "salas", img: "./assets/projeto-closet-640.webp", alt: "Móvel planejado em madeira clara", pos: "30% center" },
-  { id: 4, name: "Guarda-roupa Prumo", price: 2490, rate: "4.9", reviews: 118, cat: "quartos", img: "./assets/projeto-dormitorio-640.webp", alt: "Quarto com móveis planejados", pos: "center" },
-  { id: 5, name: "Sofá Harper", price: 3290, rate: "4.8", reviews: 215, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Sofá em sala ampla", pos: "15% center" },
-  { id: 6, name: "Cozinha Planejada", price: 5990, rate: "4.9", reviews: 167, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Cozinha planejada com armários", pos: "70% center" },
-  { id: 7, name: "Closet Sob Medida", price: 3990, rate: "4.7", reviews: 84, cat: "quartos", img: "./assets/projeto-closet-640.webp", alt: "Closet organizado em madeira", pos: "65% center" },
-  { id: 8, name: "Mesa de Escritório Home", price: 1190, rate: "4.6", reviews: 73, cat: "escritorio", img: "./assets/projeto-dormitorio-640.webp", alt: "Mesa de trabalho em ambiente claro", pos: "20% center" }
+  { id: 1, name: "Poltrona Luna", price: 890, rate: "4.8", reviews: 142, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Poltrona verde em sala de estar", pos: "center", desc: "Poltrona de leitura com estrutura em madeira maciça e estofado em linho. Medida sob encomenda, acabamento à escolha." },
+  { id: 2, name: "Mesa de Centro Nova", price: 629, rate: "4.7", reviews: 96, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Mesa de madeira em ambiente de jantar", pos: "center", desc: "Mesa de centro em madeira com verniz fosco. Tamanhos padrão ou sob medida para a sua sala." },
+  { id: 3, name: "Rack TV Aria", price: 1490, rate: "4.6", reviews: 92, cat: "salas", img: "./assets/projeto-closet-640.webp", alt: "Móvel planejado em madeira clara", pos: "30% center", desc: "Rack para TV de até 75 polegadas com gavetas e passagem oculta de cabos. Acabamento em freijó ou carvalho." },
+  { id: 4, name: "Guarda-roupa Prumo", price: 2490, rate: "4.9", reviews: 118, cat: "quartos", img: "./assets/projeto-dormitorio-640.webp", alt: "Quarto com móveis planejados", pos: "center", desc: "Guarda-roupa com portas de correr, cabideiro duplo e gavetas internas. Produzido nas medidas do seu quarto." },
+  { id: 5, name: "Sofá Harper", price: 3290, rate: "4.8", reviews: 215, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Sofá em sala ampla", pos: "15% center", desc: "Sofá de três lugares com espuma de alta densidade e tecido removível para limpeza. Várias cores disponíveis." },
+  { id: 6, name: "Cozinha Planejada", price: 5990, rate: "4.9", reviews: 167, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Cozinha planejada com armários", pos: "70% center", desc: "Cozinha completa com armários superiores e inferiores, bancada em pedra e ferragens com amortecimento." },
+  { id: 7, name: "Closet Sob Medida", price: 3990, rate: "4.7", reviews: 84, cat: "quartos", img: "./assets/projeto-closet-640.webp", alt: "Closet organizado em madeira", pos: "65% center", desc: "Closet aberto com prateleiras, nichos para sapatos e iluminação embutida. Projeto sob medida sem desperdício." },
+  { id: 8, name: "Mesa de Escritório Home", price: 1190, rate: "4.6", reviews: 73, cat: "escritorio", img: "./assets/projeto-dormitorio-640.webp", alt: "Mesa de trabalho em ambiente claro", pos: "20% center", desc: "Mesa de home office com passagem de cabos e gaveta para periféricos. Tamanho customizável." }
 ];
 const grid = document.getElementById("productGrid");
 const heartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>';
 const cartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>';
-const state = { filter: "todos", query: "", favOnly: false, favs: new Set(), cart: [] };
+const checkSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+const minusSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+const plusSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const state = { filter: "todos", query: "", favOnly: false, sort: "featured", favs: new Set(), cartItems: new Map() };
+const byId = (id) => PRODUCTS.find((x) => x.id === id);
+const cartQty = () => { let n = 0; state.cartItems.forEach((q) => { n += q; }); return n; };
+const cartTotal = () => { let t = 0; state.cartItems.forEach((q, id) => { t += byId(id).price * q; }); return t; };
+const CAT_LABEL = { todos: "Todos", salas: "Salas", quartos: "Quartos", jantar: "Jantar", escritorio: "Escritório" };
 
-function render() {
-  const list = PRODUCTS.filter((p) =>
+let revealObserver = null;
+function observeReveals() {
+  const cards = grid.querySelectorAll(".card");
+  if (!("IntersectionObserver" in window) || reducedMotion()) { cards.forEach((c) => c.classList.add("is-revealed")); return; }
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-revealed"); revealObserver.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  cards.forEach((c) => revealObserver.observe(c));
+}
+function render(filterAnim) {
+  let list = PRODUCTS.filter((p) =>
     (state.filter === "todos" || p.cat === state.filter) &&
     (!state.favOnly || state.favs.has(p.id)) &&
     (!state.query || (p.name + " " + p.cat).toLowerCase().includes(state.query))
   );
-  grid.innerHTML = list.length ? list.map((p) => `
-    <article class="card">
-      <div class="card-media">
+  if (state.sort === "price-asc") list = list.slice().sort((a, b) => a.price - b.price);
+  else if (state.sort === "price-desc") list = list.slice().sort((a, b) => b.price - a.price);
+  else if (state.sort === "rating") list = list.slice().sort((a, b) => parseFloat(b.rate) - parseFloat(a.rate));
+  grid.innerHTML = list.length ? list.map((p) => {
+    const inCart = state.cartItems.get(p.id) || 0;
+    return `
+    <article class="card" data-card="${p.id}">
+      <div class="card-media" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalhes de ${p.name}">
         <img src="${p.img}" alt="${p.alt}" width="640" height="640" loading="lazy" decoding="async" style="object-position:${p.pos}">
         ${p.id === 5 ? '<span class="tag-new">Novo</span>' : ""}
         <button class="fav-btn" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="Favoritar ${p.name}">${heartSVG}</button>
       </div>
       <div class="card-body">
-        <h3>${p.name}</h3>
+        <h3 data-open="${p.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${p.name}">${p.name}</h3>
         <div class="card-row"><span class="price">${fmt(p.price)}</span>
-          <button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho">${cartSVG}</button>
+          <button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho">${inCart ? checkSVG : cartSVG}</button>
         </div>
         <span class="rate"><span class="star" aria-hidden="true">★</span> ${p.rate} (${p.reviews})</span>
       </div>
-    </article>`).join("")
+    </article>`;
+  }).join("")
     : '<p class="empty">Nenhum item encontrado neste modelo.</p>';
+  observeReveals();
 }
 
 /* Toast */
@@ -432,108 +694,615 @@ function showToast(msg) {
 
 /* Carrinho (mock) */
 const badge = document.getElementById("cartBadge"), cartBar = document.getElementById("cartBar");
-const cartLabel = document.getElementById("cartBarLabel"), cartTotal = document.getElementById("cartBarTotal");
-function syncCart(p) {
-  const n = state.cart.length, total = state.cart.reduce((s, id) => s + PRODUCTS.find((x) => x.id === id).price, 0);
+const cartLabel = document.getElementById("cartBarLabel"), cartTotalEl = document.getElementById("cartBarTotal");
+function syncCart() {
+  const n = cartQty(), total = cartTotal();
   badge.hidden = n === 0; badge.textContent = n;
+  if (!badge.hidden) { badge.classList.remove("fav-pop"); void badge.offsetWidth; badge.classList.add("fav-pop"); }
   cartBar.hidden = n === 0;
   cartLabel.textContent = n === 1 ? "1 item no carrinho" : n + " itens no carrinho";
-  cartTotal.textContent = fmt(total);
+  cartTotalEl.textContent = fmt(total);
   return { n, total };
 }
+function addToCart(id, srcEl) {
+  const p = byId(id);
+  state.cartItems.set(id, (state.cartItems.get(id) || 0) + 1);
+  const { n, total } = syncCart();
+  render();
+  if (srcEl && !reducedMotion()) flyToCart(srcEl);
+  showToast(p.name + " adicionado ao carrinho!");
+  track("add_to_cart_demo", { content_name: p.name, value: total, currency: "BRL", cart_items: n });
+}
+function flyToCart(fromEl) {
+  const target = document.getElementById("cartBtn");
+  if (!target || !fromEl.animate) return;
+  const a = fromEl.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const dot = document.createElement("span");
+  dot.className = "fly-dot";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  dot.animate([
+    { transform: `translate(${a.left + a.width / 2 - 8}px, ${a.top + a.height / 2 - 8}px) scale(1)`, opacity: 1 },
+    { transform: `translate(${a.left + a.width / 2 + dx * 0.55}px, ${a.top + a.height / 2 + dy * 0.45 - 40}px) scale(.7)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${b.left + b.width / 2 - 8}px, ${b.top + b.height / 2 - 8}px) scale(.35)`, opacity: .4 }
+  ], { duration: 640, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" }).onfinish = () => dot.remove();
+}
 
-/* Modal de conversão */
-const backdrop = document.getElementById("sheetBackdrop");
+/* ===== Motor de gesto (Apple): velocity + momentum projection + rubber-band ===== */
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isCoarse = () => window.matchMedia("(pointer: coarse)").matches;
+function rubberband(overshoot, dimension, constant) {
+  const c = constant || 0.55;
+  return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+}
+function projectVelocity(velocity, decelerationRate) {
+  const d = decelerationRate || 0.998;
+  return (velocity / 1000) * d / (1 - d);
+}
+function settleSpring(el, toTransform, opts) {
+  const o = opts || {};
+  if (!el.animate || reducedMotion()) {
+    el.style.transition = ""; el.style.transform = toTransform || ""; return null;
+  }
+  const current = getComputedStyle(el).transform;
+  el.style.transition = "none"; el.style.transform = current === "none" ? "" : current;
+  const from = el.style.transform;
+  const anim = el.animate([
+    { transform: from || "none" },
+    { transform: toTransform || "translateY(0px)", offset: 0.72 },
+    { transform: toTransform || "translateY(0px)" }
+  ], { duration: o.duration || 520, easing: o.easing || "cubic-bezier(.22,1.35,.36,1)", fill: "forwards" });
+  anim.onfinish = () => { el.style.transition = ""; el.style.transform = toTransform || ""; try { anim.cancel(); } catch (_) {} };
+  return anim;
+}
+
+/* ===== Overlay manager: scrim + scroll lock + foco ===== */
+const scrim = document.getElementById("scrim");
+let openCount = 0;
+function lockScroll(on) {
+  document.body.classList.toggle("locked", on);
+}
+function showScrim(show) { scrim.classList.toggle("show", !!show); }
 let lastFocus = null;
+function trapFocus(container) {
+  const f = container.querySelectorAll('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])');
+  const list = Array.prototype.slice.call(f).filter((x) => x.offsetParent !== null || x === document.activeElement);
+  return list.length ? list[0] : null;
+}
+
+/* ===== Sheet genérica ===== */
+const backdrop = document.getElementById("sheetBackdrop");
+const sheetEl = document.getElementById("sheet");
+const sheetBody = document.getElementById("sheetBody");
+const sheetKicker = document.getElementById("sheetKicker");
+const sheetTitle = document.getElementById("sheetTitle");
+const sheetText = document.getElementById("sheetText");
+const sheetAnchor = document.getElementById("sheetAnchor");
+const sheetSticky = document.getElementById("sheetSticky");
+const sheetCta = document.getElementById("sheetCta");
+const sheetCtaLabel = document.getElementById("sheetCtaLabel");
+const sheetDynamic = document.getElementById("sheetDynamic");
+const sheetCloseX = document.getElementById("sheetCloseX");
+const grabEl = document.getElementById("sheetGrab");
+let sheetMode = "demo";
 let sheetCloseTimer = null;
 let sheetOpenFrame = null;
-function openSheet(source) {
+let currentProductId = null;
+function sheetIsOpen() { return !backdrop.hidden && backdrop.classList.contains("open"); }
+function backdropScrollLocked() { return sheetIsOpen() || sideDrawer.classList.contains("open"); }
+function openSheetGeneric(mode, source) {
+  sheetMode = mode;
   lastFocus = document.activeElement;
   clearTimeout(sheetCloseTimer);
   cancelAnimationFrame(sheetOpenFrame);
+  closeSideDrawer(true);
   backdrop.hidden = false;
+  sheetEl.style.transform = "";
+  sheetBody.scrollTop = 0;
   backdrop.classList.remove("open");
+  void backdrop.offsetWidth;
   sheetOpenFrame = requestAnimationFrame(() => requestAnimationFrame(() => backdrop.classList.add("open")));
-  document.getElementById("sheetClose").focus({ preventScroll: true });
-  track("demo_modal_open", { content_name: "modal_demo_loja_oakory", cta_location: source, cart_items: state.cart.length });
+  showScrim(true); lockScroll(true);
+  const first = trapFocus(sheetEl) || sheetCloseX;
+  if (first && !sheetCloseX.hidden) first.focus({ preventScroll: true });
+  else if (first) first.focus({ preventScroll: true });
+  track("demo_modal_open", { content_name: "modal_demo_loja_oakory", cta_location: source || mode, sheet_mode: mode, cart_items: cartQty() });
 }
 function closeSheet() {
   if (backdrop.hidden && !backdrop.classList.contains("open")) return;
   cancelAnimationFrame(sheetOpenFrame);
   backdrop.classList.remove("open");
-  if (lastFocus) lastFocus.focus({ preventScroll: true });
+  showScrim(false); lockScroll(false);
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   clearTimeout(sheetCloseTimer);
-  sheetCloseTimer = setTimeout(() => { backdrop.hidden = true; sheetCloseTimer = null; }, 280);
+  sheetCloseTimer = setTimeout(() => { backdrop.hidden = true; sheetCloseTimer = null; sheetEl.style.transform = ""; sheetEl.style.transition = ""; }, 430);
+}
+const DEMO_CTA_HTML = '<a class="cta-wa" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_modal" data-content="modal_demo_loja_oakory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-11a20 20 0 0 1 18-3zM1 14l3 3a10 10 0 0 0 3 4l1 1a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg><span>Falar com o Desenvolvedor no WhatsApp</span></a><button class="keep" id="sheetClose" type="button">Continuar explorando o modelo</button>';
+function showDemoSheet(source) {
+  sheetKicker.textContent = "Modelo demonstrativo";
+  sheetTitle.textContent = "Gostou deste modelo de loja/catálogo?";
+  sheetText.hidden = false;
+  sheetText.textContent = "Esta é uma aplicação demonstrativa desenvolvida pela Klimadev. Criamos uma loja ou catálogo interativo exatamente como este, adaptado com as fotos e produtos da sua marcenaria/loja, pronto em até 48 horas.";
+  sheetAnchor.hidden = false;
+  sheetAnchor.textContent = "Apenas R$ 360,20 à vista (sem mensalidades).";
+  sheetSticky.hidden = false;
+  sheetSticky.innerHTML = DEMO_CTA_HTML;
+  sheetSticky.querySelector("#sheetClose").addEventListener("click", closeSheet);
+  sheetSticky.querySelector("a[data-whatsapp]").addEventListener("click", () => {
+    window.fbq("trackCustom", "whatsapp_click", { placement: "oakory_demo_model", action: "cta_whatsapp", cta_location: "demo_modal", content_name: "modal_demo_loja_oakory", ...attribution });
+  });
+  sheetDynamic.innerHTML = "";
+  sheetCloseX.hidden = true;
+  openSheetGeneric("demo", source);
+}
+function openQuickView(id, source) {
+  const p = byId(id); if (!p) return;
+  currentProductId = id;
+  sheetMode = "quickview";
+  sheetKicker.textContent = CAT_LABEL[p.cat] || "Móvel sob medida";
+  sheetTitle.textContent = p.name;
+  sheetText.hidden = false;
+  sheetText.textContent = p.desc;
+  sheetAnchor.hidden = true;
+  sheetSticky.hidden = false;
+  sheetCta.hidden = true;
+  sheetCloseX.hidden = false;
+  sheetDynamic.innerHTML =
+    '<div class="qv-media"><img src="' + p.img + '" alt="' + p.alt + '" width="640" height="640" decoding="async" style="object-position:' + p.pos + '"></div>' +
+    '<div class="qv-meta"><span class="qv-rate"><span class="star" aria-hidden="true">★</span> ' + p.rate + ' (' + p.reviews + ' avaliações)</span><span class="qv-rate">Sob medida · garantia de 30 dias</span></div>' +
+    '<p class="qv-price">' + fmt(p.price) + '</p>';
+  const sticky = sheetSticky;
+  sticky.innerHTML =
+    '<div class="qv-actions">' +
+    '<button type="button" class="cta-wa" id="qvAdd" style="border:0;cursor:pointer">Adicionar ao carrinho</button>' +
+    '<button type="button" class="qv-fav" id="qvFav" aria-pressed="' + state.favs.has(p.id) + '" aria-label="Favoritar ' + p.name + '">' + heartSVG + '</button>' +
+    '</div>' +
+    '<button class="keep" id="qvKeep" type="button">Continuar explorando</button>';
+  document.getElementById("qvAdd").addEventListener("click", (e) => {
+    addToCart(p.id, e.currentTarget);
+    closeSheet();
+  });
+  document.getElementById("qvFav").addEventListener("click", (e) => {
+    toggleFav(p.id, e.currentTarget, true);
+  });
+  document.getElementById("qvKeep").addEventListener("click", closeSheet);
+  openSheetGeneric("quickview", source || "card");
+  track("quick_view_demo", { content_name: p.name, value: p.price, currency: "BRL" });
+}
+function openCartSheet(source) {
+  sheetMode = "cart";
+  sheetKicker.textContent = "Sacola";
+  sheetTitle.textContent = "Seu carrinho";
+  sheetText.hidden = true;
+  sheetAnchor.hidden = true;
+  sheetSticky.hidden = false;
+  sheetCta.hidden = true;
+  sheetCloseX.hidden = false;
+  renderCartSheet();
+  openSheetGeneric("cart", source || "cart");
+}
+function renderCartSheet() {
+  const items = Array.from(state.cartItems.entries());
+  const total = cartTotal();
+  if (!items.length) {
+    sheetDynamic.innerHTML = '<div class="cart-empty"><strong>Sua sacola está vazia</strong>Adicione um móvel para ver como ficaria no seu espaço.</div>';
+  } else {
+    sheetDynamic.innerHTML = items.map(([id, q]) => {
+      const p = byId(id);
+      return '<div class="cart-item">' +
+        '<img src="' + p.img + '" alt="" width="64" height="64" loading="lazy" decoding="async" style="object-position:' + p.pos + '">' +
+        '<div><h4>' + p.name + '</h4><div class="ci-price">' + fmt(p.price) + ' un.</div>' +
+        '<span class="qty"><button type="button" data-qty="-1" data-id="' + id + '" aria-label="Diminuir quantidade">' + minusSVG + '</button><output aria-live="polite">' + q + '</output><button type="button" data-qty="1" data-id="' + id + '" aria-label="Aumentar quantidade">' + plusSVG + '</button></span></div>' +
+        '<div class="ci-right"><span class="ci-line">' + fmt(p.price * q) + '</span><button type="button" class="ci-remove" data-remove="' + id + '">Remover</button></div>' +
+        '</div>';
+    }).join("") + '<div class="cart-total-row"><span>Total</span><strong>' + fmt(total) + '</strong></div>';
+  }
+  sheetSticky.innerHTML = items.length
+    ? '<button type="button" class="cta-wa" id="cartCheckout" style="border:0;cursor:pointer;width:100%">Finalizar pelo WhatsApp</button>' +
+      '<a class="keep" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Montei%20um%20carrinho%20no%20modelo%20de%20loja.%20Quero%20um%20assim%20para%20minha%20empresa." target="_blank" rel="noopener" data-whatsapp="cart_checkout" data-content="carrinho_demo_oakory" style="text-align:center;text-decoration:none;display:block">Falar com o desenvolvedor</a>'
+    : '<button class="keep" id="cartEmptyClose" type="button">Continuar explorando</button>';
+  const co = document.getElementById("cartCheckout");
+  if (co) co.addEventListener("click", () => { showDemoSheet("cart_checkout"); });
+  const ec = document.getElementById("cartEmptyClose");
+  if (ec) ec.addEventListener("click", closeSheet);
+  sheetDynamic.querySelectorAll("[data-qty]").forEach((b) => b.addEventListener("click", () => {
+    const id = +b.dataset.id; const d = +b.dataset.qty;
+    const cur = state.cartItems.get(id) || 0;
+    const next = cur + d;
+    if (next <= 0) state.cartItems.delete(id); else state.cartItems.set(id, next);
+    syncCart(); render(); renderCartSheet();
+    track("cart_qty_demo", { content_name: byId(id).name, cart_items: cartQty(), value: cartTotal(), currency: "BRL" });
+  }));
+  sheetDynamic.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => {
+    const id = +b.dataset.remove;
+    state.cartItems.delete(id);
+    syncCart(); render(); renderCartSheet();
+    showToast("Item removido da sacola.");
+  }));
+  // rebind whatsapp tracker for dynamically injected anchors
+  sheetSticky.querySelectorAll('a[data-whatsapp]').forEach((link) => {
+    link.addEventListener("click", () => {
+      window.fbq("trackCustom", "whatsapp_click", { placement: "oakory_demo_model", action: "cta_whatsapp", cta_location: link.dataset.whatsapp, content_name: link.dataset.content, ...attribution });
+    });
+  });
+}
+const SORT_OPTS = [
+  { v: "featured", label: "Destaques" },
+  { v: "price-asc", label: "Menor preço" },
+  { v: "price-desc", label: "Maior preço" },
+  { v: "rating", label: "Melhor avaliação" }
+];
+function openFilterSheet(source) {
+  sheetMode = "filters";
+  sheetKicker.textContent = "Organizar";
+  sheetTitle.textContent = "Categorias e ordenação";
+  sheetText.hidden = true;
+  sheetAnchor.hidden = true;
+  sheetSticky.hidden = false;
+  sheetCta.hidden = true;
+  sheetCloseX.hidden = false;
+  const nectar = sheetDynamic;
+  nectar.innerHTML =
+    '<p class="opt-label">Categoria</p><div class="opt-list" role="radiogroup" aria-label="Categoria">' +
+    Object.keys(CAT_LABEL).map((k) => '<button type="button" class="opt" role="radio" aria-checked="' + (state.filter === k) + '" data-opt-cat="' + k + '"><span>' + CAT_LABEL[k] + '</span>' + checkSVG + '</button>').join("") +
+    '</div>' +
+    '<p class="opt-label">Ordenar por</p><div class="opt-list" role="radiogroup" aria-label="Ordenação">' +
+    SORT_OPTS.map((o) => '<button type="button" class="opt" role="radio" aria-checked="' + (state.sort === o.v) + '" data-opt-sort="' + o.v + '"><span>' + o.label + '</span>' + checkSVG + '</button>').join("") +
+    '</div>' +
+    '<div class="toggle-row"><div><b>Somente favoritos</b><p>Mostra só os itens que você curtiu.</p></div><button type="button" class="switch" id="favSwitch" role="switch" aria-checked="' + state.favOnly + '" aria-label="Somente favoritos"></button></div>';
+  sheetSticky.innerHTML = '<button type="button" class="cta-wa" id="filterApply" style="border:0;cursor:pointer;width:100%">Ver resultados</button><button class="keep" id="filterKeep" type="button">Cancelar</button>';
+  nectar.querySelectorAll("[data-opt-cat]").forEach((b) => b.addEventListener("click", () => {
+    state.filter = b.dataset.optCat;
+    nectar.querySelectorAll("[data-opt-cat]").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+    syncPills();
+  }));
+  nectar.querySelectorAll("[data-opt-sort]").forEach((b) => b.addEventListener("click", () => {
+    state.sort = b.dataset.optSort;
+    nectar.querySelectorAll("[data-opt-sort]").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+  }));
+  const sw = document.getElementById("favSwitch");
+  sw.addEventListener("click", () => {
+    state.favOnly = !state.favOnly;
+    sw.setAttribute("aria-checked", state.favOnly);
+    document.getElementById("favFilterBtn").setAttribute("aria-pressed", state.favOnly);
+  });
+  document.getElementById("filterApply").addEventListener("click", () => { render(); closeSheet(); document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); });
+  document.getElementById("filterKeep").addEventListener("click", closeSheet);
+  openSheetGeneric("filters", source || "filter_btn");
 }
 backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden && backdrop.classList.contains("open")) closeSheet(); });
-document.getElementById("sheetClose").addEventListener("click", closeSheet);
-document.getElementById("cartBtn").addEventListener("click", () => openSheet("cart_icon"));
-document.getElementById("cartGoBtn").addEventListener("click", () => openSheet("cart_bar"));
-document.getElementById("heroBtn").addEventListener("click", () => openSheet("hero_ver_colecao"));
-document.getElementById("seeAllBtn").addEventListener("click", () => openSheet("ver_tudo"));
-
-/* Grid: favorito + adicionar */
-grid.addEventListener("click", (e) => {
-  const fav = e.target.closest("[data-fav]"), add = e.target.closest("[data-add]");
-  if (fav) {
-    const id = +fav.dataset.fav;
-    if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
-    fav.setAttribute("aria-pressed", state.favs.has(id));
-    document.getElementById("favDot").hidden = state.favs.size === 0;
-    if (state.favOnly) render();
-    return;
-  }
-  if (add) {
-    const p = PRODUCTS.find((x) => x.id === +add.dataset.add);
-    state.cart.push(p.id);
-    const { n, total } = syncCart();
-    showToast("Item adicionado ao carrinho!");
-    track("add_to_cart_demo", { content_name: p.name, value: total, currency: "BRL", cart_items: n });
+sheetCloseX.addEventListener("click", closeSheet);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { if (sheetIsOpen()) closeSheet(); else if (sideDrawer.classList.contains("open")) closeSideDrawer(); }
+  if (e.key === "Tab" && sheetIsOpen()) {
+    const list = Array.prototype.slice.call(sheetEl.querySelectorAll('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])')).filter((x) => !x.hidden && x.offsetParent !== null);
+    if (!list.length) return;
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
 
-/* Filtros: pílulas, busca, favoritos */
+/* Drag genérico de sheet (grab + corpo quando no topo) com velocity/rubber-band */
+let drag = null;
+function startSheetDrag(e) {
+  if (reducedMotion() || !isCoarse()) return false;
+  if (e.button !== undefined && e.button !== 0) return false;
+  if (drag) return false;
+  const sheetH = sheetEl.offsetHeight || window.innerHeight;
+  drag = { startY: e.clientY, startX: e.clientX, lastY: e.clientY, lastT: performance.now(), vel: 0, moved: 0, pointerId: e.pointerId, active: false };
+  try { sheetEl.setPointerCapture(e.pointerId); } catch (_) {}
+  sheetEl.style.transition = "none";
+  return true;
+}
+function moveSheetDrag(e) {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const dy = e.clientY - drag.startY;
+  drag.moved = Math.abs(dy);
+  const now = performance.now();
+  const dt = Math.max(1, now - drag.lastT);
+  drag.vel = (e.clientY - drag.lastY) / dt * 1000; // px/s
+  drag.lastY = e.clientY; drag.lastT = now;
+  if (!drag.active && drag.moved > 8) drag.active = true;
+  if (!drag.active) return;
+  const resisted = dy < 0 ? rubberband(dy, sheetEl.offsetHeight) : dy;
+  sheetEl.style.transform = "translateY(" + resisted + "px)";
+}
+function endSheetDrag(e, commit) {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const wasActive = drag.active;
+  const dy = e.clientY - drag.startY;
+  const vel = drag.vel;
+  const projected = dy + projectVelocity(vel);
+  drag = null;
+  sheetEl.style.transition = "";
+  if (!wasActive) { sheetEl.style.transform = ""; return; }
+  const shouldClose = commit !== false && (projected > 110 || vel > 420 || dy > 130);
+  if (shouldClose) {
+    settleSpring(sheetEl, "translateY(102%)", { duration: 420, easing: "cubic-bezier(.32,.72,0,1)" });
+    setTimeout(closeSheet, 180);
+  } else {
+    settleSpring(sheetEl, "translateY(0px)", { duration: 520 });
+  }
+}
+grabEl.addEventListener("pointerdown", (e) => { startSheetDrag(e); });
+sheetEl.addEventListener("pointermove", (e) => { if (drag && e.target !== sheetBody && !sheetBody.contains(e.target)) moveSheetDrag(e); else if (drag) moveSheetDrag(e); });
+sheetEl.addEventListener("pointerup", (e) => endSheetDrag(e, true));
+sheetEl.addEventListener("pointercancel", (e) => endSheetDrag(e, false));
+sheetBody.addEventListener("pointerdown", (e) => {
+  if (sheetBody.scrollTop > 2) return;
+  if (e.target.closest("button, a, input, .opt, .qty")) return;
+  startSheetDrag(e);
+});
+
+/* ===== Gaveta lateral ===== */
+const sideDrawer = document.getElementById("sideDrawer");
+const menuBtn = document.getElementById("menuBtn");
+let sideLastFocus = null;
+function openSideDrawer() {
+  sideLastFocus = document.activeElement;
+  closeSheet();
+  sideDrawer.classList.add("open");
+  sideDrawer.setAttribute("aria-hidden", "false");
+  menuBtn.setAttribute("aria-expanded", "true");
+  showScrim(true); lockScroll(true);
+  const first = sideDrawer.querySelector("button");
+  if (first) first.focus({ preventScroll: true });
+  track("drawer_open_demo", { content_name: "menu_lateral_oakory" });
+}
+function closeSideDrawer(instant) {
+  if (!sideDrawer.classList.contains("open")) return;
+  sideDrawer.classList.remove("open");
+  sideDrawer.setAttribute("aria-hidden", "true");
+  menuBtn.setAttribute("aria-expanded", "false");
+  if (!sheetIsOpen()) { showScrim(false); lockScroll(false); }
+  if (sideLastFocus && document.contains(sideLastFocus) && !instant) sideLastFocus.focus({ preventScroll: true });
+}
+menuBtn.addEventListener("click", openSideDrawer);
+document.getElementById("sideDrawerClose").addEventListener("click", () => closeSideDrawer());
+scrim.addEventListener("click", () => { if (sheetIsOpen()) closeSheet(); else closeSideDrawer(); });
+sideDrawer.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-nav-filter]"); if (!b) return;
+  const f = b.dataset.navFilter;
+  closeSideDrawer();
+  if (f === "__fav") {
+    state.favOnly = true;
+    document.getElementById("favFilterBtn").setAttribute("aria-pressed", "true");
+    render();
+    document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+  } else {
+    setFilter(f);
+    document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+  }
+  sideDrawer.querySelectorAll("[data-nav-filter]").forEach((x) => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "true");
+});
+/* swipe lateral: arrasta a gaveta para fechar + edge swipe para abrir */
+let sideDrag = null;
+sideDrawer.addEventListener("pointerdown", (e) => {
+  if (reducedMotion() || !isCoarse()) return;
+  sideDrag = { startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, id: e.pointerId };
+  try { sideDrawer.setPointerCapture(e.pointerId); } catch (_) {}
+  sideDrawer.style.transition = "none";
+});
+sideDrawer.addEventListener("pointermove", (e) => {
+  if (!sideDrag || e.pointerId !== sideDrag.id) return;
+  const dx = Math.min(0, e.clientX - sideDrag.startX);
+  const now = performance.now(); const dt = Math.max(1, now - sideDrag.lastT);
+  sideDrag.vel = (e.clientX - sideDrag.lastX) / dt * 1000;
+  sideDrag.lastX = e.clientX; sideDrag.lastT = now;
+  sideDrawer.style.transform = "translateX(" + dx + "px)";
+});
+function endSideDrag(e) {
+  if (!sideDrag || e.pointerId !== sideDrag.id) return;
+  const dx = e.clientX - sideDrag.startX;
+  const vel = sideDrag.vel;
+  sideDrag = null;
+  sideDrawer.style.transition = "";
+  sideDrawer.style.transform = "";
+  if (dx < -70 || vel < -420) closeSideDrawer(); else sideDrawer.classList.add("open");
+}
+sideDrawer.addEventListener("pointerup", endSideDrag);
+sideDrawer.addEventListener("pointercancel", endSideDrag);
+let edgeDrag = null;
+document.addEventListener("pointerdown", (e) => {
+  if (!isCoarse() || reducedMotion() || sheetIsOpen() || sideDrawer.classList.contains("open")) return;
+  if (e.clientX > 28) return;
+  edgeDrag = { startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, id: e.pointerId, moved: false };
+});
+document.addEventListener("pointermove", (e) => {
+  if (!edgeDrag || e.pointerId !== edgeDrag.id) return;
+  const dx = e.clientX - edgeDrag.startX;
+  if (!edgeDrag.moved && dx > 10) {
+    edgeDrag.moved = true;
+    sideDrawer.classList.add("open");
+    sideDrawer.setAttribute("aria-hidden", "false");
+    menuBtn.setAttribute("aria-expanded", "true");
+    showScrim(true); lockScroll(true);
+    sideDrawer.style.transition = "none";
+  }
+  if (edgeDrag.moved) sideDrawer.style.transform = "translateX(" + Math.min(0, dx - sideDrawer.offsetWidth) + "px)";
+});
+document.addEventListener("pointerup", (e) => {
+  if (!edgeDrag || e.pointerId !== edgeDrag.id) return;
+  const wasMoved = edgeDrag.moved;
+  const dx = e.clientX - edgeDrag.startX;
+  edgeDrag = null;
+  if (wasMoved) {
+    sideDrawer.style.transition = ""; sideDrawer.style.transform = "";
+    if (dx < 50) closeSideDrawer(); else sideLastFocus = document.activeElement;
+  }
+});
+
+/* ===== Grid: favorito (pop) + adicionar + quick-view ===== */
+function toggleFav(id, btnEl, skipRender) {
+  const on = !state.favs.has(id);
+  if (on) state.favs.add(id); else state.favs.delete(id);
+  if (btnEl) {
+    btnEl.setAttribute("aria-pressed", on);
+    if (!reducedMotion()) { btnEl.classList.remove("fav-pop"); void btnEl.offsetWidth; btnEl.classList.add("fav-pop"); }
+    if (navigator.vibrate) navigator.vibrate(on ? 10 : 6);
+  }
+  const dot = document.getElementById("favDot");
+  if (dot) dot.hidden = state.favs.size === 0;
+  track(on ? "favorite_add_demo" : "favorite_remove_demo", { content_name: byId(id).name });
+  if (!skipRender) {
+    if (state.favOnly) render();
+    else {
+      const cardBtn = grid.querySelector('[data-fav="' + id + '"]');
+      if (cardBtn && cardBtn !== btnEl) cardBtn.setAttribute("aria-pressed", on);
+    }
+  }
+}
+grid.addEventListener("click", (e) => {
+  const fav = e.target.closest("[data-fav]"), add = e.target.closest("[data-add]"), open = e.target.closest("[data-open]");
+  if (fav) { toggleFav(+fav.dataset.fav, fav, false); return; }
+  if (add) { addToCart(+add.dataset.add, add); return; }
+  if (open) { openQuickView(+open.dataset.open, "card"); }
+});
+grid.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const open = e.target.closest("[data-open]");
+  if (!open) return;
+  e.preventDefault();
+  openQuickView(+open.dataset.open, "card_keyboard");
+});
+
+/* ===== Filtros: pílulas, busca com clear, favoritos ===== */
 const pills = document.getElementById("pills");
+function syncPills() {
+  pills.querySelectorAll(".pill").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === state.filter));
+  sideDrawer.querySelectorAll("[data-nav-filter]").forEach((x) => {
+    const on = x.dataset.navFilter === state.filter;
+    if (on) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
+  });
+}
 function setFilter(f) {
   state.filter = f;
-  pills.querySelectorAll(".pill").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === f));
+  syncPills();
   render();
 }
 pills.addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) setFilter(b.dataset.filter); });
-document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value.trim().toLowerCase(); render(); });
-const favFilterBtn = document.getElementById("favFilterBtn");
-favFilterBtn.addEventListener("click", () => {
-  state.favOnly = !state.favOnly;
-  favFilterBtn.setAttribute("aria-pressed", state.favOnly);
+const searchInput = document.getElementById("searchInput");
+const searchBox = searchInput.closest(".search-box");
+const clearBtn = document.getElementById("clearSearch");
+searchInput.addEventListener("input", (e) => {
+  state.query = e.target.value.trim().toLowerCase();
+  searchBox.classList.toggle("has-value", !!e.target.value);
   render();
 });
-
-/* Drawer do menu */
-const drawer = document.getElementById("drawer"), menuBtn = document.getElementById("menuBtn");
-menuBtn.addEventListener("click", () => {
-  const open = drawer.hidden;
-  drawer.hidden = !open;
-  menuBtn.setAttribute("aria-expanded", open);
+if (clearBtn) clearBtn.addEventListener("click", () => {
+  searchInput.value = ""; state.query = "";
+  searchBox.classList.remove("has-value");
+  render(); searchInput.focus({ preventScroll: true });
 });
-drawer.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-nav-filter]");
-  if (!b) return;
-  drawer.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
-  setFilter(b.dataset.navFilter);
-  document.getElementById("popularTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+const favFilterBtn = document.getElementById("favFilterBtn");
+favFilterBtn.addEventListener("click", () => openFilterSheet("fav_filter_btn"));
+
+/* ===== Header dinâmico: esconde ao rolar para baixo ===== */
+const appHeader = document.querySelector(".app-header");
+let lastScrollY = window.scrollY;
+let ticking = false;
+function onScrollHeader() {
+  const y = window.scrollY;
+  appHeader.classList.toggle("is-scrolled", y > 8);
+  if (!reducedMotion() && isCoarse()) {
+    if (y > lastScrollY + 6 && y > 180 && !sheetIsOpen() && !sideDrawer.classList.contains("open")) appHeader.classList.add("is-hidden");
+    else if (y < lastScrollY - 4 || y < 120) appHeader.classList.remove("is-hidden");
+  }
+  lastScrollY = y;
+  ticking = false;
+}
+window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScrollHeader); } }, { passive: true });
+
+/* ===== Hero carrossel com swipe ===== */
+const heroEl = document.getElementById("hero");
+const heroTrack = document.getElementById("heroTrack");
+const heroDotsEl = document.getElementById("heroDots");
+const heroSlides = heroTrack.children.length;
+let heroIndex = 0;
+let heroTimer = null;
+function renderHeroDots() {
+  heroDotsEl.innerHTML = "";
+  for (let i = 0; i < heroSlides; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Ir para destaque " + (i + 1));
+    b.setAttribute("aria-current", i === heroIndex ? "true" : "false");
+    b.innerHTML = "<span></span>";
+    b.addEventListener("click", () => goHero(i, true));
+    heroDotsEl.appendChild(b);
+  }
+}
+function goHero(i, user) {
+  heroIndex = (i + heroSlides) % heroSlides;
+  heroTrack.style.transform = "translateX(" + (-heroIndex * 100) + "%)";
+  Array.prototype.forEach.call(heroTrack.children, (s, k) => {
+    s.setAttribute("aria-hidden", k === heroIndex ? "false" : "true");
+    s.querySelectorAll("button").forEach((bb) => { bb.tabIndex = k === heroIndex ? 0 : -1; });
+  });
+  renderHeroDots();
+  if (user) restartHeroAuto();
+}
+function restartHeroAuto() {
+  if (heroTimer) clearInterval(heroTimer);
+  if (reducedMotion()) return;
+  heroTimer = setInterval(() => { if (!document.hidden && !sheetIsOpen() && !sideDrawer.classList.contains("open")) goHero(heroIndex + 1, false); }, 5200);
+}
+let heroDrag = null;
+heroEl.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button")) return;
+  heroDrag = { startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, id: e.pointerId };
+  heroEl.classList.add("is-dragging");
+  try { heroEl.setPointerCapture(e.pointerId); } catch (_) {}
+});
+heroEl.addEventListener("pointermove", (e) => {
+  if (!heroDrag || e.pointerId !== heroDrag.id) return;
+  const dx = e.clientX - heroDrag.startX;
+  const now = performance.now(); const dt = Math.max(1, now - heroDrag.lastT);
+  heroDrag.vel = (e.clientX - heroDrag.lastX) / dt * 1000;
+  heroDrag.lastX = e.clientX; heroDrag.lastT = now;
+  const w = heroEl.offsetWidth || 1;
+  heroTrack.style.transform = "translateX(" + (-heroIndex * w + dx) + "px)";
+});
+heroEl.addEventListener("pointerup", (e) => {
+  if (!heroDrag || e.pointerId !== heroDrag.id) return;
+  const dx = e.clientX - heroDrag.startX;
+  const vel = heroDrag.vel;
+  heroDrag = null;
+  heroEl.classList.remove("is-dragging");
+  heroTrack.style.transform = "";
+  if (dx < -60 || vel < -380) goHero(heroIndex + 1, true);
+  else if (dx > 60 || vel > 380) goHero(heroIndex - 1, true);
+  else goHero(heroIndex, false);
+});
+heroEl.addEventListener("pointercancel", () => { heroDrag = null; heroEl.classList.remove("is-dragging"); heroTrack.style.transform = ""; });
+document.getElementById("heroBtn").addEventListener("click", () => openQuickView(5, "hero_ver_colecao"));
+heroTrack.querySelectorAll("[data-hero-go]").forEach((b) => b.addEventListener("click", () => {
+  setFilter(b.dataset.heroGo);
+  document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+}));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (heroTimer) clearInterval(heroTimer); heroTimer = null; }
+  else restartHeroAuto();
 });
 
-/* Bottom nav */
+/* ===== Bottom nav + CTAs ===== */
+document.getElementById("cartBtn").addEventListener("click", () => openCartSheet("cart_icon"));
+document.getElementById("cartGoBtn").addEventListener("click", () => openCartSheet("cart_bar"));
+document.getElementById("seeAllBtn").addEventListener("click", () => showDemoSheet("ver_tudo"));
 document.querySelector(".bottom-nav").addEventListener("click", (e) => {
   const b = e.target.closest("[data-nav]"); if (!b) return;
   const nav = b.dataset.nav;
   document.querySelectorAll(".nav-item").forEach((x) => x.removeAttribute("aria-current"));
   b.setAttribute("aria-current", "page");
-  if (nav === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-  else if (nav === "categorias") pills.scrollIntoView({ behavior: "smooth", block: "center" });
-  else if (nav === "favoritos") { state.favOnly = !state.favOnly; favFilterBtn.setAttribute("aria-pressed", state.favOnly); render(); if (state.favOnly) document.getElementById("popularTitle").scrollIntoView({ behavior: "smooth" }); }
-  else openSheet("bottom_nav_" + nav);
+  if (nav === "home") { appHeader.classList.remove("is-hidden"); window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }
+  else if (nav === "categorias") openFilterSheet("bottom_nav_categorias");
+  else if (nav === "favoritos") { state.favOnly = !state.favOnly; favFilterBtn.setAttribute("aria-pressed", state.favOnly); render(); if (state.favOnly) document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
+  else if (nav === "pedidos") openCartSheet("bottom_nav_pedidos");
+  else showDemoSheet("bottom_nav_" + nav);
 });
 
 /* sample_view ao ver o grid */
@@ -549,6 +1318,9 @@ if ("IntersectionObserver" in window) {
 }
 
 render();
+syncPills();
+goHero(0, false);
+restartHeroAuto();
 })();
 </script>
 </body>
