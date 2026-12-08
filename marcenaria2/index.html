@@ -27,43 +27,46 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/marcenaria2/icons/apple-touch-icon.png">
 <link rel="manifest" href="/marcenaria2/icons/site.webmanifest">
 <style>
-:root{--bg:#F7F5F0;--card:#fff;--green:#2D5339;--green-d:#23422E;--ink:#1A1D1A;--muted:#5E615C;--gold:#E5A93C;--line:#EAE7DF;--r:20px;--nav-h:64px;--demo-h:52px}
+:root{--bg:#F7F5F0;--card:#fff;--green:#2D5339;--green-d:#23422E;--ink:#1A1D1A;--muted:#5E615C;--gold:#E5A93C;--line:#EAE7DF;--r:20px;--nav-h:64px;--demo-h:52px;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--container-tablet:920px;--container-desktop:1200px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+::focus-visible{outline:3px solid var(--green);outline-offset:2px}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{max-width:430px;margin-inline:auto;padding-inline:16px}
-@media(min-width:520px){body{background:#E9E5DB}.wrap{background:var(--bg);min-height:100dvh;box-shadow:0 0 40px rgba(26,29,26,.12)}}
+@media(min-width:520px) and (max-width:767px){body{background:#E9E5DB}.wrap{background:var(--bg);min-height:100dvh;box-shadow:0 0 40px rgba(26,29,26,.12)}}
 /* demo bar */
 .demo-bar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff}
 .demo-in{display:flex;align-items:center;gap:10px;min-height:var(--demo-h);padding:8px 16px;max-width:430px;margin-inline:auto}
 .demo-in p{flex:1;font-size:.78rem;line-height:1.35}
 .demo-in strong{color:#9BC49F}
-.demo-cta{flex:0 0 auto;background:#22c55e;color:#052e16;font-weight:700;font-size:.8rem;border-radius:9999px;padding:9px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.demo-cta{flex:0 0 auto;background:#22c55e;color:#052e16;font-weight:700;font-size:.8rem;border-radius:9999px;padding:9px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 /* header */
 .app-header{position:sticky;top:var(--demo-h);z-index:30;background:var(--bg);padding-top:10px}
-.head-row{display:flex;align-items:center;justify-content:space-between;min-height:48px}
-.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;position:relative}
-.icon-btn svg{width:24px;height:24px}
-.brand{text-align:center;line-height:1.1}
+.head-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:56px}
+.head-start{display:flex;align-items:center;gap:8px}
+.head-center{flex:1 1 100%;display:flex;justify-content:center;order:3}
+.head-center .search-row{display:flex;gap:8px;width:100%;margin-top:0}
+.head-end{display:flex;align-items:center}
+.brand{flex:1;text-align:center;line-height:1.1}
 .brand .logo{display:flex;align-items:center;gap:6px;justify-content:center;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
 .brand .sub{font-size:.62rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;position:relative}
+.icon-btn svg{width:24px;height:24px}
 .cart-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-.search-row{display:flex;gap:8px;margin-top:8px}
 .search-box{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:9999px;padding:0 16px;min-height:46px}
 .search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--muted)}
 .search-box input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:.9rem;color:var(--ink)}
-.filter-btn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.filter-btn{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
 .filter-btn svg{width:20px;height:20px}
 .filter-btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
-.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 14px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pills::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9999px;padding:9px 16px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:40px}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9999px;padding:9px 16px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:44px}
 .pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 /* hero */
 .hero{position:relative;border-radius:24px;overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:2px}
@@ -84,18 +87,18 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .card-media{position:relative;border-radius:var(--r);overflow:hidden;background:#E4DFD2;aspect-ratio:1/1.05}
 .card-media img{width:100%;height:100%;object-fit:cover}
 .tag-new{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:.68rem;font-weight:700;border-radius:9999px;padding:5px 10px}
-.fav-btn{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
-.fav-btn svg{width:19px;height:19px}
+.fav-btn{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.fav-btn svg{width:20px;height:20px}
 .fav-btn[aria-pressed="true"]{color:#C0392B}
 .fav-btn[aria-pressed="true"] svg path{fill:currentColor}
 .card-body{padding:10px 2px 0}
 .card-body h3{font-size:.92rem;font-weight:700;letter-spacing:-.01em}
-.price{font-weight:800;margin-top:2px}
+.price{font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
 .rate{color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:4px;margin-top:2px}
 .rate .star{color:var(--gold);font-size:.85rem}
 .card-row{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
-.add-btn{width:42px;height:42px;border-radius:50%;border:0;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.add-btn svg{width:19px;height:19px}
+.add-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.add-btn svg{width:20px;height:20px}
 .add-btn:active{background:var(--green-d)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 12px;font-size:.9rem}
 /* value props */
@@ -110,7 +113,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cart-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E4DFD2;flex:0 0 auto}
 .cart-bar .info{flex:1;min-width:0;line-height:1.25}
 .cart-bar .info span{display:block;font-size:.75rem;color:var(--muted)}
-.cart-bar .info strong{font-size:.95rem}
+.cart-bar .info strong{font-size:.95rem;font-variant-numeric:tabular-nums}
 .cart-go{background:var(--green);color:#fff;border:0;border-radius:9999px;padding:12px 18px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:46px;flex:0 0 auto}
 /* bottom nav */
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -120,11 +123,13 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .nav-item[aria-current="page"]{color:var(--green)}
 .nav-item .dot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--green)}
 /* toast */
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:60;background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:60;background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* modal */
-.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(26,29,26,.5);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:14px 22px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(26,29,26,.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 240ms var(--ease-out)}
+.sheet-backdrop.open{opacity:1;pointer-events:auto}
+.sheet{background:#fff;width:min(92vw,480px);border-radius:24px;padding:26px;text-align:center;opacity:0;transform:scale(0.96);transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+.sheet-backdrop.open .sheet{opacity:1;transform:scale(1)}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:#DDD8CB;margin:0 auto 16px}
 .sheet h2{font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
 .sheet p{color:var(--muted);font-size:.92rem;margin-top:10px}
@@ -136,7 +141,59 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .drawer nav{max-width:430px;margin-inline:auto;padding:8px 16px 12px;display:grid;gap:2px}
 .drawer button{text-align:left;background:none;border:0;padding:13px 6px;font-weight:600;font-size:.95rem;cursor:pointer;border-radius:10px;min-height:48px}
 .drawer button:active{background:var(--bg)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media (max-width: 767px){
+  .sheet-backdrop{align-items:flex-end;justify-content:center}
+  .sheet{width:100%;max-width:430px;border-radius:24px 24px 0 0;transform:translateY(100%);transition:transform 280ms var(--ease-drawer),opacity 240ms var(--ease-out)}
+  .sheet-backdrop.open .sheet{transform:translateY(0)}
+}
+/* polimento: press/hover, foco, digitos tabulares, quebra de texto */
+.icon-btn,.pill,.filter-btn,.add-btn,.fav-btn,.nav-item,.see-all,.cart-go,.hero-btn,.sheet .keep,.drawer button,a.demo-cta{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
+.icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.cart-go:active,.hero-btn:active,.sheet .keep:active,.drawer button:active,a.demo-cta:active{transform:scale(0.96)}
+h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
+.note,.prop span{text-wrap:pretty}
+@media (hover:hover) and (pointer:fine){
+  .pill:hover{background:#f3f1ea;border-color:#ddd6c6;color:var(--muted)}
+  .pill[aria-pressed="true"]:hover{background:var(--green-d);color:#fff;border-color:var(--green-d)}
+  .add-btn:hover{background:#3a6b48}
+  .see-all:hover,.cart-go:hover,.hero-btn:hover{opacity:.9}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.cart-go:active,.hero-btn:active,.sheet .keep:active,.drawer button:active,a.demo-cta:active{transform:none;opacity:0.75}
+  .sheet{transform:none}
+  .sheet-backdrop.open .sheet{transform:none}
+  .toast{transition:opacity 180ms var(--ease-out)}
+}
+/* tablet >=768 */
+@media(min-width:768px){
+  body{padding-bottom:0}
+  .bottom-nav{display:none}
+  .toast{bottom:24px}
+  .wrap{max-width:var(--container-tablet);padding-inline:24px}
+  .demo-in{max-width:var(--container-tablet);padding:10px 24px}
+  #menuBtn{display:none}
+  .head-row{flex-wrap:nowrap;justify-content:flex-start}
+  .head-center{flex:1;order:2;display:flex;align-items:center;justify-content:center;max-width:none;min-width:0}
+  .head-center .search-row{flex:1;max-width:720px;min-width:0;margin:0 20px}
+  .brand{flex:0 0 auto;text-align:left;order:1;margin-right:8px}
+  .brand .logo{justify-content:flex-start}
+  .head-end{order:3}
+  .pills{overflow:visible;padding:10px 0 12px 0}
+  .pill{white-space:normal}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px 16px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;aspect-ratio:auto;min-height:400px;border-radius:32px}
+  .hero img{position:static;width:100%;height:100%;min-height:400px;object-fit:cover}
+  .hero-copy{position:static;padding:38px 34px;background:none;align-self:center}
+  .hero-copy h1{max-width:420px;font-size:2.15rem}
+  .hero-btn{margin-top:18px}
+  .cart-bar{bottom:24px;width:min(600px,calc(100% - 48px))}
+}
+/* desktop >=1024 */
+@media(min-width:1024px){
+  .wrap{max-width:var(--container-desktop);padding-inline:32px}
+  .demo-in{max-width:var(--container-desktop)}
+  .grid{grid-template-columns:repeat(4,1fr);gap:20px 24px}
+}
 </style>
 </head>
 <body>
@@ -150,9 +207,11 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <div class="wrap">
   <header class="app-header" id="topo">
     <div class="head-row">
-      <button class="icon-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+      <div class="head-start">
+        <button class="icon-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
       <div class="brand">
         <span class="logo">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D5339" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M5 18v2M19 18v2"/></svg>
@@ -160,20 +219,24 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
         </span>
         <span class="sub">Home &amp; Living</span>
       </div>
-      <button class="icon-btn" id="cartBtn" aria-label="Ver carrinho">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>
-        <span class="cart-badge" id="cartBadge" hidden>0</span>
-      </button>
-    </div>
-    <div class="search-row">
-      <label class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="sr-only">Buscar móveis e decoração</span>
-        <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off">
-      </label>
-      <button class="filter-btn" id="favFilterBtn" aria-pressed="false" aria-label="Mostrar somente favoritos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-      </button>
+      <div class="head-center">
+        <div class="search-row">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Buscar móveis e decoração</span>
+            <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off">
+          </label>
+          <button class="filter-btn" id="favFilterBtn" aria-pressed="false" aria-label="Mostrar somente favoritos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="head-end">
+        <button class="icon-btn" id="cartBtn" aria-label="Ver carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
     </div>
     <div class="pills" id="pills" role="group" aria-label="Categorias">
       <button class="pill" data-filter="todos" aria-pressed="true">Todos</button>
@@ -382,18 +445,28 @@ function syncCart(p) {
 /* Modal de conversão */
 const backdrop = document.getElementById("sheetBackdrop");
 let lastFocus = null;
+let sheetCloseTimer = null;
+let sheetOpenFrame = null;
 function openSheet(source) {
   lastFocus = document.activeElement;
+  clearTimeout(sheetCloseTimer);
+  cancelAnimationFrame(sheetOpenFrame);
   backdrop.hidden = false;
+  backdrop.classList.remove("open");
+  sheetOpenFrame = requestAnimationFrame(() => requestAnimationFrame(() => backdrop.classList.add("open")));
   document.getElementById("sheetClose").focus({ preventScroll: true });
   track("demo_modal_open", { content_name: "modal_demo_loja_oakory", cta_location: source, cart_items: state.cart.length });
 }
 function closeSheet() {
-  backdrop.hidden = true;
+  if (backdrop.hidden && !backdrop.classList.contains("open")) return;
+  cancelAnimationFrame(sheetOpenFrame);
+  backdrop.classList.remove("open");
   if (lastFocus) lastFocus.focus({ preventScroll: true });
+  clearTimeout(sheetCloseTimer);
+  sheetCloseTimer = setTimeout(() => { backdrop.hidden = true; sheetCloseTimer = null; }, 280);
 }
 backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden) closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden && backdrop.classList.contains("open")) closeSheet(); });
 document.getElementById("sheetClose").addEventListener("click", closeSheet);
 document.getElementById("cartBtn").addEventListener("click", () => openSheet("cart_icon"));
 document.getElementById("cartGoBtn").addEventListener("click", () => openSheet("cart_bar"));
