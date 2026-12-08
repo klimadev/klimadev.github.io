@@ -239,7 +239,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .sheet-backdrop.open .sheet{transform:translateY(0);opacity:1}
 /* peek (produto): só o imediato visível; detalhe aparece ao expandir */
 @media (max-width:767px){
-.sheet[data-state="peek"]{--sheet-h:68dvh}
+.sheet[data-state="peek"]{--sheet-h:74dvh}
 .sheet[data-state="peek"] .sheet-body{overflow:hidden}
 .sheet[data-state="peek"] .qv-detail{display:none}
 .sheet[data-state="peek"] .qv-media{aspect-ratio:16/9;margin-top:10px}
@@ -857,7 +857,7 @@ function openQuickView(id, source) {
     '<div class="qv-media"><img src="' + p.img + '" alt="' + p.alt + '" width="640" height="640" decoding="async" style="object-position:' + p.pos + '"></div>' +
     '<div class="qv-meta"><span class="qv-rate"><span class="star" aria-hidden="true">★</span> ' + p.rate + ' (' + p.reviews + ' avaliações)</span><span class="qv-rate">Sob medida · garantia de 30 dias</span></div>' +
     '<p class="qv-price">' + fmt(p.price) + '</p>' +
-    '<p class="qv-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Arraste para cima ou toque na alça para ver detalhes</p>' +
+    '<p class="qv-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Arraste para cima para detalhes</p>' +
     '<div class="qv-detail"><h3>Sobre este móvel</h3><p>' + p.desc + '</p><p>Sob medida, com acabamento à escolha e garantia de 30 dias.</p></div>';
   const sticky = sheetSticky;
   sticky.innerHTML =
