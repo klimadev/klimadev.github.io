@@ -235,8 +235,21 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
        Sem scale, sem modal central: sempre ancorada numa borda. --- */
 .sheet-backdrop{position:fixed;inset:0;z-index:var(--z-sheet);background:transparent;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-out)}
 .sheet-backdrop.open{opacity:1;pointer-events:auto}
-.sheet{width:100%;max-width:430px;max-height:92dvh;overflow:hidden;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--surface);padding:0;text-align:left;display:flex;flex-direction:column;transform:translateY(102%);transition:transform 420ms var(--ease-drawer),opacity 280ms var(--ease-out);box-shadow:0 -12px 48px rgba(26,29,26,.22);will-change:transform}
+.sheet{width:100%;max-width:430px;height:var(--sheet-h,92dvh);max-height:92dvh;overflow:hidden;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--surface);padding:0;text-align:left;display:flex;flex-direction:column;transform:translateY(102%);transition:transform 420ms var(--ease-drawer),opacity 280ms var(--ease-out),height 420ms var(--ease-drawer);box-shadow:0 -12px 48px rgba(26,29,26,.22);will-change:transform}
 .sheet-backdrop.open .sheet{transform:translateY(0);opacity:1}
+/* peek (produto): só o imediato visível; detalhe aparece ao expandir */
+@media (max-width:767px){
+.sheet[data-state="peek"]{--sheet-h:58dvh}
+.sheet[data-state="peek"] .sheet-body{overflow:hidden}
+.sheet[data-state="peek"] .qv-detail{display:none}
+.sheet[data-state="peek"] .qv-media{aspect-ratio:16/10;margin-top:10px}
+.sheet[data-state="peek"] .qv-hint{display:flex}
+}
+.qv-detail{margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
+.qv-detail h3{font-size:.95rem;letter-spacing:-.01em}
+.qv-detail p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.qv-hint{display:none;align-items:center;gap:8px;margin-top:var(--sp-3);color:var(--muted);font-size:.8rem;font-weight:600}
+.qv-hint svg{width:16px;height:16px;flex:0 0 auto}
 .sheet .grab{flex:0 0 auto;width:100%;height:44px;margin:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;position:relative;background:none;border:0}
 .sheet .grab-pill{display:block;width:56px;height:7px;border-radius:99px;background:#8A8471;box-shadow:inset 0 1px 2px rgba(26,29,26,.22),0 1px 0 rgba(255,255,255,.8);transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
 .sheet .grab:active .grab-pill{background:#5F5947;transform:scaleX(1.18)}
@@ -777,6 +790,12 @@ let sheetOpenFrame = null;
 let currentProductId = null;
 function sheetIsOpen() { return !backdrop.hidden && backdrop.classList.contains("open"); }
 function backdropScrollLocked() { return sheetIsOpen() || sideDrawer.classList.contains("open"); }
+function sheetPeekable() { return sheetMode === "quickview" && window.innerWidth < 768 && !reducedMotion(); }
+function setSheetState(state) {
+  if (!sheetPeekable()) { sheetEl.removeAttribute("data-state"); return; }
+  if (state) sheetEl.dataset.state = state; else sheetEl.removeAttribute("data-state");
+  grabEl.setAttribute("aria-expanded", state === "peek" ? "false" : "true");
+}
 function openSheetGeneric(mode, source) {
   sheetMode = mode;
   lastFocus = document.activeElement;
@@ -785,6 +804,7 @@ function openSheetGeneric(mode, source) {
   closeSideDrawer(true);
   backdrop.hidden = false;
   sheetEl.style.transform = "";
+  setSheetState(mode === "quickview" ? "peek" : null);
   sheetBody.scrollTop = 0;
   backdrop.classList.remove("open");
   void backdrop.offsetWidth;
@@ -828,8 +848,7 @@ function openQuickView(id, source) {
   sheetMode = "quickview";
   sheetKicker.textContent = CAT_LABEL[p.cat] || "Móvel sob medida";
   sheetTitle.textContent = p.name;
-  sheetText.hidden = false;
-  sheetText.textContent = p.desc;
+  sheetText.hidden = true;
   sheetAnchor.hidden = true;
   sheetSticky.hidden = false;
   sheetCta.hidden = true;
@@ -837,7 +856,9 @@ function openQuickView(id, source) {
   sheetDynamic.innerHTML =
     '<div class="qv-media"><img src="' + p.img + '" alt="' + p.alt + '" width="640" height="640" decoding="async" style="object-position:' + p.pos + '"></div>' +
     '<div class="qv-meta"><span class="qv-rate"><span class="star" aria-hidden="true">★</span> ' + p.rate + ' (' + p.reviews + ' avaliações)</span><span class="qv-rate">Sob medida · garantia de 30 dias</span></div>' +
-    '<p class="qv-price">' + fmt(p.price) + '</p>';
+    '<p class="qv-price">' + fmt(p.price) + '</p>' +
+    '<p class="qv-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Arraste para cima ou toque na alça para ver detalhes</p>' +
+    '<div class="qv-detail"><h3>Sobre este móvel</h3><p>' + p.desc + '</p><p>Sob medida, com acabamento à escolha e garantia de 30 dias.</p></div>';
   const sticky = sheetSticky;
   sticky.innerHTML =
     '<div class="qv-actions">' +
@@ -1004,14 +1025,36 @@ function endSheetDrag(e, commit) {
   drag = null;
   sheetEl.style.transition = "";
   if (!wasActive) { sheetEl.style.transform = ""; return; }
-  const shouldClose = commit !== false && (projected > 110 || vel > 420 || dy > 130);
+  const peek = sheetPeekable() && sheetEl.dataset.state === "peek";
+  const shouldClose = commit !== false && (peek ? (projected > 70 || vel > 350) : (projected > 110 || vel > 420 || dy > 130));
   if (shouldClose) {
     settleSpring(sheetEl, "translateY(102%)", { duration: 420, easing: "cubic-bezier(.32,.72,0,1)" });
     setTimeout(closeSheet, 180);
+  } else if (peek && dy < -40) {
+    setSheetState(null);
+    settleSpring(sheetEl, "translateY(0px)", { duration: 520 });
+  } else if (!peek && sheetPeekable() && dy > 60) {
+    setSheetState("peek");
+    sheetBody.scrollTop = 0;
   } else {
     settleSpring(sheetEl, "translateY(0px)", { duration: 520 });
   }
 }
+grabEl.addEventListener("click", () => {
+  if (!sheetPeekable() || drag) return;
+  const toPeek = sheetEl.dataset.state !== "peek";
+  setSheetState(toPeek ? "peek" : null);
+  if (toPeek) sheetBody.scrollTop = 0;
+});
+sheetBody.addEventListener("touchstart", (e) => {
+  if (!sheetPeekable() || sheetEl.dataset.state !== "peek") return;
+  const t = e.touches[0];
+  if (t && e.target.closest(".qv-hint")) setSheetState(null);
+}, { passive: true });
+sheetBody.addEventListener("wheel", (e) => {
+  if (!sheetPeekable() || sheetEl.dataset.state !== "peek") return;
+  if (e.deltaY < -24) { e.preventDefault(); setSheetState(null); }
+}, { passive: false });
 grabEl.addEventListener("pointerdown", (e) => { startSheetDrag(e); });
 sheetEl.addEventListener("pointermove", (e) => { if (drag && e.target !== sheetBody && !sheetBody.contains(e.target)) moveSheetDrag(e); else if (drag) moveSheetDrag(e); });
 sheetEl.addEventListener("pointerup", (e) => endSheetDrag(e, true));
