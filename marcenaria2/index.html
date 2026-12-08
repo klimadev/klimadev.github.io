@@ -239,10 +239,10 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .sheet-backdrop.open .sheet{transform:translateY(0);opacity:1}
 /* peek (produto): só o imediato visível; detalhe aparece ao expandir */
 @media (max-width:767px){
-.sheet[data-state="peek"]{--sheet-h:58dvh}
+.sheet[data-state="peek"]{--sheet-h:68dvh}
 .sheet[data-state="peek"] .sheet-body{overflow:hidden}
 .sheet[data-state="peek"] .qv-detail{display:none}
-.sheet[data-state="peek"] .qv-media{aspect-ratio:16/10;margin-top:10px}
+.sheet[data-state="peek"] .qv-media{aspect-ratio:16/9;margin-top:10px}
 .sheet[data-state="peek"] .qv-hint{display:flex}
 }
 .qv-detail{margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
@@ -993,6 +993,7 @@ document.addEventListener("keydown", (e) => {
 
 /* Drag genérico de sheet (grab + corpo quando no topo) com velocity/rubber-band */
 let drag = null;
+let dragFromGrab = false;
 function startSheetDrag(e) {
   if (reducedMotion() || !isCoarse() || window.innerWidth >= 768) return false;
   if (e.button !== undefined && e.button !== 0) return false;
@@ -1024,7 +1025,17 @@ function endSheetDrag(e, commit) {
   const projected = dy + projectVelocity(vel);
   drag = null;
   sheetEl.style.transition = "";
-  if (!wasActive) { sheetEl.style.transform = ""; return; }
+  if (!wasActive) {
+    sheetEl.style.transform = "";
+    if (commit !== false && dragFromGrab && sheetPeekable()) {
+      const toPeek = sheetEl.dataset.state !== "peek";
+      setSheetState(toPeek ? "peek" : null);
+      if (toPeek) sheetBody.scrollTop = 0;
+    }
+    dragFromGrab = false;
+    return;
+  }
+  dragFromGrab = false;
   const peek = sheetPeekable() && sheetEl.dataset.state === "peek";
   const shouldClose = commit !== false && (peek ? (projected > 70 || vel > 350) : (projected > 110 || vel > 420 || dy > 130));
   if (shouldClose) {
@@ -1041,7 +1052,7 @@ function endSheetDrag(e, commit) {
   }
 }
 grabEl.addEventListener("click", () => {
-  if (!sheetPeekable() || drag) return;
+  if (!sheetPeekable()) return;
   const toPeek = sheetEl.dataset.state !== "peek";
   setSheetState(toPeek ? "peek" : null);
   if (toPeek) sheetBody.scrollTop = 0;
@@ -1055,7 +1066,7 @@ sheetBody.addEventListener("wheel", (e) => {
   if (!sheetPeekable() || sheetEl.dataset.state !== "peek") return;
   if (e.deltaY < -24) { e.preventDefault(); setSheetState(null); }
 }, { passive: false });
-grabEl.addEventListener("pointerdown", (e) => { startSheetDrag(e); });
+grabEl.addEventListener("pointerdown", (e) => { dragFromGrab = true; startSheetDrag(e); });
 sheetEl.addEventListener("pointermove", (e) => { if (drag && e.target !== sheetBody && !sheetBody.contains(e.target)) moveSheetDrag(e); else if (drag) moveSheetDrag(e); });
 sheetEl.addEventListener("pointerup", (e) => endSheetDrag(e, true));
 sheetEl.addEventListener("pointercancel", (e) => endSheetDrag(e, false));
