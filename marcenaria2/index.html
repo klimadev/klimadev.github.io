@@ -284,6 +284,9 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 /* gaveta lateral (menu) */
 .side-drawer{position:fixed;top:0;left:0;bottom:0;z-index:var(--z-sheet);width:min(84vw,340px);background:#fff;box-shadow:var(--shadow-lg);transform:translateX(-102%);transition:transform 380ms var(--ease-drawer);display:flex;flex-direction:column;will-change:transform}
 .side-drawer.open{transform:translateX(0)}
+.side-drawer .edge-handle{position:absolute;top:0;right:0;bottom:0;width:28px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.side-drawer .edge-handle::before{content:'';width:5px;height:64px;border-radius:99px;background:#9A9482;box-shadow:inset 0 1px 2px rgba(26,29,26,.18);transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.side-drawer .edge-handle:active::before{background:#6F6957;transform:scaleY(1.15)}
 .side-drawer .drawer-head{padding:calc(18px + env(safe-area-inset-top,0px)) 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
 .side-drawer .drawer-brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
 .side-drawer .drawer-brand small{display:block;font-weight:600;font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
@@ -298,9 +301,9 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .sheet-backdrop{z-index:var(--z-sheet);align-items:flex-end;justify-content:center;backdrop-filter:none;-webkit-backdrop-filter:none}
 .sheet{width:100%;max-width:430px;max-height:92dvh;overflow:hidden;border-radius:28px 28px 0 0;background:#fff;padding:0;text-align:left;display:flex;flex-direction:column;transform:translateY(102%);transition:transform 420ms var(--ease-drawer),opacity 280ms var(--ease-out);box-shadow:0 -12px 48px rgba(26,29,26,.22);will-change:transform}
 .sheet-backdrop.open .sheet{transform:translateY(0);opacity:1}
-.sheet .grab{flex:0 0 auto;width:100%;height:28px;margin:0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;cursor:grab;touch-action:none;position:relative;background:none}
-.sheet .grab::before{content:'';width:42px;height:5px;border-radius:99px;background:#D8D2C2;display:block;transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
-.sheet .grab:active::before{background:#B9B29E;transform:scaleX(1.12)}
+.sheet .grab{flex:0 0 auto;width:100%;height:44px;margin:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;position:relative;background:none;border:0}
+.sheet .grab::before{content:'';width:52px;height:6px;border-radius:99px;background:#9A9482;box-shadow:inset 0 1px 2px rgba(26,29,26,.18),0 1px 0 rgba(255,255,255,.7);display:block;transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.sheet .grab:active::before{background:#6F6957;transform:scaleX(1.15)}
 .sheet-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 20px calc(20px + env(safe-area-inset-bottom,0px));min-height:0}
 .sheet-sticky{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 34%);display:grid;gap:8px}
 .sheet .cta-wa{margin-top:0;width:100%}
@@ -531,6 +534,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
     <button data-nav-filter="__fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>Favoritos</button>
   </nav>
   <div class="drawer-foot"><strong>Modelo demonstrativo Klimadev</strong><br>Catálogo pronto em até 48h por R$ 360,20 à vista.</div>
+  <div class="edge-handle" id="sideHandle" aria-hidden="true"></div>
 </aside>
 
 <nav class="bottom-nav" aria-label="Navegação do modelo">
