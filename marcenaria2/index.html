@@ -1049,6 +1049,40 @@ sheetBody.addEventListener("pointerdown", (e) => {
   startSheetDrag(e);
 });
 
+/* ===== Grid: favorito (pop) + adicionar + quick-view ===== */
+function toggleFav(id, btnEl, skipRender) {
+  const on = !state.favs.has(id);
+  if (on) state.favs.add(id); else state.favs.delete(id);
+  if (btnEl) {
+    btnEl.setAttribute("aria-pressed", on);
+    if (!reducedMotion()) { btnEl.classList.remove("fav-pop"); void btnEl.offsetWidth; btnEl.classList.add("fav-pop"); }
+    if (navigator.vibrate) navigator.vibrate(on ? 10 : 6);
+  }
+  const dot = document.getElementById("favDot");
+  if (dot) dot.hidden = state.favs.size === 0;
+  track(on ? "favorite_add_demo" : "favorite_remove_demo", { content_name: byId(id).name });
+  if (!skipRender) {
+    if (state.favOnly) render();
+    else {
+      const cardBtn = grid.querySelector('[data-fav="' + id + '"]');
+      if (cardBtn && cardBtn !== btnEl) cardBtn.setAttribute("aria-pressed", on);
+    }
+  }
+}
+grid.addEventListener("click", (e) => {
+  const fav = e.target.closest("[data-fav]"), add = e.target.closest("[data-add]"), open = e.target.closest("[data-open]");
+  if (fav) { toggleFav(+fav.dataset.fav, fav, false); return; }
+  if (add) { addToCart(+add.dataset.add, add); return; }
+  if (open) { openQuickView(+open.dataset.open, "card"); }
+});
+grid.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const open = e.target.closest("[data-open]");
+  if (!open) return;
+  e.preventDefault();
+  openQuickView(+open.dataset.open, "card_keyboard");
+});
+
 /* ===== Filtros: pílulas, busca com clear, favoritos ===== */
 const pills = document.getElementById("pills");
 function syncPills() {
