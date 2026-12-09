@@ -81,18 +81,6 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .demo-cta{flex:0 0 auto;background:var(--wa);color:#fff;font-weight:700;font-size:var(--fs-sm);border-radius:9999px;padding:8px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer}
 .demo-cta svg{flex:0 0 auto}
 /* --- header: navegação. Busca é o elemento dominante --- */
-.app-header{position:sticky;top:var(--demo-h);z-index:var(--z-header);background:rgba(247,245,240,.86);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);padding-top:var(--sp-2);border-bottom:1px solid rgba(234,231,223,.65);animation:headerIn 400ms var(--ease-out);transition:transform 320ms var(--ease-drawer),opacity 240ms var(--ease-out)}
-@keyframes headerIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-.app-header.is-hidden{transform:translateY(calc(-100% - 2px));opacity:0;pointer-events:none}
-.app-header.is-scrolled{box-shadow:0 8px 24px rgba(26,29,26,.07)}
-.head-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-height:56px}
-.head-start{display:flex;align-items:center;gap:var(--sp-2)}
-.head-center{flex:1 1 100%;display:flex;justify-content:center;order:3}
-.head-center .search-row{display:flex;gap:var(--sp-2);width:100%;margin-top:0}
-.head-end{display:flex;align-items:center}
-.brand{flex:1;text-align:center;line-height:1.1}
-.brand .logo{display:flex;align-items:center;gap:6px;justify-content:center;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
-.brand .sub{font-size:var(--fs-caption);color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
 .icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;position:relative}
 .icon-btn svg{width:24px;height:24px}
 .cart-badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;animation:badgePop 300ms var(--ease-out)}
@@ -105,39 +93,34 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .clear-btn{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:var(--surface-2);color:var(--muted);display:none;align-items:center;justify-content:center;cursor:pointer}
 .search-box.has-value .clear-btn{display:inline-flex}
 .clear-btn svg{width:14px;height:14px!important}
-.filter-btn{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:background 180ms var(--ease-out),color 180ms var(--ease-out),border-color 180ms var(--ease-out)}
-.filter-btn svg{width:20px;height:20px}
-.filter-btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
-.pills{display:flex;gap:var(--sp-2);overflow-x:auto;padding:var(--sp-3) var(--sp-4) 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9999px;padding:9px var(--sp-4);font-size:.85rem;font-weight:600;cursor:pointer;min-height:44px;scroll-snap-align:start;transition:background 180ms var(--ease-out),color 180ms var(--ease-out),border-color 180ms var(--ease-out)}
-.pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:var(--shadow-1)}
+.pill{flex:0 0 auto;border:0;background:transparent;color:var(--muted);padding:6px 0;font-size:.85rem;font-weight:600;cursor:pointer;min-height:40px;transition:color 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
+.pill[aria-pressed="true"]{color:var(--green);box-shadow:inset 0 -2px 0 var(--green)}
 @media (hover:hover) and (pointer:fine){
-  .pill:hover{background:#F3F1EA;border-color:var(--line-2);color:var(--ink)}
-  .pill[aria-pressed="true"]:hover{background:var(--green-d);border-color:var(--green-d);color:#fff}
+  .pill:hover{color:var(--ink)}
+  .pill[aria-pressed="true"]:hover{color:var(--green-d)}
   .icon-btn:hover{background:rgba(45,83,57,.06)}
 }
 
-/* --- hero: split com foto real (V3). Mobile: foto de fundo + scrim --- */
-.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);margin-top:var(--sp-2);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out)}
+/* --- estrutura C: sem navbar. Marca+carrinho+busca na hero; categorias no catálogo --- */
+.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);margin-top:var(--sp-2);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out);display:flex;flex-direction:column}
 @keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .hero-photo{position:absolute;inset:0}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(45,83,57,.96) 0%,rgba(45,83,57,.88) 55%,rgba(45,83,57,.55) 100%);z-index:1}
-.hero-body{position:relative;z-index:2;padding:var(--sp-5)}
+.hero-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 0}
+.hero-brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.hero-cart{color:#fff}
+.hero-cart .cart-badge{background:#fff;color:var(--green)}
+.hero-body{position:relative;z-index:2;padding:14px var(--sp-5) 0}
 .hero-body h1{color:#fff;font-size:1.45rem;line-height:1.2;letter-spacing:-.02em;max-width:16ch;text-box-trim:trim-both;text-box-edge:cap alphabetic}
-.hero-body p{color:#C9D2C4;font-size:.88rem;margin-top:8px;text-box-trim:trim-both;text-box-edge:cap alphabetic}
-.hero-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-4)}
-.hero-btn{background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 22px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:var(--sp-2);box-shadow:var(--shadow-2);transition:opacity 180ms var(--ease-out)}
-.hero-note{color:#C9D2C4;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
-.hero-note svg{width:14px;height:14px;flex:0 0 auto}
-@media (hover:hover) and (pointer:fine){.hero-btn:hover{opacity:.92}}
-
+.hero-body p{color:#C9D2C4;font-size:.85rem;margin-top:8px;max-width:32ch;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.hero-search{position:relative;z-index:2;margin:16px;background:rgba(255,255,255,.97);border:0;box-shadow:0 8px 24px rgba(26,29,26,.18)}
+/* --- catbar: categorias pertencem ao catálogo; sticky após scroll --- */
+.catbar{position:sticky;top:var(--demo-h);z-index:var(--z-header);display:flex;align-items:center;gap:20px;overflow-x:auto;scrollbar-width:none;background:rgba(247,245,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 2px;border-bottom:1px solid var(--line);margin-top:var(--sp-4)}
+.catbar::-webkit-scrollbar{display:none}
+.catbar-title{font-size:.95rem;margin-right:auto;white-space:nowrap;letter-spacing:-.01em}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 /* --- catálogo: produto > preço > prova > ação. Ritmo único --- */
-.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:var(--sp-5) 0 var(--sp-3)}
-.section-head h2{font-size:var(--fs-h2);letter-spacing:-.02em}
-.see-all{background:none;border:0;color:var(--green);font-weight:700;font-size:.85rem;cursor:pointer;display:inline-flex;gap:var(--sp-1);align-items:center;min-height:44px;padding-inline:var(--sp-2)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-4)}
 .card{background:transparent;will-change:transform,opacity}
 .card:not(.is-revealed){opacity:0}
@@ -178,9 +161,9 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sort-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9999px;padding:8px var(--sp-3);font-size:var(--fs-sm);font-weight:600;cursor:pointer;min-height:40px;white-space:nowrap;transition:background 160ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out)}
 .sort-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 /* press: feedback tátil consistente em todo controle */
-.icon-btn,.pill,.filter-btn,.add-btn,.fav-btn,.nav-item,.see-all,.hero-btn,.sheet .keep,.sheet-close,.opt{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
-.icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:scale(0.96)}
-h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
+.icon-btn,.pill,.add-btn,.fav-btn,.nav-item,.sheet .keep,.sheet-close,.opt{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
+.icon-btn:active,.pill:active,.add-btn:active,.fav-btn:active,.nav-item:active,.sheet .keep:active,a.demo-cta:active{transform:scale(0.96)}
+h1,.card-body h3,.sheet h2{text-wrap:balance}
 .note,.prop span{text-wrap:pretty}
 
 /* --- props: confiança. Bloco calmo, 1 borda, sem sombra decorativa --- */
@@ -205,7 +188,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:var(--z-sheet);background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow-3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fly-dot{position:fixed;z-index:90;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:var(--shadow-2);pointer-events:none;left:0;top:0}
-.icon-btn,.nav-item,.pill,.filter-btn,.add-btn,.fav-btn,.sheet .keep,.sheet-close{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.icon-btn,.nav-item,.pill,.add-btn,.fav-btn,.sheet .keep,.sheet-close{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 
 /* --- scrim: escurece sem blur (perf) atrás de qualquer gaveta --- */
 .scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:rgba(26,29,26,.48);opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-out)}
@@ -305,22 +288,19 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .toast{bottom:24px}
   .wrap{max-width:var(--container-tablet);padding-inline:var(--sp-5)}
   .demo-in{max-width:var(--container-tablet);padding:10px var(--sp-5)}
-  .head-row{flex-wrap:nowrap;justify-content:flex-start}
-  .head-center{flex:1;order:2;display:flex;align-items:center;justify-content:center;max-width:none;min-width:0}
-  .head-center .search-row{flex:1;max-width:720px;min-width:0;margin:0 20px}
   .brand{flex:0 0 auto;text-align:left;order:1;margin-right:var(--sp-2)}
   .brand .logo{justify-content:flex-start}
-  .head-end{order:3}
-  .pills{overflow:visible;padding:var(--sp-3) 0 var(--sp-3) 0}
   .pill{white-space:normal}
   .grid{grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
-  .hero{border-radius:28px;max-width:var(--maxw);margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1.2fr 1fr;min-height:180px}
-  .hero-body{padding:var(--sp-6);display:flex;flex-direction:column;justify-content:center}
-  .hero-body h1{max-width:none;font-size:1.75rem}
-  .hero-body p{font-size:.95rem}
-  .hero-row{margin-top:var(--sp-5)}
-  .hero-photo{position:relative;min-height:180px}
+  .hero{border-radius:28px;max-width:var(--maxw);margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto;min-height:250px}
+  .hero-top{grid-area:1/1;padding:16px 32px 0}
+  .hero-body{grid-area:2/1;padding:12px 32px;display:flex;flex-direction:column;justify-content:center}
+  .hero-body h1{max-width:none;font-size:1.85rem}
+  .hero-body p{font-size:.95rem;max-width:40ch}
+  .hero-search{grid-area:3/1;margin:0 32px 24px;max-width:440px}
+  .hero-photo{position:relative;grid-area:1/2/4/3;min-height:250px}
   .hero-photo::before{background:linear-gradient(90deg,var(--green) 0%,rgba(45,83,57,0) 22%)}
+  .catbar{overflow:visible;padding:12px 2px}
   .sheet-backdrop{align-items:stretch;justify-content:flex-end;padding:0}
   .sheet{width:min(460px,88vw);max-width:460px;height:100dvh;max-height:none;border-radius:0;transform:translateX(102%);box-shadow:-16px 0 48px rgba(26,29,26,.2)}
   .sheet-backdrop.open .sheet{transform:translateX(0);opacity:1}
@@ -338,7 +318,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 /* --- movimento reduzido: intenção preservada, animação não --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:none;opacity:0.75}
+  .icon-btn:active,.pill:active,.add-btn:active,.fav-btn:active,.nav-item:active,.sheet .keep:active,a.demo-cta:active{transform:none;opacity:0.75}
   .sheet{transform:none}
   .sheet-backdrop.open .sheet{transform:none}
   .toast{transition:opacity 180ms var(--ease-out)}
@@ -349,13 +329,12 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .card:not(.is-revealed){opacity:1}
   .card.is-revealed{animation:none}
   .fav-pop{animation:none}
-  .app-header,.demo-bar,.hero,.bottom-nav{animation:none}
-  .app-header{transition:opacity 180ms var(--ease-out)}
+  .demo-bar,.hero,.bottom-nav{animation:none}
   .fly-dot{display:none}
   .add-btn::after{display:none}
 }
 @media (prefers-reduced-transparency:reduce){
-  .app-header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .catbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
   .bottom-nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 </style>
@@ -369,65 +348,38 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 </div>
 
 <div class="wrap">
-  <header class="app-header" id="topo">
-    <div class="head-row">
-      <div class="head-start" aria-hidden="true" style="width:44px"></div>
-      <div class="brand">
-        <span class="logo">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D5339" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M5 18v2M19 18v2"/></svg>
-          Oakory
-        </span>
-        <span class="sub">Home &amp; Living</span>
-      </div>
-      <div class="head-center">
-        <div class="search-row">
-          <label class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <span class="sr-only">Buscar móveis e decoração</span>
-            <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off" enterkeyhint="search">
-            <button type="button" class="clear-btn" id="clearSearch" aria-label="Limpar busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-          </label>
-          <button class="filter-btn" id="favFilterBtn" aria-pressed="false" aria-label="Mostrar somente favoritos">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="head-end">
-        <button class="icon-btn" id="cartBtn" aria-label="Ver carrinho">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>
-          <span class="cart-badge" id="cartBadge" hidden>0</span>
-        </button>
-      </div>
-    </div>
-    <div class="pills" id="pills" role="group" aria-label="Categorias">
-      <button class="pill" data-filter="todos" aria-pressed="true">Todos</button>
-      <button class="pill" data-filter="salas" aria-pressed="false">Salas</button>
-      <button class="pill" data-filter="quartos" aria-pressed="false">Quartos</button>
-      <button class="pill" data-filter="jantar" aria-pressed="false">Jantar</button>
-      <button class="pill" data-filter="escritorio" aria-pressed="false">Escritório</button>
-    </div>
-  </header>
 
 
   <main>
     <section class="hero" id="hero" aria-label="Destaque">
+      <div class="hero-photo"><img src="./assets/demo-cozinha-1280.webp" alt="Cozinha planejada com móveis sob medida em verde e madeira" width="1280" height="853" fetchpriority="high" decoding="async"></div>
+      <div class="hero-top">
+        <span class="hero-brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M6 18v2M18 18v2"/></svg>Oakory</span>
+        <button class="icon-btn hero-cart" id="cartBtn" aria-label="Ver carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
       <div class="hero-body">
         <h1>Móveis sob medida para a sua casa</h1>
-        <p>Do projeto à entrega, com a sua medida.</p>
-        <div class="hero-row">
-          <button class="hero-btn" id="heroBtn">Ver a coleção
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
-          </button>
-          <span class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Medidas e projeto inclusos</span>
-        </div>
+        <p>Do projeto à entrega, com a sua medida. Medidas e projeto inclusos.</p>
       </div>
-      <div class="hero-photo"><img src="./assets/demo-cozinha-1280.webp" alt="Cozinha planejada com móveis sob medida em verde e madeira" width="1280" height="853" fetchpriority="high" decoding="async"></div>
+      <label class="search-box hero-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Buscar móveis e decoração</span>
+        <input id="searchInput" type="search" placeholder="Buscar móveis, decoração..." autocomplete="off" enterkeyhint="search">
+        <button type="button" class="clear-btn" id="clearSearch" aria-label="Limpar busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </label>
     </section>
 
     <section aria-labelledby="popularTitle">
-      <div class="section-head">
-        <h2 id="popularTitle">Seleções populares</h2>
-        <button class="see-all" id="seeAllBtn">Ver tudo</button>
+      <div class="catbar" id="pills" role="group" aria-label="Categorias">
+        <strong class="catbar-title" id="popularTitle">Seleções</strong>
+        <button class="pill" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="pill" data-filter="salas" aria-pressed="false">Salas</button>
+        <button class="pill" data-filter="quartos" aria-pressed="false">Quartos</button>
+        <button class="pill" data-filter="jantar" aria-pressed="false">Jantar</button>
+        <button class="pill" data-filter="escritorio" aria-pressed="false">Escritório</button>
       </div>
       <div class="sort-bar" id="sortBar" role="group" aria-label="Ordenar catálogo">
         <span class="sort-label">Ordenar</span>
@@ -617,9 +569,9 @@ function render(filterAnim) {
       ? '<div class="empty">Nenhum favorito ainda.<br>Toque no coração de um móvel para salvá-lo.<br><button type="button" id="clearFavFilter">Ver todos os móveis</button></div>'
       : '<div class="empty">Nenhum item encontrado.<br><button type="button" id="clearSearchEmpty">Limpar busca e filtros</button></div>');
   const clr = document.getElementById("clearFavFilter");
-  if (clr) clr.addEventListener("click", () => { state.favOnly = false; favFilterBtn.setAttribute("aria-pressed", "false"); render(); });
+  if (clr) clr.addEventListener("click", () => { state.favOnly = false; render(); });
   const clr2 = document.getElementById("clearSearchEmpty");
-  if (clr2) clr2.addEventListener("click", () => { state.query = ""; state.filter = "todos"; state.favOnly = false; if (searchInput) { searchInput.value = ""; searchBox.classList.remove("has-value"); } favFilterBtn.setAttribute("aria-pressed", "false"); syncPills(); render(); });
+  if (clr2) clr2.addEventListener("click", () => { state.query = ""; state.filter = "todos"; state.favOnly = false; if (searchInput) { searchInput.value = ""; searchBox.classList.remove("has-value"); } syncPills(); render(); });
   syncSortChips();
   observeReveals();
 }
@@ -917,7 +869,6 @@ function openFilterSheet(source) {
   sw.addEventListener("click", () => {
     state.favOnly = !state.favOnly;
     sw.setAttribute("aria-checked", state.favOnly);
-    document.getElementById("favFilterBtn").setAttribute("aria-pressed", state.favOnly);
     refreshCount();
   });
   document.getElementById("filterApply").addEventListener("click", () => { render(); closeSheet(); document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); });
@@ -1079,48 +1030,17 @@ if (clearBtn) clearBtn.addEventListener("click", () => {
   searchBox.classList.remove("has-value");
   render(); searchInput.focus({ preventScroll: true });
 });
-const favFilterBtn = document.getElementById("favFilterBtn");
-favFilterBtn.addEventListener("click", () => openFilterSheet("fav_filter_btn"));
-
-/* ===== Header dinâmico: esconde ao rolar para baixo ===== */
-const appHeader = document.querySelector(".app-header");
-let lastScrollY = window.scrollY;
-let ticking = false;
-function onScrollHeader() {
-  const y = window.scrollY;
-  appHeader.classList.toggle("is-scrolled", y > 8);
-  if (!reducedMotion() && isCoarse()) {
-    if (y > lastScrollY + 6 && y > 180 && !sheetIsOpen()) appHeader.classList.add("is-hidden");
-    else if (y < lastScrollY - 4 || y < 120) appHeader.classList.remove("is-hidden");
-  }
-  lastScrollY = y;
-  ticking = false;
-}
-window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScrollHeader); } }, { passive: true });
-
-/* ===== Hero: CTA rola ao catálogo ===== */
-document.getElementById("heroBtn").addEventListener("click", () => {
-  setFilter("todos");
-  document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-});
 
 /* ===== Bottom nav + CTAs ===== */
 document.getElementById("cartBtn").addEventListener("click", () => openCartSheet("cart_icon"));
-document.getElementById("seeAllBtn").addEventListener("click", () => {
-  state.filter = "todos"; state.query = ""; state.favOnly = false;
-  if (searchInput) { searchInput.value = ""; searchBox.classList.remove("has-value"); }
-  favFilterBtn.setAttribute("aria-pressed", "false");
-  syncPills(); render();
-  document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-});
 document.querySelector(".bottom-nav").addEventListener("click", (e) => {
   const b = e.target.closest("[data-nav]"); if (!b) return;
   const nav = b.dataset.nav;
   document.querySelectorAll(".nav-item").forEach((x) => x.removeAttribute("aria-current"));
   b.setAttribute("aria-current", "page");
-  if (nav === "home") { appHeader.classList.remove("is-hidden"); window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }
+  if (nav === "home") { window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }
   else if (nav === "categorias") openFilterSheet("bottom_nav_categorias");
-  else if (nav === "favoritos") { state.favOnly = !state.favOnly; favFilterBtn.setAttribute("aria-pressed", state.favOnly); render(); if (state.favOnly) document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
+  else if (nav === "favoritos") { state.favOnly = !state.favOnly; render(); if (state.favOnly) document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
   else if (nav === "sacola") openCartSheet("bottom_nav_sacola");
   else showDemoSheet("bottom_nav_" + nav);
 });
