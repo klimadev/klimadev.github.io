@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navbar — 3 variantes | Oakory lab</title>
+<style>
+:root{
+  --bg:#F7F5F0; --surface:#FFF; --green:#2D5339; --green-d:#23422E;
+  --ink:#1A1D1A; --muted:#737772; --line:#EAE7DF; --gold:#E5A93C;
+}
+*{margin:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 16px 64px}
+.lab{max-width:1136px;margin:0 auto}
+.lab-label{font-size:.75rem;color:var(--muted);margin:40px 0 12px;display:flex;gap:8px;align-items:baseline}
+.lab-label strong{color:var(--ink);font-size:.85rem}
+.lab-label:first-child{margin-top:0}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+input{font:inherit}
+svg{flex:0 0 auto}
+
+/* ============ N1 — Toolbar limpa + tabs de filete ============ */
+.n1{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.n1 .bar{display:flex;align-items:center;gap:24px;padding:16px 24px}
+.n1 .brand{display:flex;align-items:center;gap:10px;color:var(--green);white-space:nowrap}
+.n1 .brand .name{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.n1 .search{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid transparent;border-radius:12px;padding:11px 16px;color:var(--muted);max-width:520px;margin:0 auto}
+.n1 .search input{border:0;background:none;outline:0;flex:1;min-width:0;font-size:.9rem;color:var(--ink)}
+.n1 .search input::placeholder{color:var(--muted)}
+.n1 .search:focus-within{border-color:var(--green);background:#fff}
+.n1 .cart{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;padding:10px 14px;border-radius:12px;position:relative}
+.n1 .cart .badge{background:var(--green);color:#fff;font-size:.7rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.n1 .tabs{display:flex;gap:28px;padding:0 24px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.n1 .tabs button{padding:13px 2px;font-size:.88rem;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color 160ms}
+.n1 .tabs button.on{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+
+/* ============ N2 — Busca com filtro integrado + segmented ============ */
+.n2{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 24px}
+.n2 .bar{display:flex;align-items:center;gap:20px}
+.n2 .brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.n2 .brand .name{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.n2 .brand .tag{font-size:.68rem;letter-spacing:.14em;color:var(--muted)}
+.n2 .search{flex:1;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9999px;padding:5px 5px 5px 18px;max-width:560px;margin:0 auto}
+.n2 .search input{border:0;background:none;outline:0;flex:1;min-width:0;font-size:.9rem;color:var(--ink)}
+.n2 .search input::placeholder{color:var(--muted)}
+.n2 .search .f{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.n2 .cart{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+.n2 .cart .badge{position:absolute;top:-4px;right:-4px;background:var(--green);color:#fff;font-size:.65rem;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;border:2px solid #fff}
+.n2 .cats{display:flex;justify-content:center;margin-top:14px}
+.n2 .cats .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:9999px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.n2 .cats button{padding:8px 18px;border-radius:9999px;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.n2 .cats button.on{background:var(--green);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(45,83,57,.25)}
+
+/* ============ N3 — Editorial serif, ação nominal ============ */
+.n3{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 28px}
+.n3 .bar{display:flex;align-items:center;gap:32px}
+.n3 .brand{color:var(--green);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.n3 .brand .name{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;color:var(--ink)}
+.n3 .search{flex:1;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 2px;max-width:420px;margin:0 auto;color:var(--muted)}
+.n3 .search input{border:0;background:none;outline:0;flex:1;min-width:0;font-size:.9rem;color:var(--ink)}
+.n3 .search input::placeholder{color:var(--muted)}
+.n3 .search:focus-within{border-bottom-color:var(--green)}
+.n3 .cart{display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:9999px;padding:12px 20px;font-weight:600;font-size:.88rem;white-space:nowrap}
+.n3 .cats{display:flex;gap:0;justify-content:center;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+.n3 .cats button{padding:6px 20px;font-size:.88rem;color:var(--muted);white-space:nowrap;position:relative}
+.n3 .cats button+button{border-left:1px solid var(--line)}
+.n3 .cats button.on{color:var(--green);font-weight:700}
+.n3 .cats button.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-4px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+
+@media(max-width:767px){
+  body{padding:20px 16px 48px}
+  .n1 .bar{flex-wrap:wrap;gap:12px;padding:14px 16px}
+  .n1 .search{order:3;flex-basis:100%;max-width:none}
+  .n1 .cart{margin-left:auto}
+  .n1 .tabs{gap:20px;padding:0 16px}
+  .n2{padding:14px 16px}
+  .n2 .bar{flex-wrap:wrap;gap:12px}
+  .n2 .brand .tag{display:none}
+  .n2 .search{order:3;flex-basis:100%;max-width:none}
+  .n2 .cart{margin-left:auto}
+  .n2 .cats{justify-content:flex-start}
+  .n3{padding:16px 20px}
+  .n3 .bar{flex-wrap:wrap;gap:14px}
+  .n3 .search{order:3;flex-basis:100%;max-width:none}
+  .n3 .cart{margin-left:auto;padding:10px 16px;font-size:.82rem}
+  .n3 .cats{justify-content:flex-start;margin-top:14px}
+  .n3 .cats button{padding:6px 14px}
+}
+</style>
+</head>
+<body>
+<div class="lab">
+
+  <p class="lab-label"><strong>N1 — Toolbar + tabs de filete</strong> busca em bloco suave, categorias com sublinhado ativo</p>
+  <section class="n1">
+    <div class="bar">
+      <span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M6 18v2M18 18v2"/></svg><span class="name">Oakory</span></span>
+      <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Buscar móveis, decoração..." aria-label="Buscar"></label>
+      <button class="cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>Sacola<span class="badge">2</span></button>
+    </div>
+    <div class="tabs"><button class="on">Todos</button><button>Salas</button><button>Quartos</button><button>Jantar</button><button>Escritório</button></div>
+  </section>
+
+  <p class="lab-label"><strong>N2 — Busca com filtro integrado</strong> pílula única (lupa + input + botão filtro), categorias em segmented control</p>
+  <section class="n2">
+    <div class="bar">
+      <span class="brand"><span class="name">Oakory</span><span class="tag">HOME &amp; LIVING</span></span>
+      <label class="search"><input type="search" placeholder="Buscar móveis, decoração..." aria-label="Buscar"><button class="f" aria-label="Filtros"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></label>
+      <button class="cart" aria-label="Sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span class="badge">2</span></button>
+    </div>
+    <div class="cats"><div class="seg"><button class="on">Todos</button><button>Salas</button><button>Quartos</button><button>Jantar</button><button>Escritório</button></div></div>
+  </section>
+
+  <p class="lab-label"><strong>N3 — Editorial</strong> logo serif, busca de filete, sacola como botão nominal, categorias com divisores e ponto dourado</p>
+  <section class="n3">
+    <div class="bar">
+      <span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M6 18v2M18 18v2"/></svg><span class="name">Oakory</span></span>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Buscar no catálogo" aria-label="Buscar"></label>
+      <button class="cart"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>Sacola · 2</button>
+    </div>
+    <div class="cats"><button class="on">Todos</button><button>Salas</button><button>Quartos</button><button>Jantar</button><button>Escritório</button></div>
+  </section>
+
+</div>
+</body>
+</html>
