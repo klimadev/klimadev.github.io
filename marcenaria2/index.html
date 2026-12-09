@@ -121,8 +121,8 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* --- hero: faixa de valor estática (sem carrossel/foto) --- */
 .hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);margin-top:var(--sp-2);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out);padding:var(--sp-5)}
 @keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hero-copy h1{color:#fff;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em;max-width:22ch}
-.hero-copy p{color:#C9D2C4;font-size:.85rem;margin-top:6px;max-width:34ch}
+.hero-copy h1{color:#fff;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em;max-width:22ch;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.hero-copy p{color:#C9D2C4;font-size:.85rem;margin-top:6px;text-box-trim:trim-both;text-box-edge:cap alphabetic}
 .hero-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-4)}
 .hero-btn{background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:var(--sp-2);box-shadow:var(--shadow-2);transition:opacity 180ms var(--ease-out)}
 .hero-note{color:#C9D2C4;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
@@ -310,12 +310,12 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .pills{overflow:visible;padding:var(--sp-3) 0 var(--sp-3) 0}
   .pill{white-space:normal}
   .grid{grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
-  .hero{border-radius:28px;padding:var(--sp-6) var(--sp-6);max-width:var(--maxw);margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-6);flex-wrap:wrap}
-  .hero-copy{flex:1;min-width:0}
-  .hero-copy h1{max-width:none;font-size:2rem}
-  .hero-copy p{font-size:.95rem;margin-top:8px}
-  .hero-row{margin-top:0;flex-direction:column;align-items:flex-end;gap:var(--sp-3);flex:0 0 auto}
-  .hero-note{font-size:.85rem}
+  .hero{border-radius:28px;padding:var(--sp-6) var(--sp-6);max-width:var(--maxw);margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr auto;column-gap:var(--sp-6);row-gap:var(--sp-2);align-items:center}
+  .hero-copy,.hero-row{display:contents}
+  .hero-copy h1{grid-area:1/1;max-width:none;font-size:2rem}
+  .hero-copy p{grid-area:2/1;font-size:.95rem;margin-top:0}
+  .hero-btn{grid-area:1/2;justify-self:stretch;justify-content:center}
+  .hero-note{grid-area:2/2;justify-self:end;font-size:.85rem}
   .sheet-backdrop{align-items:stretch;justify-content:flex-end;padding:0}
   .sheet{width:min(460px,88vw);max-width:460px;height:100dvh;max-height:none;border-radius:0;transform:translateX(102%);box-shadow:-16px 0 48px rgba(26,29,26,.2)}
   .sheet-backdrop.open .sheet{transform:translateX(0);opacity:1}
@@ -408,7 +408,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
     <section class="hero" id="hero" aria-label="Destaque">
       <div class="hero-copy">
         <h1>Móveis sob medida para a sua casa</h1>
-        <p>Do projeto à entrega, com o seu espaço e a sua medida.</p>
+        <p>Do projeto à entrega, com a sua medida.</p>
       </div>
       <div class="hero-row">
         <button class="hero-btn" id="heroBtn">Ver a coleção
