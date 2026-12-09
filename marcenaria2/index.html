@@ -118,25 +118,16 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .icon-btn:hover{background:rgba(45,83,57,.06)}
 }
 
-/* --- hero: desejo. 1 slide visível (track clipado), copy ancorada --- */
-.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:var(--sp-2);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out);cursor:grab}
-.hero:active{cursor:grabbing}
-@keyframes heroIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
-.hero-track{display:flex;height:100%;transition:transform 560ms var(--ease-drawer);will-change:transform}
-.hero.is-dragging .hero-track{transition:none}
-.hero-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
-.hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 600ms var(--ease-out)}
-.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--sp-5);background:linear-gradient(180deg,rgba(26,29,26,.18) 0%,rgba(26,29,26,0) 38%,rgba(26,29,26,.62) 100%)}
-.hero-copy h1{color:#fff;font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;max-width:250px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.hero-copy p{color:rgba(255,255,255,.92);font-size:.88rem;margin-top:6px}
-.hero .hero-copy{pointer-events:none}
-.hero .hero-copy .hero-btn{pointer-events:auto}
-.hero-btn{align-self:flex-start;margin-top:14px;background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:var(--sp-2);box-shadow:var(--shadow-2);transition:opacity 180ms var(--ease-out)}
-.dots{display:flex;gap:6px;justify-content:center;position:absolute;left:0;right:0;bottom:10px;z-index:3}
-.dots button{width:22px;height:22px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.dots button span{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.65);transition:width 260ms var(--ease-out),background 200ms var(--ease-out);display:block}
-.dots button[aria-current="true"] span{background:#fff;width:20px}
-@media (hover:hover) and (pointer:fine){.hero:hover .hero-slide img{transform:scale(1.06)}.hero-btn:hover{opacity:.92}}
+/* --- hero: faixa de valor estática (sem carrossel/foto) --- */
+.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);margin-top:var(--sp-2);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out);padding:var(--sp-5)}
+@keyframes heroIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero-copy h1{color:#fff;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em;max-width:22ch}
+.hero-copy p{color:#C9D2C4;font-size:.85rem;margin-top:6px;max-width:34ch}
+.hero-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-4)}
+.hero-btn{background:#fff;color:var(--green-d);border:0;border-radius:9999px;padding:12px 20px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:var(--sp-2);box-shadow:var(--shadow-2);transition:opacity 180ms var(--ease-out)}
+.hero-note{color:#C9D2C4;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
+.hero-note svg{width:15px;height:15px;flex:0 0 auto}
+@media (hover:hover) and (pointer:fine){.hero-btn:hover{opacity:.92}}
 
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 /* --- catálogo: produto > preço > prova > ação. Ritmo único --- */
@@ -183,7 +174,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sort-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9999px;padding:8px var(--sp-3);font-size:var(--fs-sm);font-weight:600;cursor:pointer;min-height:40px;white-space:nowrap;transition:background 160ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out)}
 .sort-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 /* press: feedback tátil consistente em todo controle */
-.icon-btn,.pill,.filter-btn,.add-btn,.fav-btn,.nav-item,.see-all,.hero-btn,.sheet .keep,.sheet-close,.opt,.dots button{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
+.icon-btn,.pill,.filter-btn,.add-btn,.fav-btn,.nav-item,.see-all,.hero-btn,.sheet .keep,.sheet-close,.opt{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
 .icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:scale(0.96)}
 h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .note,.prop span{text-wrap:pretty}
@@ -319,13 +310,11 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .pills{overflow:visible;padding:var(--sp-3) 0 var(--sp-3) 0}
   .pill{white-space:normal}
   .grid{grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
-  .hero{aspect-ratio:auto;min-height:420px;border-radius:32px}
-  .hero-track{height:100%}
-  .hero-slide img{position:absolute;inset:0}
-  .hero .hero-copy{padding:var(--sp-6) var(--sp-5);pointer-events:auto;justify-content:flex-end;background:linear-gradient(90deg,rgba(26,29,26,.58) 0%,rgba(26,29,26,.28) 48%,rgba(26,29,26,0) 78%)}
-  .hero-copy h1{max-width:460px;font-size:2.15rem}
-  .hero-btn{margin-top:18px}
-  .hero .hero-copy .hero-btn{pointer-events:auto}
+  .hero{border-radius:28px;padding:var(--sp-6) var(--sp-6);max-width:var(--maxw);margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-6);flex-wrap:wrap}
+  .hero-copy h1{max-width:20ch;font-size:2rem}
+  .hero-copy p{font-size:.95rem;margin-top:8px}
+  .hero-row{margin-top:0;flex-direction:column;align-items:flex-start;gap:var(--sp-3)}
+  .hero-note{font-size:.85rem}
   .sheet-backdrop{align-items:stretch;justify-content:flex-end;padding:0}
   .sheet{width:min(460px,88vw);max-width:460px;height:100dvh;max-height:none;border-radius:0;transform:translateX(102%);box-shadow:-16px 0 48px rgba(26,29,26,.2)}
   .sheet-backdrop.open .sheet{transform:translateX(0);opacity:1}
@@ -348,7 +337,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .sheet-backdrop.open .sheet{transform:none}
   .toast{transition:opacity 180ms var(--ease-out)}
   .hero img,.card-media img{transition:none}
-  .hero:hover .hero-slide img,.card:hover .card-media img{transform:none}
+  .card:hover .card-media img{transform:none}
   .card:hover .card-media{transform:none}
   .card{opacity:1;transform:none;animation:none}
   .card:not(.is-revealed){opacity:1}
@@ -356,7 +345,6 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .fav-pop{animation:none}
   .app-header,.demo-bar,.hero,.bottom-nav{animation:none}
   .app-header{transition:opacity 180ms var(--ease-out)}
-  .hero-track{transition:none}
   .fly-dot{display:none}
   .add-btn::after{display:none}
 }
@@ -416,40 +404,17 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 
 
   <main>
-    <section class="hero" id="hero" aria-label="Destaque" aria-roledescription="carrossel">
-      <div class="hero-track" id="heroTrack">
-        <div class="hero-slide">
-          <img src="./assets/demo-cozinha-1280.webp" alt="Ambiente com móveis sob medida em verde e madeira" width="1280" height="853" fetchpriority="high" decoding="async">
-          <div class="hero-copy">
-            <h1>Móveis sob medida para a sua casa</h1>
-            <p>Design, conforto e durabilidade.</p>
-            <button class="hero-btn" id="heroBtn">Ver Coleção
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="hero-slide" aria-hidden="true">
-          <img src="./assets/prod-rack-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-          <div class="hero-copy">
-            <h1>Salas pensadas para o seu dia a dia</h1>
-            <p>Racks, poltronas e estantes sob medida.</p>
-            <button class="hero-btn" data-hero-go="salas" tabindex="-1">Ver Salas
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="hero-slide" aria-hidden="true">
-          <img src="./assets/prod-quarto-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
-          <div class="hero-copy">
-            <h1>Quartos e closets sob medida</h1>
-            <p>Organização que libera espaço.</p>
-            <button class="hero-btn" data-hero-go="quartos" tabindex="-1">Ver Quartos
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
+    <section class="hero" id="hero" aria-label="Destaque">
+      <div class="hero-copy">
+        <h1>Móveis sob medida para a sua casa</h1>
+        <p>Do projeto à entrega, com o seu espaço e a sua medida.</p>
       </div>
-      <div class="dots" id="heroDots" role="tablist" aria-label="Selecionar destaque"></div>
+      <div class="hero-row">
+        <button class="hero-btn" id="heroBtn">Ver a coleção
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+        </button>
+        <span class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Medidas e projeto inclusos</span>
+      </div>
     </section>
 
     <section aria-labelledby="popularTitle">
@@ -1126,76 +1091,10 @@ function onScrollHeader() {
 }
 window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScrollHeader); } }, { passive: true });
 
-/* ===== Hero carrossel com swipe ===== */
-const heroEl = document.getElementById("hero");
-const heroTrack = document.getElementById("heroTrack");
-const heroDotsEl = document.getElementById("heroDots");
-const heroSlides = heroTrack.children.length;
-let heroIndex = 0;
-let heroTimer = null;
-function renderHeroDots() {
-  heroDotsEl.innerHTML = "";
-  for (let i = 0; i < heroSlides; i++) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", "Ir para destaque " + (i + 1));
-    b.setAttribute("aria-current", i === heroIndex ? "true" : "false");
-    b.innerHTML = "<span></span>";
-    b.addEventListener("click", () => goHero(i, true));
-    heroDotsEl.appendChild(b);
-  }
-}
-function goHero(i, user) {
-  heroIndex = (i + heroSlides) % heroSlides;
-  heroTrack.style.transform = "translateX(" + (-heroIndex * 100) + "%)";
-  Array.prototype.forEach.call(heroTrack.children, (s, k) => {
-    s.setAttribute("aria-hidden", k === heroIndex ? "false" : "true");
-    s.querySelectorAll("button").forEach((bb) => { bb.tabIndex = k === heroIndex ? 0 : -1; });
-  });
-  renderHeroDots();
-  if (user) restartHeroAuto();
-}
-function restartHeroAuto() {
-  if (heroTimer) clearInterval(heroTimer);
-  if (reducedMotion()) return;
-  heroTimer = setInterval(() => { if (!document.hidden && !sheetIsOpen()) goHero(heroIndex + 1, false); }, 5200);
-}
-let heroDrag = null;
-heroEl.addEventListener("pointerdown", (e) => {
-  if (e.target.closest("button")) return;
-  heroDrag = { startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, id: e.pointerId };
-  heroEl.classList.add("is-dragging");
-  try { heroEl.setPointerCapture(e.pointerId); } catch (_) {}
-});
-heroEl.addEventListener("pointermove", (e) => {
-  if (!heroDrag || e.pointerId !== heroDrag.id) return;
-  const dx = e.clientX - heroDrag.startX;
-  const now = performance.now(); const dt = Math.max(1, now - heroDrag.lastT);
-  heroDrag.vel = (e.clientX - heroDrag.lastX) / dt * 1000;
-  heroDrag.lastX = e.clientX; heroDrag.lastT = now;
-  const w = heroEl.offsetWidth || 1;
-  heroTrack.style.transform = "translateX(" + (-heroIndex * w + dx) + "px)";
-});
-heroEl.addEventListener("pointerup", (e) => {
-  if (!heroDrag || e.pointerId !== heroDrag.id) return;
-  const dx = e.clientX - heroDrag.startX;
-  const vel = heroDrag.vel;
-  heroDrag = null;
-  heroEl.classList.remove("is-dragging");
-  heroTrack.style.transform = "";
-  if (dx < -60 || vel < -380) goHero(heroIndex + 1, true);
-  else if (dx > 60 || vel > 380) goHero(heroIndex - 1, true);
-  else goHero(heroIndex, false);
-});
-heroEl.addEventListener("pointercancel", () => { heroDrag = null; heroEl.classList.remove("is-dragging"); heroTrack.style.transform = ""; });
-document.getElementById("heroBtn").addEventListener("click", () => openQuickView(5, "hero_ver_colecao"));
-heroTrack.querySelectorAll("[data-hero-go]").forEach((b) => b.addEventListener("click", () => {
-  setFilter(b.dataset.heroGo);
+/* ===== Hero: CTA rola ao catálogo ===== */
+document.getElementById("heroBtn").addEventListener("click", () => {
+  setFilter("todos");
   document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-}));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { if (heroTimer) clearInterval(heroTimer); heroTimer = null; }
-  else restartHeroAuto();
 });
 
 /* ===== Bottom nav + CTAs ===== */
@@ -1240,8 +1139,6 @@ if ("IntersectionObserver" in window) {
 
 render();
 syncPills();
-goHero(0, false);
-restartHeroAuto();
 })();
 </script>
 </body>
