@@ -1007,6 +1007,12 @@ grid.addEventListener("keydown", (e) => {
 });
 
 /* ===== Filtros: pílulas, busca com clear, favoritos ===== */
+/* demo-h real: a demo-bar quebra em 3 linhas no mobile */
+const demoBarEl = document.querySelector(".demo-bar");
+function syncDemoH(){ document.documentElement.style.setProperty("--demo-h", demoBarEl.offsetHeight + "px"); }
+syncDemoH();
+window.addEventListener("resize", syncDemoH, { passive: true });
+
 const pills = document.getElementById("pills");
 function syncPills() {
   pills.querySelectorAll(".pill").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === state.filter));
