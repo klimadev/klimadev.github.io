@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero — 3 variantes | Oakory lab</title>
+<style>
+:root{
+  --bg:#F7F5F0; --surface:#FFF; --green:#2D5339; --green-d:#23422E;
+  --ink:#1A1D1A; --muted:#737772; --line:#EAE7DF; --gold:#E5A93C;
+  --on-green:#F7F5F0; --on-green-2:#C9D2C4;
+}
+*{margin:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:32px 16px 64px}
+.lab{max-width:1136px;margin:0 auto}
+.lab-label{font-size:.75rem;color:var(--muted);margin:40px 0 12px;display:flex;gap:8px;align-items:baseline}
+.lab-label strong{color:var(--ink);font-size:.85rem}
+.lab-label:first-child{margin-top:0}
+button{font:inherit;cursor:pointer}
+a{text-decoration:none}
+
+/* ============ V1 — Editorial serif, coluna única ============ */
+.v1{background:var(--green);border-radius:24px;padding:36px 32px;color:var(--on-green)}
+.v1 h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem;line-height:1.15;letter-spacing:-.01em;max-width:20ch;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.v1 h1 em{font-style:italic;color:#D8C9A8}
+.v1 p{color:var(--on-green-2);font-size:.95rem;margin-top:12px;max-width:44ch}
+.v1 .actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}
+.v1 .cta{background:var(--on-green);color:var(--green-d);border:0;border-radius:9999px;padding:14px 24px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.v1 .note{color:var(--on-green-2);font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+.v1 .note svg{width:15px;height:15px}
+
+/* ============ V2 — Cartão claro, filete, prova + ação ============ */
+.v2{background:var(--surface);border:1px solid var(--line);border-radius:24px;display:grid;grid-template-columns:6px 1fr auto;overflow:hidden}
+.v2::before{content:"";background:var(--green)}
+.v2 .body{padding:28px 32px}
+.v2 h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.v2 .proof{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.v2 .proof .stars{color:var(--gold);letter-spacing:1px}
+.v2 .proof strong{color:var(--ink)}
+.v2 .side{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:10px;padding:28px 32px;border-left:1px solid var(--line)}
+.v2 .cta{background:var(--green);color:var(--on-green);border:0;border-radius:9999px;padding:14px 24px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;min-height:48px;white-space:nowrap}
+.v2 .note{color:var(--muted);font-size:.8rem;white-space:nowrap}
+
+/* ============ V3 — Split com foto real ============ */
+.v3{background:var(--green);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;min-height:180px}
+.v3 .body{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.v3 h1{color:var(--on-green);font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.v3 p{color:var(--on-green-2);font-size:.9rem;margin-top:8px}
+.v3 .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+.v3 .cta{background:var(--on-green);color:var(--green-d);border:0;border-radius:9999px;padding:12px 22px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;min-height:46px}
+.v3 .note{color:var(--on-green-2);font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
+.v3 .note svg{width:14px;height:14px}
+.v3 .photo{position:relative;min-height:180px}
+.v3 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.v3 .photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--green) 0%,rgba(45,83,57,0) 22%);z-index:1}
+
+/* ============ Mobile ============ */
+@media(max-width:767px){
+  body{padding:20px 16px 48px}
+  .v1{padding:28px 24px;border-radius:20px}
+  .v1 h1{font-size:1.65rem}
+  .v1 p{font-size:.88rem}
+  .v1 .actions{gap:14px;margin-top:20px}
+  .v2{grid-template-columns:6px 1fr;border-radius:20px}
+  .v2 .body{padding:24px}
+  .v2 h1{font-size:1.35rem}
+  .v2 .side{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:16px 24px;flex-direction:row;justify-content:space-between;align-items:center;gap:12px}
+  .v2 .cta{padding:12px 18px;font-size:.85rem}
+  .v2 .note{font-size:.72rem;white-space:normal;text-align:right;max-width:12ch}
+  .v3{grid-template-columns:1fr;border-radius:20px;position:relative}
+  .v3 .photo{position:absolute;inset:0;min-height:0}
+  .v3 .photo::before{background:linear-gradient(90deg,rgba(45,83,57,.96) 0%,rgba(45,83,57,.88) 55%,rgba(45,83,57,.55) 100%)}
+  .v3 .body{position:relative;z-index:2;padding:28px 24px}
+  .v3 h1{font-size:1.45rem;max-width:16ch}
+}
+</style>
+</head>
+<body>
+<div class="lab">
+
+  <p class="lab-label"><strong>V1 — Editorial</strong> serif + itálico dourado, coluna única, CTA sob o texto</p>
+  <section class="v1">
+    <h1>Móveis sob medida, <em>feitos para a sua casa.</em></h1>
+    <p>Do projeto à entrega, com a sua medida. Sem adaptar o seu espaço a um móvel pronto.</p>
+    <div class="actions">
+      <button class="cta">Ver a coleção <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+      <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Medidas e projeto inclusos</span>
+    </div>
+  </section>
+
+  <p class="lab-label"><strong>V2 — Prova em cartão claro</strong> filete musgo, avaliação dourada, ação em coluna própria</p>
+  <section class="v2">
+    <div class="body">
+      <h1>Sua casa, com a sua medida.</h1>
+      <div class="proof"><span class="stars">★★★★★</span><strong>4,9</strong><span>· 87 ambientes entregues · medidas e projeto inclusos</span></div>
+    </div>
+    <div class="side">
+      <button class="cta">Ver a coleção <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+      <span class="note">Sem mensalidade. Orçamento em 48h.</span>
+    </div>
+  </section>
+
+  <p class="lab-label"><strong>V3 — Split com foto</strong> texto musgo à esquerda, ambiente real à direita, fusão por gradiente</p>
+  <section class="v3">
+    <div class="body">
+      <h1>Móveis sob medida para a sua casa</h1>
+      <p>Do projeto à entrega, com a sua medida.</p>
+      <div class="actions">
+        <button class="cta">Ver a coleção <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+        <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Medidas e projeto inclusos</span>
+      </div>
+    </div>
+    <div class="photo"><img src="./assets/demo-cozinha-1280.webp" alt="Cozinha planejada com móveis sob medida em verde e madeira" width="1280" height="853" loading="lazy" decoding="async"></div>
+  </section>
+
+</div>
+</body>
+</html>
