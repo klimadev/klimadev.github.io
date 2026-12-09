@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#16211F">
+<title>Dor que trava? Ortopedia do esporte e do dia a dia — Serena</title>
+<meta name="description" content="Joelho, ombro, lombar ou pescoço: toque no ponto da dor, entenda causas prováveis, sinais de alerta e o primeiro passo de tratamento.">
+<style>
+:root{--bg:#16211F;--panel:#1E2D2A;--ink:#F2F5F0;--mut:#A9BDB4;--lime:#C8E64D;--amber:#FFB84D;--line:rgba(242,245,240,.16);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px 42px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:19px}.brand span{color:var(--lime)}
+.fmt{font-size:11px;font-weight:900;letter-spacing:.08em;border:1px solid var(--line);color:var(--mut);padding:7px 11px;border-radius:999px}
+.hero{padding:28px 0 8px;display:grid;gap:18px}
+.hero h1{font:400 clamp(34px,9vw,62px)/1.05 var(--serif);text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--lime)}
+.hero p{color:var(--mut);max-width:48ch}
+.stage{display:grid;gap:16px;margin-top:18px}
+.body{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;min-height:440px;overflow:hidden}
+.body img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;opacity:.55}
+.body .fig{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 17px var(--serif);color:var(--mut);text-align:center;padding:24px}
+.dot{position:absolute;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(200,230,77,.25);cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;backdrop-filter:blur(2px)}
+.dot:active{transform:scale(.94)}
+.dot[aria-pressed="true"]{background:var(--lime);color:#16211F;border-color:var(--lime)}
+.d-joelho{left:50%;top:62%;transform:translate(-50%,-50%)}
+.d-ombro{left:12%;top:16%}
+.d-lombar{right:10%;top:32%}
+.d-pescoco{left:34%;top:16%}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}
+.info .where{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.info h2{font:400 clamp(24px,6vw,34px)/1.15 var(--serif);margin:8px 0 10px}
+.info p{color:var(--mut)}
+.info .causes{margin:14px 0 0 18px;color:var(--mut)}
+.info .causes li{margin-bottom:5px}
+.red{background:rgba(255,184,77,.12);border:1px solid rgba(255,184,77,.4);border-radius:14px;padding:13px 15px;margin-top:16px;font-size:14px;color:#FFE1B0}
+.cta{display:inline-flex;margin-top:18px;background:var(--lime);color:#16211F;text-decoration:none;font-weight:900;font-size:16px;padding:15px 24px;border-radius:999px}
+.cta:active{transform:scale(.97)}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin-top:10px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;min-height:440px;background:var(--panel);border:1px solid var(--line);border-radius:24px}
+.zone{border:2px dashed var(--line);border-radius:18px;background:transparent;color:var(--ink);padding:20px 14px;min-height:96px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left}
+.zone .zt{font:italic 400 21px var(--serif);color:var(--mut)}
+.zone .zd{font-size:13px;color:var(--mut);line-height:1.4}
+.zone:active{transform:scale(.98)}
+.zone[aria-pressed="true"]{border-style:solid;border-color:var(--lime);background:rgba(200,230,77,.12)}
+.zone[aria-pressed="true"] .zt{color:var(--lime)}
+@media(min-width:820px){.stage{grid-template-columns:1fr 1.1fr}.info{align-self:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">SERENA<span>.</span></div><span class="fmt">CONCEITO · DOR QUE TRAVA</span></header>
+<section class="hero">
+<h1>A dor não é “da idade”. <em>É um endereço.</em></h1>
+<p>Toque no ponto que dói. A gente explica o que costuma estar por trás, quando é sinal de alerta e qual é o primeiro passo — antes de qualquer exame caro.</p>
+</section>
+
+<div class="stage">
+<div>
+<div class="zones" role="group" aria-label="Escolha a região da dor">
+<button type="button" class="zone" data-k="pescoco" aria-pressed="false"><span class="zt">Pescoço e ombros</span><span class="zd">tela, tensão, irradiação para o braço</span></button>
+<button type="button" class="zone" data-k="lombar" aria-pressed="false"><span class="zt">Lombar</span><span class="zd">trava ao acordar, piora sentado</span></button>
+<button type="button" class="zone" data-k="joelho" aria-pressed="false"><span class="zt">Joelho</span><span class="zd">escada, agachamento, inchaço</span></button>
+<button type="button" class="zone" data-k="ombro" aria-pressed="false"><span class="zt">Ombro</span><span class="zd">não levanta sem dor</span></button>
+</div>
+</div>
+<p class="hint">Toque na região — a ficha da dor abre ao lado</p>
+
+<article class="info" aria-live="polite">
+<p class="where" id="iWhere">Selecione um ponto</p>
+<h2 id="iTitle">Onde está a dor hoje?</h2>
+<p id="iText">Cada ponto tem causas prováveis diferentes — por isso “tomar o mesmo anti-inflamatório de sempre” costuma resolver por 2 dias e voltar em 2 semanas.</p>
+<ul class="causes" id="iList"></ul>
+<div class="red" id="iRed" hidden></div>
+<a class="cta" id="iCta" href="https://wa.me/555199309404?text=Ol%C3%A1!%20Estou%20com%20dor%20musculoesquel%C3%A9tica%20e%20quero%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Avaliar minha dor</a>
+</article>
+</div>
+
+<footer><span>Dor que Trava · Demonstração — conceito ortopedia</span><span>Info geral, não substitui consulta</span></footer>
+</div>
+<script>
+const D={
+pescoco:{w:'Pescoço e ombros',t:'Torcicolo que não solta',x:'Dor que irradia para o trapézio, cabeça pesada no fim do dia e dificuldade de olhar para o lado.',l:['Postura de tela (“tech neck”) e tensão muscular sustentada','Hérnia/cervicalgia quando irradia para o braço','Enxaqueca de origem cervical'],r:'Procure atendimento no mesmo dia se houver formigamento progressivo no braço, perda de força ou trauma recente.'},
+ombro:{w:'Ombro',t:'Travou ao levantar o braço',x:'Dor para pentear o cabelo, alcançar a prateleira ou dormir sobre o lado — clássico de tendão inflamado.',l:['Tendinite do manguito rotador (uso repetitivo)','Bursite e síndrome do impacto','Cápsula adesiva (“ombro congelado”)'],r:'Não force “alongar até passar”: impacto repetido inflama mais. Avaliação define se é exercício, infiltração ou cirurgia.'},
+lombar:{w:'Lombar',t:'A lombar que trava ao acordar',x:'Dor baixa que piora sentado, ao levantar peso ou ao ficar em pé por horas. Na maioria dos casos, é muscular/postural.',l:['Contratura e fraqueza de core/glúteo','Hérnia de disco quando irradia para a perna','Artrose facetária em quem tem mais de 50 anos'],r:'Sinal de alerta: perda de força na perna, alteração urinária ou dor após trauma. Nesses casos, urgência — não alongamento.'},
+joelho:{w:'Joelho',t:'Joelho que estala, incha ou “falha”',x:'Dor na frente (escada), atrás (agachamento) ou inchaço depois do treino contam histórias diferentes.',l:['Condromalácia (dor anterior, escada/julho)','Lesão de menisco (torção + travamento)','Artrose (dor com carga, rigidez matinal)'],r:'Travamento verdadeiro (joelho não estica) ou falseio repetido pedem avaliação rápida — pode ser menisco.'}};
+const w=document.getElementById('iWhere'),t=document.getElementById('iTitle'),x=document.getElementById('iText'),l=document.getElementById('iList'),r=document.getElementById('iRed'),cta=document.getElementById('iCta');
+document.querySelectorAll('.zone').forEach(btn=>btn.addEventListener('click',function(){
+ document.querySelectorAll('.zone').forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
+ const d=D[btn.dataset.k];
+ w.textContent=d.w; t.textContent=d.t; x.textContent=d.x;
+ l.innerHTML=d.l.map(i=>'<li>'+i+'</li>').join('');
+ r.hidden=false; r.innerHTML='<b>Sinal de alerta:</b> '+d.r;
+ cta.href='https://wa.me/555199309404?text='+encodeURIComponent('Olá! Estou com dor em '+d.w.toLowerCase()+' ('+d.t+') e quero uma avaliação na Serena.');
+}));
+</script>
+</body></html>
