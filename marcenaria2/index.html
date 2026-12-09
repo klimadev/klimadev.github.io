@@ -43,16 +43,16 @@
   --bg:#F7F5F0; --surface:#FFFFFF; --surface-2:#F1EEE3;
   --ink:#1A1D1A; --muted:#5E615C; --faint:#8A8D85;
   --green:#2D5339; --green-d:#23422E; --green-soft:rgba(45,83,57,.09);
-  --gold:#E5A93C; --red:#C0392B; --wa:#22C55E; --wa-ink:#052E16;
+  --gold:#E5A93C; --red:#C0392B; --wa:#128C4B; --wa-ink:#FFFFFF;
   --line:#EAE7DF; --line-2:#DDD8C8;
   --r-s:12px; --r-m:16px; --r-l:20px; --r-xl:28px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
   --fs-caption:12px; --fs-sm:13px; --fs-body:15px; --fs-title:17px; --fs-h2:20px; --fs-price:24px;
-  --nav-h:64px; --demo-h:52px;
+  --nav-h:64px; --demo-h:44px;
   --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1); --ease-spring:cubic-bezier(.22,1.35,.36,1);
-  --shadow-1:0 1px 2px rgba(26,29,26,.05),0 4px 16px rgba(26,29,26,.06);
-  --shadow-2:0 8px 28px rgba(26,29,26,.12);
-  --shadow-3:0 20px 56px rgba(26,29,26,.2);
+  --shadow-1:0 1px 2px rgba(90,75,50,.06),0 4px 16px rgba(90,75,50,.08);
+  --shadow-2:0 8px 28px rgba(90,75,50,.14);
+  --shadow-3:0 20px 56px rgba(90,75,50,.20);
   --z-nav:40; --z-header:30; --z-sheet:60; --z-scrim:55;
   /* aliases legados (usados pelo JS/classes existentes) */
   --card:#fff; --green-d:#23422E; --line:#EAE7DF; --r:20px;
@@ -76,9 +76,10 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .demo-bar{position:sticky;top:0;z-index:var(--z-nav);background:var(--ink);color:#fff;animation:demoIn 400ms var(--ease-out)}
 @keyframes demoIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
 .demo-in{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--demo-h);padding:var(--sp-2) var(--sp-4);max-width:430px;margin-inline:auto}
-.demo-in p{flex:1;font-size:var(--fs-sm);line-height:1.35}
-.demo-in strong{color:#9BC49F}
-.demo-cta{flex:0 0 auto;background:var(--wa);color:var(--wa-ink);font-weight:700;font-size:var(--fs-sm);border-radius:9999px;padding:9px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.demo-in p{flex:1;font-size:var(--fs-sm);line-height:1.35;color:rgba(255,255,255,.92)}
+.demo-in strong{color:#B9D9BF}
+.demo-cta{flex:0 0 auto;background:var(--wa);color:#fff;font-weight:700;font-size:var(--fs-sm);border-radius:9999px;padding:8px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer}
+.demo-cta svg{flex:0 0 auto}
 /* --- header: navegação. Busca é o elemento dominante --- */
 .app-header{position:sticky;top:var(--demo-h);z-index:var(--z-header);background:rgba(247,245,240,.86);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);padding-top:var(--sp-2);border-bottom:1px solid rgba(234,231,223,.65);animation:headerIn 400ms var(--ease-out);transition:transform 320ms var(--ease-drawer),opacity 240ms var(--ease-out)}
 @keyframes headerIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
@@ -118,14 +119,14 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
 
 /* --- hero: desejo. 1 slide visível (track clipado), copy ancorada --- */
-.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:var(--sp-1);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out);cursor:grab}
+.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--green);aspect-ratio:4/3.1;margin-top:var(--sp-2);box-shadow:var(--shadow-3);animation:heroIn 600ms var(--ease-out);cursor:grab}
 .hero:active{cursor:grabbing}
 @keyframes heroIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
 .hero-track{display:flex;height:100%;transition:transform 560ms var(--ease-drawer);will-change:transform}
 .hero.is-dragging .hero-track{transition:none}
 .hero-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
 .hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 600ms var(--ease-out)}
-.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--sp-5);background:linear-gradient(180deg,rgba(26,29,26,0) 38%,rgba(26,29,26,.52))}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--sp-5);background:linear-gradient(180deg,rgba(26,29,26,.18) 0%,rgba(26,29,26,0) 38%,rgba(26,29,26,.62) 100%)}
 .hero-copy h1{color:#fff;font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;max-width:250px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero-copy p{color:rgba(255,255,255,.92);font-size:.88rem;margin-top:6px}
 .hero .hero-copy{pointer-events:none}
@@ -141,8 +142,8 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* --- catálogo: produto > preço > prova > ação. Ritmo único --- */
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:var(--sp-5) 0 var(--sp-3)}
 .section-head h2{font-size:var(--fs-h2);letter-spacing:-.02em}
-.see-all{background:none;border:0;color:var(--ink);font-weight:600;font-size:.85rem;cursor:pointer;display:inline-flex;gap:var(--sp-1);align-items:center;min-height:40px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-3)}
+.see-all{background:none;border:0;color:var(--green);font-weight:700;font-size:.85rem;cursor:pointer;display:inline-flex;gap:var(--sp-1);align-items:center;min-height:44px;padding-inline:var(--sp-2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-4)}
 .card{background:transparent;will-change:transform,opacity}
 .card:not(.is-revealed){opacity:0}
 .card.is-revealed{animation:cardIn 520ms var(--ease-out) forwards}
@@ -161,7 +162,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .fav-btn[aria-pressed="true"] svg path{fill:currentColor}
 .fav-pop{animation:favPop 340ms var(--ease-out)}
 @keyframes favPop{0%{transform:scale(1)}35%{transform:scale(1.28)}65%{transform:scale(.92)}100%{transform:scale(1)}}
-.card-body{padding:var(--sp-3) 2px 0}
+.card-body{padding:var(--sp-2) 0 0}
 .card-body h3{font-size:.92rem;font-weight:700;letter-spacing:-.01em;cursor:pointer;line-height:1.3}
 .card-row{display:flex;align-items:center;justify-content:space-between;margin-top:var(--sp-1)}
 .price{font-weight:800;font-size:var(--fs-body);font-variant-numeric:tabular-nums}
@@ -174,9 +175,16 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .add-btn:active{background:var(--green-d)}
 @media (hover:hover) and (pointer:fine){.add-btn:hover{background:#3A6B48;box-shadow:var(--shadow-2)}}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:var(--sp-6) var(--sp-3);font-size:.9rem}
+.empty button{display:inline-flex;align-items:center;margin-top:var(--sp-3);background:var(--green);color:#fff;border:0;border-radius:9999px;padding:10px var(--sp-4);font-weight:700;cursor:pointer;min-height:44px}
+/* ordenação rápida visível: reconhecimento, não recordação */
+.sort-bar{display:flex;gap:var(--sp-2);overflow-x:auto;padding:0 0 var(--sp-3);scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center}
+.sort-bar::-webkit-scrollbar{display:none}
+.sort-bar .sort-label{flex:0 0 auto;font-size:var(--fs-caption);color:var(--faint);font-weight:600;padding-right:2px}
+.sort-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9999px;padding:8px var(--sp-3);font-size:var(--fs-sm);font-weight:600;cursor:pointer;min-height:40px;white-space:nowrap;transition:background 160ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out)}
+.sort-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 /* press: feedback tátil consistente em todo controle */
-.icon-btn,.pill,.filter-btn,.add-btn,.fav-btn,.nav-item,.see-all,.cart-go,.hero-btn,.sheet .keep,.sheet-close,.opt,.dots button{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
-.icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.cart-go:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:scale(0.96)}
+.icon-btn,.pill,.filter-btn,.add-btn,.fav-btn,.nav-item,.see-all,.hero-btn,.sheet .keep,.sheet-close,.opt,.dots button{cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out)}
+.icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:scale(0.96)}
 h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .note,.prop span{text-wrap:pretty}
 
@@ -187,15 +195,6 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .prop strong{display:block;font-size:.78rem;margin-top:6px;line-height:1.25}
 .prop span{font-size:var(--fs-caption);color:var(--muted)}
 .note{font-size:.78rem;color:var(--muted);text-align:center;padding:var(--sp-2) var(--sp-5) var(--sp-1)}
-/* --- cart-bar: retorno do estado. Nunca compete com a sheet --- */
-.cart-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);width:min(398px,calc(100% - 32px));z-index:35;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow-2);display:flex;align-items:center;gap:var(--sp-3);padding:10px var(--sp-3);animation:cartIn 300ms var(--ease-out)}
-@keyframes cartIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-.cart-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E4DFD2;flex:0 0 auto}
-.cart-bar .info{flex:1;min-width:0;line-height:1.25}
-.cart-bar .info span{display:block;font-size:.75rem;color:var(--muted)}
-.cart-bar .info strong{font-size:.95rem;font-variant-numeric:tabular-nums}
-.cart-go{background:var(--green);color:#fff;border:0;border-radius:9999px;padding:12px 18px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:46px;flex:0 0 auto}
-@media (hover:hover) and (pointer:fine){.cart-go:hover{opacity:.9}}
 /* --- bottom-nav: navegação primária mobile --- */
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-nav);background:rgba(255,255,255,.92);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:navIn 500ms var(--ease-out)}
 @keyframes navIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
@@ -206,6 +205,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .nav-item[aria-current="page"]{color:var(--green)}
 .nav-item[aria-current="page"]::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--green)}
 .nav-item .dot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--green)}
+.nav-badge{position:absolute;top:6px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
 /* --- toast + fly-to-cart --- */
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);z-index:var(--z-sheet);background:var(--ink);color:#fff;font-size:.88rem;font-weight:600;border-radius:9999px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow-3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -215,22 +215,6 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 /* --- scrim: escurece sem blur (perf) atrás de qualquer gaveta --- */
 .scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:rgba(26,29,26,.48);opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-out)}
 .scrim.show{opacity:1;pointer-events:auto}
-/* --- gaveta lateral (menu mobile): entra da esquerda --- */
-.side-drawer{position:fixed;top:0;left:0;bottom:0;z-index:var(--z-sheet);width:min(84vw,340px);background:var(--surface);box-shadow:var(--shadow-3);transform:translateX(-102%);transition:transform 380ms var(--ease-drawer);display:flex;flex-direction:column;will-change:transform}
-.side-drawer.open{transform:translateX(0)}
-.side-drawer .edge-handle{position:absolute;top:0;right:0;bottom:0;width:28px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
-.side-drawer .edge-handle::before{content:'';width:5px;height:64px;border-radius:99px;background:#9A9482;box-shadow:inset 0 1px 2px rgba(26,29,26,.18);transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
-.side-drawer .edge-handle:active::before{background:#6F6957;transform:scaleY(1.15)}
-.side-drawer .drawer-head{padding:calc(18px + env(safe-area-inset-top,0px)) 18px var(--sp-3);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);border-bottom:1px solid var(--line)}
-.side-drawer .drawer-brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
-.side-drawer .drawer-brand small{display:block;font-weight:600;font-size:var(--fs-caption);color:var(--faint);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
-.side-drawer nav{padding:var(--sp-3);display:grid;gap:2px;overflow-y:auto;overscroll-behavior:contain}
-.side-drawer nav button{display:flex;align-items:center;gap:var(--sp-3);text-align:left;background:none;border:0;padding:13px var(--sp-3);font-weight:600;font-size:.95rem;cursor:pointer;border-radius:14px;min-height:50px;color:var(--ink);transition:background 150ms var(--ease-out)}
-.side-drawer nav button svg{width:20px;height:20px;color:var(--green);flex:0 0 auto}
-.side-drawer nav button:active{background:var(--bg)}
-.side-drawer nav button[aria-current="true"]{background:var(--green-soft);color:var(--green-d)}
-.side-drawer .drawer-foot{margin-top:auto;padding:var(--sp-4) 18px calc(var(--sp-4) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.45}
-.side-drawer .drawer-foot strong{color:var(--ink)}
 /* --- sheet: decisão. Mobile bottom-sheet / desktop drawer direito.
        Sem scale, sem modal central: sempre ancorada numa borda. --- */
 .sheet-backdrop{position:fixed;inset:0;z-index:var(--z-sheet);background:transparent;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-out)}
@@ -243,19 +227,16 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .sheet[data-state="peek"] .sheet-body{overflow:hidden}
 .sheet[data-state="peek"] .qv-detail{display:none}
 .sheet[data-state="peek"] .qv-media{aspect-ratio:16/9;margin-top:10px}
-.sheet[data-state="peek"] .qv-hint{display:flex}
 }
 .qv-detail{margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
 .qv-detail h3{font-size:.95rem;letter-spacing:-.01em}
 .qv-detail p{color:var(--muted);font-size:.88rem;margin-top:6px}
-.qv-hint{display:none;align-items:center;gap:8px;margin-top:var(--sp-3);color:var(--muted);font-size:.8rem;font-weight:600}
-.qv-hint svg{width:16px;height:16px;flex:0 0 auto}
 .sheet .grab{flex:0 0 auto;width:100%;height:44px;margin:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;position:relative;background:none;border:0}
 .sheet .grab-pill{display:block;width:56px;height:7px;border-radius:99px;background:#8A8471;box-shadow:inset 0 1px 2px rgba(26,29,26,.22),0 1px 0 rgba(255,255,255,.8);transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
 .sheet .grab:active .grab-pill{background:#5F5947;transform:scaleX(1.18)}
 .sheet-body{display:flex;flex:1 1 auto;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px var(--sp-5) var(--sp-5);min-height:0}
 .sheet[data-state="peek"] .sheet-sticky{margin-top:auto}
-.sheet-sticky{position:sticky;bottom:0;margin:0 calc(var(--sp-5) * -1);padding:var(--sp-4) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:grid;gap:var(--sp-2)}
+.sheet-sticky{position:sticky;bottom:0;margin:0 calc(var(--sp-5) * -1);padding:var(--sp-4) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));background:var(--surface);box-shadow:0 -10px 28px rgba(90,75,50,.10);display:grid;gap:var(--sp-2)}
 .sheet h2{font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
 .sheet p{color:var(--muted);font-size:.92rem;margin-top:10px}
 .sheet .kicker{font-size:var(--fs-caption);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:var(--sp-1)}
@@ -265,14 +246,24 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .sheet .cta-wa:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.sheet .cta-wa:hover{opacity:.92}}
 .sheet .keep{width:100%;background:none;border:0;color:var(--muted);font-weight:600;min-height:46px;cursor:pointer;font-size:.9rem}
-.sheet-close{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface-2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.sheet-close{position:absolute;top:var(--sp-2);right:var(--sp-3);width:44px;height:44px;border-radius:50%;border:0;background:var(--surface-2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 .sheet-close svg{width:18px;height:18px}
 /* quick-view: mídia > prova > preço > ação */
 .qv-media{position:relative;border-radius:var(--r-l);overflow:hidden;background:#E4DFD2;aspect-ratio:4/3;margin-top:14px}
 .qv-media img{width:100%;height:100%;object-fit:cover}
 .qv-meta{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);flex-wrap:wrap}
 .qv-rate{color:var(--muted);font-size:.82rem;display:flex;align-items:center;gap:var(--sp-1)}
-.sheet .qv-price{font-size:var(--fs-price);font-weight:800;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.qv-rate b{color:var(--ink);font-size:1rem;font-weight:800;letter-spacing:-.01em}
+.qv-rate .star{color:var(--gold);font-size:.95rem}
+.qv-chips{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-2)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);color:var(--ink);font-size:var(--fs-caption);font-weight:600;border-radius:9999px;padding:7px var(--sp-3);line-height:1.2;border:1px solid var(--line)}
+.chip svg{width:14px;height:14px;color:var(--green);flex:0 0 auto}
+.chip-spec{font-weight:700;color:var(--muted)}
+.sheet .qv-price{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:var(--sp-4);font-variant-numeric:tabular-nums}
+.qv-desc{color:var(--muted);font-size:.9rem;margin-top:var(--sp-3);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qv-specs{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-3);font-size:var(--fs-caption);color:var(--muted);font-weight:600}
+.qv-specs span{display:inline-flex;align-items:center;gap:6px}
+.qv-specs span:not(:last-child)::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--line-2);margin-left:var(--sp-2)}
 .qv-actions{display:grid;grid-template-columns:1fr 52px;gap:var(--sp-3)}
 .qv-fav{width:52px;min-height:56px;border-radius:9999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);transition:color 180ms var(--ease-out),border-color 180ms var(--ease-out),background 180ms var(--ease-out)}
 .qv-fav svg{width:22px;height:22px}
@@ -285,7 +276,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .cart-item h4{font-size:.92rem;letter-spacing:-.01em}
 .cart-item .ci-price{color:var(--muted);font-size:.82rem;margin-top:2px;font-variant-numeric:tabular-nums}
 .qty{display:inline-flex;align-items:center;gap:2px;background:var(--surface-2);border-radius:9999px;padding:3px;margin-top:var(--sp-2)}
-.qty button{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-1);color:var(--ink);transition:transform 140ms var(--ease-out)}
+.qty button{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-1);color:var(--ink);transition:transform 140ms var(--ease-out)}
 .qty button:active{transform:scale(.92)}
 .qty button svg{width:15px;height:15px}
 .qty output{min-width:28px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
@@ -294,7 +285,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 .ci-remove{background:none;border:0;color:#B3261E;font-weight:600;font-size:.8rem;cursor:pointer;padding:6px 2px;min-height:36px}
 .cart-empty{text-align:center;padding:var(--sp-6) var(--sp-3) var(--sp-2);color:var(--muted)}
 .cart-empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
-.cart-total-row{display:flex;justify-content:space-between;align-items:baseline;padding:var(--sp-4) 2px 0;margin-top:6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cart-total-row{display:flex;justify-content:space-between;align-items:baseline;padding:var(--sp-4) 0 0;margin-top:var(--sp-2);border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .cart-total-row strong{font-size:1.25rem}
 /* filtros: opção = linha inteira clicável, estado por check */
 .opt-label{font-size:var(--fs-caption);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:var(--sp-5)}
@@ -319,7 +310,6 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .toast{bottom:24px}
   .wrap{max-width:var(--container-tablet);padding-inline:var(--sp-5)}
   .demo-in{max-width:var(--container-tablet);padding:10px var(--sp-5)}
-  #menuBtn{display:none}
   .head-row{flex-wrap:nowrap;justify-content:flex-start}
   .head-center{flex:1;order:2;display:flex;align-items:center;justify-content:center;max-width:none;min-width:0}
   .head-center .search-row{flex:1;max-width:720px;min-width:0;margin:0 20px}
@@ -332,16 +322,14 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .hero{aspect-ratio:auto;min-height:420px;border-radius:32px}
   .hero-track{height:100%}
   .hero-slide img{position:absolute;inset:0}
-  .hero .hero-copy{padding:38px 34px;pointer-events:auto;justify-content:flex-end;background:linear-gradient(90deg,rgba(26,29,26,.55) 0%,rgba(26,29,26,.25) 48%,rgba(26,29,26,0) 75%)}
+  .hero .hero-copy{padding:var(--sp-6) var(--sp-5);pointer-events:auto;justify-content:flex-end;background:linear-gradient(90deg,rgba(26,29,26,.58) 0%,rgba(26,29,26,.28) 48%,rgba(26,29,26,0) 78%)}
   .hero-copy h1{max-width:460px;font-size:2.15rem}
   .hero-btn{margin-top:18px}
   .hero .hero-copy .hero-btn{pointer-events:auto}
-  .cart-bar{bottom:24px;width:min(600px,calc(100% - 48px))}
   .sheet-backdrop{align-items:stretch;justify-content:flex-end;padding:0}
   .sheet{width:min(460px,88vw);max-width:460px;height:100dvh;max-height:none;border-radius:0;transform:translateX(102%);box-shadow:-16px 0 48px rgba(26,29,26,.2)}
   .sheet-backdrop.open .sheet{transform:translateX(0);opacity:1}
   .sheet .grab{display:none}
-  .side-drawer{display:none}
   .sheet-body{padding:10px 28px calc(24px + env(safe-area-inset-bottom,0px))}
   .sheet-sticky{margin-inline:-28px;padding-inline:28px}
   .sheet-close{top:14px;right:16px}
@@ -350,12 +338,12 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 @media(min-width:1024px){
   .wrap{max-width:var(--container-desktop);padding-inline:var(--sp-6)}
   .demo-in{max-width:var(--container-desktop)}
-  .grid{grid-template-columns:repeat(4,1fr);gap:20px var(--sp-5)}
+  .grid{grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
 }
 /* --- movimento reduzido: intenção preservada, animação não --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.cart-go:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:none;opacity:0.75}
+  .icon-btn:active,.pill:active,.filter-btn:active,.add-btn:active,.fav-btn:active,.nav-item:active,.see-all:active,.hero-btn:active,.sheet .keep:active,a.demo-cta:active{transform:none;opacity:0.75}
   .sheet{transform:none}
   .sheet-backdrop.open .sheet{transform:none}
   .toast{transition:opacity 180ms var(--ease-out)}
@@ -366,7 +354,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   .card:not(.is-revealed){opacity:1}
   .card.is-revealed{animation:none}
   .fav-pop{animation:none}
-  .app-header,.demo-bar,.hero,.bottom-nav,.cart-bar{animation:none}
+  .app-header,.demo-bar,.hero,.bottom-nav{animation:none}
   .app-header{transition:opacity 180ms var(--ease-out)}
   .hero-track{transition:none}
   .fly-dot{display:none}
@@ -389,11 +377,7 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
 <div class="wrap">
   <header class="app-header" id="topo">
     <div class="head-row">
-      <div class="head-start">
-        <button class="icon-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sideDrawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+      <div class="head-start" aria-hidden="true" style="width:44px"></div>
       <div class="brand">
         <span class="logo">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D5339" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M5 18v2M19 18v2"/></svg>
@@ -440,27 +424,27 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
             <h1>Móveis sob medida para a sua casa</h1>
             <p>Design, conforto e durabilidade.</p>
             <button class="hero-btn" id="heroBtn">Ver Coleção
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>
         <div class="hero-slide" aria-hidden="true">
-          <img src="./assets/projeto-living-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <img src="./assets/prod-rack-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
           <div class="hero-copy">
             <h1>Salas pensadas para o seu dia a dia</h1>
             <p>Racks, poltronas e estantes sob medida.</p>
             <button class="hero-btn" data-hero-go="salas" tabindex="-1">Ver Salas
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>
         <div class="hero-slide" aria-hidden="true">
-          <img src="./assets/projeto-dormitorio-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
+          <img src="./assets/prod-quarto-640.webp" alt="" width="640" height="427" loading="lazy" decoding="async">
           <div class="hero-copy">
             <h1>Quartos e closets sob medida</h1>
             <p>Organização que libera espaço.</p>
             <button class="hero-btn" data-hero-go="quartos" tabindex="-1">Ver Quartos
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
             </button>
           </div>
         </div>
@@ -471,19 +455,15 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
     <section aria-labelledby="popularTitle">
       <div class="section-head">
         <h2 id="popularTitle">Seleções populares</h2>
-        <button class="see-all" id="seeAllBtn">Ver tudo
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M15 19l-6-6 6-6"/></svg>
-        </button>
+        <button class="see-all" id="seeAllBtn">Ver tudo</button>
+      </div>
+      <div class="sort-bar" id="sortBar" role="group" aria-label="Ordenar catálogo">
+        <span class="sort-label">Ordenar</span>
+        <button class="sort-chip" data-sort="featured" aria-pressed="true">Destaques</button>
+        <button class="sort-chip" data-sort="price-asc" aria-pressed="false">Menor preço</button>
+        <button class="sort-chip" data-sort="rating" aria-pressed="false">Melhor avaliação</button>
       </div>
       <div class="grid" id="productGrid">
-<article class="card is-revealed" data-card="1"><div class="card-media" data-open="1" role="button" tabindex="0" aria-label="Ver detalhes de Poltrona Luna"><img src="./assets/projeto-living-640.webp" alt="Poltrona verde em sala de estar" width="640" height="640" loading="lazy" decoding="async" style="object-position:center"><button class="fav-btn" data-fav="1" aria-pressed="false" aria-label="Favoritar Poltrona Luna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="1" tabindex="0" role="button" aria-label="Ver detalhes de Poltrona Luna">Poltrona Luna</h3><div class="card-row"><span class="price">R$ 890,00</span><button class="add-btn" data-add="1" aria-label="Adicionar Poltrona Luna ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.8 (142)</span></div></article>
-<article class="card is-revealed" data-card="2"><div class="card-media" data-open="2" role="button" tabindex="0" aria-label="Ver detalhes de Mesa de Centro Nova"><img src="./assets/projeto-cozinha-640.webp" alt="Mesa de madeira em ambiente de jantar" width="640" height="640" loading="lazy" decoding="async" style="object-position:center"><button class="fav-btn" data-fav="2" aria-pressed="false" aria-label="Favoritar Mesa de Centro Nova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="2" tabindex="0" role="button" aria-label="Ver detalhes de Mesa de Centro Nova">Mesa de Centro Nova</h3><div class="card-row"><span class="price">R$ 629,00</span><button class="add-btn" data-add="2" aria-label="Adicionar Mesa de Centro Nova ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.7 (96)</span></div></article>
-<article class="card is-revealed" data-card="3"><div class="card-media" data-open="3" role="button" tabindex="0" aria-label="Ver detalhes de Rack TV Aria"><img src="./assets/projeto-closet-640.webp" alt="Móvel planejado em madeira clara" width="640" height="640" loading="lazy" decoding="async" style="object-position:30% center"><button class="fav-btn" data-fav="3" aria-pressed="false" aria-label="Favoritar Rack TV Aria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="3" tabindex="0" role="button" aria-label="Ver detalhes de Rack TV Aria">Rack TV Aria</h3><div class="card-row"><span class="price">R$ 1.490,00</span><button class="add-btn" data-add="3" aria-label="Adicionar Rack TV Aria ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.6 (92)</span></div></article>
-<article class="card is-revealed" data-card="4"><div class="card-media" data-open="4" role="button" tabindex="0" aria-label="Ver detalhes de Guarda-roupa Prumo"><img src="./assets/projeto-dormitorio-640.webp" alt="Quarto com móveis planejados" width="640" height="640" loading="lazy" decoding="async" style="object-position:center"><button class="fav-btn" data-fav="4" aria-pressed="false" aria-label="Favoritar Guarda-roupa Prumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="4" tabindex="0" role="button" aria-label="Ver detalhes de Guarda-roupa Prumo">Guarda-roupa Prumo</h3><div class="card-row"><span class="price">R$ 2.490,00</span><button class="add-btn" data-add="4" aria-label="Adicionar Guarda-roupa Prumo ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.9 (118)</span></div></article>
-<article class="card is-revealed" data-card="5"><div class="card-media" data-open="5" role="button" tabindex="0" aria-label="Ver detalhes de Sofá Harper"><img src="./assets/projeto-living-640.webp" alt="Sofá em sala ampla" width="640" height="640" loading="lazy" decoding="async" style="object-position:15% center"><span class="tag-new">Novo</span><button class="fav-btn" data-fav="5" aria-pressed="false" aria-label="Favoritar Sofá Harper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="5" tabindex="0" role="button" aria-label="Ver detalhes de Sofá Harper">Sofá Harper</h3><div class="card-row"><span class="price">R$ 3.290,00</span><button class="add-btn" data-add="5" aria-label="Adicionar Sofá Harper ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.8 (215)</span></div></article>
-<article class="card is-revealed" data-card="6"><div class="card-media" data-open="6" role="button" tabindex="0" aria-label="Ver detalhes de Cozinha Planejada"><img src="./assets/projeto-cozinha-640.webp" alt="Cozinha planejada com armários" width="640" height="640" loading="lazy" decoding="async" style="object-position:70% center"><button class="fav-btn" data-fav="6" aria-pressed="false" aria-label="Favoritar Cozinha Planejada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="6" tabindex="0" role="button" aria-label="Ver detalhes de Cozinha Planejada">Cozinha Planejada</h3><div class="card-row"><span class="price">R$ 5.990,00</span><button class="add-btn" data-add="6" aria-label="Adicionar Cozinha Planejada ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.9 (167)</span></div></article>
-<article class="card is-revealed" data-card="7"><div class="card-media" data-open="7" role="button" tabindex="0" aria-label="Ver detalhes de Closet Sob Medida"><img src="./assets/projeto-closet-640.webp" alt="Closet organizado em madeira" width="640" height="640" loading="lazy" decoding="async" style="object-position:65% center"><button class="fav-btn" data-fav="7" aria-pressed="false" aria-label="Favoritar Closet Sob Medida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="7" tabindex="0" role="button" aria-label="Ver detalhes de Closet Sob Medida">Closet Sob Medida</h3><div class="card-row"><span class="price">R$ 3.990,00</span><button class="add-btn" data-add="7" aria-label="Adicionar Closet Sob Medida ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.7 (84)</span></div></article>
-<article class="card is-revealed" data-card="8"><div class="card-media" data-open="8" role="button" tabindex="0" aria-label="Ver detalhes de Mesa de Escritório Home"><img src="./assets/projeto-dormitorio-640.webp" alt="Mesa de trabalho em ambiente claro" width="640" height="640" loading="lazy" decoding="async" style="object-position:20% center"><button class="fav-btn" data-fav="8" aria-pressed="false" aria-label="Favoritar Mesa de Escritório Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg></button></div><div class="card-body"><h3 data-open="8" tabindex="0" role="button" aria-label="Ver detalhes de Mesa de Escritório Home">Mesa de Escritório Home</h3><div class="card-row"><span class="price">R$ 1.190,00</span><button class="add-btn" data-add="8" aria-label="Adicionar Mesa de Escritório Home ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg></button></div><span class="rate"><span class="star" aria-hidden="true">★</span> 4.6 (73)</span></div></article>
 </div>
     </section>
 
@@ -505,32 +485,8 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
   </main>
 </div>
 
-<div class="cart-bar" id="cartBar" hidden>
-  <img class="cart-thumb" src="./assets/projeto-living-640.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
-  <div class="info"><span id="cartBarLabel">1 item no carrinho</span><strong id="cartBarTotal">R$ 0,00</strong></div>
-  <button class="cart-go" id="cartGoBtn">Ver carrinho →</button>
-</div>
-
 <div class="scrim" id="scrim"></div>
 
-<aside class="side-drawer" id="sideDrawer" aria-label="Menu" aria-hidden="true">
-  <div class="drawer-head">
-    <div class="drawer-brand">Oakory<small>Home &amp; Living</small></div>
-    <button class="icon-btn" id="sideDrawerClose" aria-label="Fechar menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <nav aria-label="Categorias do menu">
-    <button data-nav-filter="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Todos os móveis</button>
-    <button data-nav-filter="salas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg>Salas</button>
-    <button data-nav-filter="quartos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>Quartos</button>
-    <button data-nav-filter="jantar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/></svg>Jantar</button>
-    <button data-nav-filter="escritorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg>Escritório</button>
-    <button data-nav-filter="__fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>Favoritos</button>
-  </nav>
-  <div class="drawer-foot"><strong>Modelo demonstrativo Klimadev</strong><br>Catálogo pronto em até 48h por R$ 360,20 à vista.</div>
-  <div class="edge-handle" id="sideHandle" aria-hidden="true"></div>
-</aside>
 
 <nav class="bottom-nav" aria-label="Navegação do modelo">
   <div class="row">
@@ -543,11 +499,11 @@ h1,.section-head h2,.card-body h3,.sheet h2{text-wrap:balance}
     <button class="nav-item" data-nav="favoritos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg><span>Favoritos</span><span class="dot" id="favDot" hidden></span>
     </button>
-    <button class="nav-item" data-nav="pedidos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12zM6 8 5 4H3"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Pedidos</span>
+    <button class="nav-item" data-nav="sacola">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12zM6 8 5 4H3"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Sacola</span><span class="nav-badge" id="navCartBadge" hidden>0</span>
     </button>
-    <button class="nav-item" data-nav="perfil">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/></svg><span>Perfil</span>
+    <button class="nav-item" data-nav="sobre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Sobre</span>
     </button>
   </div>
 </nav>
@@ -621,14 +577,14 @@ const track = (event, params) => window.fbq("trackCustom", event, { placement: "
 /* Catálogo mock */
 const fmt = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const PRODUCTS = [
-  { id: 1, name: "Poltrona Luna", price: 890, rate: "4.8", reviews: 142, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Poltrona verde em sala de estar", pos: "center", desc: "Poltrona de leitura com estrutura em madeira maciça e estofado em linho. Medida sob encomenda, acabamento à escolha." },
-  { id: 2, name: "Mesa de Centro Nova", price: 629, rate: "4.7", reviews: 96, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Mesa de madeira em ambiente de jantar", pos: "center", desc: "Mesa de centro em madeira com verniz fosco. Tamanhos padrão ou sob medida para a sua sala." },
-  { id: 3, name: "Rack TV Aria", price: 1490, rate: "4.6", reviews: 92, cat: "salas", img: "./assets/projeto-closet-640.webp", alt: "Móvel planejado em madeira clara", pos: "30% center", desc: "Rack para TV de até 75 polegadas com gavetas e passagem oculta de cabos. Acabamento em freijó ou carvalho." },
-  { id: 4, name: "Guarda-roupa Prumo", price: 2490, rate: "4.9", reviews: 118, cat: "quartos", img: "./assets/projeto-dormitorio-640.webp", alt: "Quarto com móveis planejados", pos: "center", desc: "Guarda-roupa com portas de correr, cabideiro duplo e gavetas internas. Produzido nas medidas do seu quarto." },
-  { id: 5, name: "Sofá Harper", price: 3290, rate: "4.8", reviews: 215, cat: "salas", img: "./assets/projeto-living-640.webp", alt: "Sofá em sala ampla", pos: "15% center", desc: "Sofá de três lugares com espuma de alta densidade e tecido removível para limpeza. Várias cores disponíveis." },
-  { id: 6, name: "Cozinha Planejada", price: 5990, rate: "4.9", reviews: 167, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Cozinha planejada com armários", pos: "70% center", desc: "Cozinha completa com armários superiores e inferiores, bancada em pedra e ferragens com amortecimento." },
-  { id: 7, name: "Closet Sob Medida", price: 3990, rate: "4.7", reviews: 84, cat: "quartos", img: "./assets/projeto-closet-640.webp", alt: "Closet organizado em madeira", pos: "65% center", desc: "Closet aberto com prateleiras, nichos para sapatos e iluminação embutida. Projeto sob medida sem desperdício." },
-  { id: 8, name: "Mesa de Escritório Home", price: 1190, rate: "4.6", reviews: 73, cat: "escritorio", img: "./assets/projeto-dormitorio-640.webp", alt: "Mesa de trabalho em ambiente claro", pos: "20% center", desc: "Mesa de home office com passagem de cabos e gaveta para periféricos. Tamanho customizável." }
+  { id: 1, name: "Poltrona Luna", price: 890, rate: "4.8", reviews: 142, cat: "salas", img: "./assets/prod-poltrona-640.webp", alt: "Poltrona terracota em sala com plantas e luz natural", pos: "center 70%", badge: "Mais vendida", desc: "Poltrona de leitura com estrutura em madeira maciça e estofado em linho terracota. Medida sob encomenda, acabamento à escolha.", specs: ["Madeira maciça", "Linho terracota", "75×80 cm"] },
+  { id: 2, name: "Mesa de Centro Nova", price: 629, rate: "4.7", reviews: 96, cat: "salas", img: "./assets/prod-mesa-centro-640.webp", alt: "Mesa de centro redonda em madeira em sala clara", pos: "center", desc: "Mesa de centro em madeira com verniz fosco. Tamanhos padrão ou sob medida para a sua sala.", specs: ["Madeira maciça", "Verniz fosco", "Ø 90 cm"] },
+  { id: 3, name: "Rack TV Aria", price: 1490, rate: "4.6", reviews: 92, cat: "salas", img: "./assets/prod-rack-640.webp", alt: "Rack sob TV em sala clara com painel de madeira", pos: "center", desc: "Rack para TV de até 75 polegadas com gavetas e passagem oculta de cabos. Acabamento em freijó ou carvalho.", specs: ["Freijó / carvalho", "TV até 75\"", "Cabos ocultos"] },
+  { id: 4, name: "Guarda-roupa Prumo", price: 2490, rate: "4.9", reviews: 118, cat: "quartos", img: "./assets/prod-quarto-640.webp", alt: "Quarto com guarda-roupa planejado em madeira clara", pos: "center", badge: "Sob medida", desc: "Guarda-roupa com portas de correr, cabideiro duplo e gavetas internas. Produzido nas medidas do seu quarto.", specs: ["Portas de correr", "Gavetas internas", "Sob medida"] },
+  { id: 5, name: "Sofá Harper", price: 3290, rate: "4.8", reviews: 215, cat: "salas", img: "./assets/prod-sofa-640.webp", alt: "Sofá de couro caramelo em sala com planta e luz natural", pos: "center", badge: "Mais vendido", desc: "Sofá de três lugares com espuma de alta densidade e tecido removível para limpeza. Várias cores disponíveis.", specs: ["3 lugares", "Capa removível", "Espuma D33"] },
+  { id: 6, name: "Cozinha Planejada", price: 5990, rate: "4.9", reviews: 167, cat: "jantar", img: "./assets/projeto-cozinha-640.webp", alt: "Cozinha planejada com armários em madeira", pos: "center", desc: "Cozinha completa com armários superiores e inferiores, bancada em pedra e ferragens com amortecimento.", specs: ["Bancada em pedra", "Ferragem amortecida", "Projeto 3D"] },
+  { id: 7, name: "Closet Sob Medida", price: 3990, rate: "4.7", reviews: 84, cat: "quartos", img: "./assets/projeto-closet-640.webp", alt: "Closet organizado em madeira com prateleiras", pos: "center", desc: "Closet aberto com prateleiras, nichos para sapatos e iluminação embutida. Projeto sob medida sem desperdício.", specs: ["LED embutido", "Nicho p/ sapatos", "Sob medida"] },
+  { id: 8, name: "Mesa de Escritório Home", price: 1190, rate: "4.6", reviews: 73, cat: "escritorio", img: "./assets/prod-home-office-640.webp", alt: "Mesa de home office em madeira com monitor e cadeira", pos: "center", desc: "Mesa de home office com passagem de cabos e gaveta para periféricos. Tamanho customizável.", specs: ["Passagem de cabos", "Gaveta", "120×60 cm"] }
 ];
 const grid = document.getElementById("productGrid");
 const heartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>';
@@ -652,12 +608,18 @@ function observeReveals() {
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   cards.forEach((c) => revealObserver.observe(c));
 }
-function render(filterAnim) {
-  let list = PRODUCTS.filter((p) =>
+function filterList() {
+  return PRODUCTS.filter((p) =>
     (state.filter === "todos" || p.cat === state.filter) &&
     (!state.favOnly || state.favs.has(p.id)) &&
-    (!state.query || (p.name + " " + p.cat).toLowerCase().includes(state.query))
+    (!state.query || (p.name + " " + p.cat + " " + p.desc + " " + p.specs.join(" ")).toLowerCase().includes(state.query))
   );
+}
+function syncSortChips() {
+  document.querySelectorAll("#sortBar .sort-chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sort === state.sort));
+}
+function render(filterAnim) {
+  let list = filterList();
   if (state.sort === "price-asc") list = list.slice().sort((a, b) => a.price - b.price);
   else if (state.sort === "price-desc") list = list.slice().sort((a, b) => b.price - a.price);
   else if (state.sort === "rating") list = list.slice().sort((a, b) => parseFloat(b.rate) - parseFloat(a.rate));
@@ -666,8 +628,8 @@ function render(filterAnim) {
     return `
     <article class="card" data-card="${p.id}">
       <div class="card-media" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalhes de ${p.name}">
-        <img src="${p.img}" alt="${p.alt}" width="640" height="640" loading="lazy" decoding="async" style="object-position:${p.pos}">
-        ${p.id === 5 ? '<span class="tag-new">Novo</span>' : ""}
+        <img src="${p.img}" alt="${p.alt}" width="640" height="427" loading="lazy" decoding="async" style="object-position:${p.pos}">
+        ${p.badge ? '<span class="tag-new">' + p.badge + '</span>' : ""}
         <button class="fav-btn" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="Favoritar ${p.name}">${heartSVG}</button>
       </div>
       <div class="card-body">
@@ -679,7 +641,14 @@ function render(filterAnim) {
       </div>
     </article>`;
   }).join("")
-    : '<p class="empty">Nenhum item encontrado neste modelo.</p>';
+    : (state.favOnly && !state.favs.size
+      ? '<div class="empty">Nenhum favorito ainda.<br>Toque no coração de um móvel para salvá-lo.<br><button type="button" id="clearFavFilter">Ver todos os móveis</button></div>'
+      : '<div class="empty">Nenhum item encontrado.<br><button type="button" id="clearSearchEmpty">Limpar busca e filtros</button></div>');
+  const clr = document.getElementById("clearFavFilter");
+  if (clr) clr.addEventListener("click", () => { state.favOnly = false; favFilterBtn.setAttribute("aria-pressed", "false"); render(); });
+  const clr2 = document.getElementById("clearSearchEmpty");
+  if (clr2) clr2.addEventListener("click", () => { state.query = ""; state.filter = "todos"; state.favOnly = false; if (searchInput) { searchInput.value = ""; searchBox.classList.remove("has-value"); } favFilterBtn.setAttribute("aria-pressed", "false"); syncPills(); render(); });
+  syncSortChips();
   observeReveals();
 }
 
@@ -692,15 +661,12 @@ function showToast(msg) {
 }
 
 /* Carrinho (mock) */
-const badge = document.getElementById("cartBadge"), cartBar = document.getElementById("cartBar");
-const cartLabel = document.getElementById("cartBarLabel"), cartTotalEl = document.getElementById("cartBarTotal");
+const badge = document.getElementById("cartBadge"), navBadge = document.getElementById("navCartBadge");
 function syncCart() {
   const n = cartQty(), total = cartTotal();
   badge.hidden = n === 0; badge.textContent = n;
+  if (navBadge) { navBadge.hidden = n === 0; navBadge.textContent = n; }
   if (!badge.hidden) { badge.classList.remove("fav-pop"); void badge.offsetWidth; badge.classList.add("fav-pop"); }
-  cartBar.hidden = n === 0;
-  cartLabel.textContent = n === 1 ? "1 item no carrinho" : n + " itens no carrinho";
-  cartTotalEl.textContent = fmt(total);
   return { n, total };
 }
 function addToCart(id, srcEl) {
@@ -790,7 +756,7 @@ let sheetCloseTimer = null;
 let sheetOpenFrame = null;
 let currentProductId = null;
 function sheetIsOpen() { return !backdrop.hidden && backdrop.classList.contains("open"); }
-function backdropScrollLocked() { return sheetIsOpen() || sideDrawer.classList.contains("open"); }
+function backdropScrollLocked() { return sheetIsOpen(); }
 function sheetPeekable() { return sheetMode === "quickview" && window.innerWidth < 768 && !reducedMotion(); }
 function setSheetState(state) {
   if (!sheetPeekable()) { sheetEl.removeAttribute("data-state"); return; }
@@ -802,7 +768,6 @@ function openSheetGeneric(mode, source) {
   lastFocus = document.activeElement;
   clearTimeout(sheetCloseTimer);
   cancelAnimationFrame(sheetOpenFrame);
-  closeSideDrawer(true);
   backdrop.hidden = false;
   sheetEl.style.transform = "";
   setSheetState(mode === "quickview" ? "peek" : null);
@@ -854,19 +819,26 @@ function openQuickView(id, source) {
   sheetSticky.hidden = false;
   sheetCta.hidden = true;
   sheetCloseX.hidden = false;
+  const shieldSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>';
+  const rulerSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v6H3zM7 9v3M12 9v4M17 9v3"/></svg>';
   sheetDynamic.innerHTML =
-    '<div class="qv-media"><img src="' + p.img + '" alt="' + p.alt + '" width="640" height="640" decoding="async" style="object-position:' + p.pos + '"></div>' +
-    '<div class="qv-meta"><span class="qv-rate"><span class="star" aria-hidden="true">★</span> ' + p.rate + ' (' + p.reviews + ' avaliações)</span><span class="qv-rate">Sob medida · garantia de 30 dias</span></div>' +
+    '<div class="qv-media"><img src="' + p.img + '" alt="' + p.alt + '" width="640" height="427" decoding="async" style="object-position:' + p.pos + '"></div>' +
+    '<div class="qv-meta"><span class="qv-rate"><span class="star" aria-hidden="true">★</span> <b>' + p.rate + '</b> (' + p.reviews + ' avaliações)</span></div>' +
+    '<div class="qv-chips">' +
+      (p.badge ? '<span class="chip">' + p.badge + '</span>' : '') +
+      '<span class="chip">' + rulerSVG + 'Sob medida</span>' +
+      '<span class="chip">' + shieldSVG + 'Garantia 30 dias</span>' +
+    '</div>' +
     '<p class="qv-price">' + fmt(p.price) + '</p>' +
-    '<p class="qv-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>Arraste para cima para detalhes</p>' +
-    '<div class="qv-detail"><h3>Sobre este móvel</h3><p>' + p.desc + '</p><p>Sob medida, com acabamento à escolha e garantia de 30 dias.</p></div>';
+    '<p class="qv-desc">' + p.desc + '</p>' +
+    '<div class="qv-specs">' + p.specs.map((s) => '<span>' + s + '</span>').join('') + '</div>' +
+    '<div class="qv-detail"><h3>Sobre este móvel</h3><p>' + p.desc + '</p><p>Feito sob medida, com acabamento à escolha. Prazo e entrega combinados no orçamento.</p></div>';
   const sticky = sheetSticky;
   sticky.innerHTML =
     '<div class="qv-actions">' +
     '<button type="button" class="cta-wa" id="qvAdd" style="border:0;cursor:pointer">Adicionar ao carrinho</button>' +
     '<button type="button" class="qv-fav" id="qvFav" aria-pressed="' + state.favs.has(p.id) + '" aria-label="Favoritar ' + p.name + '">' + heartSVG + '</button>' +
-    '</div>' +
-    '<button class="keep" id="qvKeep" type="button">Continuar explorando</button>';
+    '</div>';
   document.getElementById("qvAdd").addEventListener("click", (e) => {
     addToCart(p.id, e.currentTarget);
     closeSheet();
@@ -874,7 +846,6 @@ function openQuickView(id, source) {
   document.getElementById("qvFav").addEventListener("click", (e) => {
     toggleFav(p.id, e.currentTarget, true);
   });
-  document.getElementById("qvKeep").addEventListener("click", closeSheet);
   openSheetGeneric("quickview", source || "card");
   track("quick_view_demo", { content_name: p.name, value: p.price, currency: "BRL" });
 }
@@ -907,9 +878,8 @@ function renderCartSheet() {
     }).join("") + '<div class="cart-total-row"><span>Total</span><strong>' + fmt(total) + '</strong></div>';
   }
   sheetSticky.innerHTML = items.length
-    ? '<button type="button" class="cta-wa" id="cartCheckout" style="border:0;cursor:pointer;width:100%">Finalizar pelo WhatsApp</button>' +
-      '<a class="keep" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Montei%20um%20carrinho%20no%20modelo%20de%20loja.%20Quero%20um%20assim%20para%20minha%20empresa." target="_blank" rel="noopener" data-whatsapp="cart_checkout" data-content="carrinho_demo_oakory" style="text-align:center;text-decoration:none;display:block">Falar com o desenvolvedor</a>'
-    : '<button class="keep" id="cartEmptyClose" type="button">Continuar explorando</button>';
+    ? '<button type="button" class="cta-wa" id="cartCheckout" style="border:0;cursor:pointer;width:100%">Solicitar orçamento no WhatsApp</button>'
+    : '<button class="keep" id="cartEmptyClose" type="button">Explorar móveis</button>';
   const co = document.getElementById("cartCheckout");
   if (co) co.addEventListener("click", () => { showDemoSheet("cart_checkout"); });
   const ec = document.getElementById("cartEmptyClose");
@@ -959,11 +929,13 @@ function openFilterSheet(source) {
     SORT_OPTS.map((o) => '<button type="button" class="opt" role="radio" aria-checked="' + (state.sort === o.v) + '" data-opt-sort="' + o.v + '"><span>' + o.label + '</span>' + checkSVG + '</button>').join("") +
     '</div>' +
     '<div class="toggle-row"><div><b>Somente favoritos</b><p>Mostra só os itens que você curtiu.</p></div><button type="button" class="switch" id="favSwitch" role="switch" aria-checked="' + state.favOnly + '" aria-label="Somente favoritos"></button></div>';
-  sheetSticky.innerHTML = '<button type="button" class="cta-wa" id="filterApply" style="border:0;cursor:pointer;width:100%">Ver resultados</button><button class="keep" id="filterKeep" type="button">Cancelar</button>';
+  const countLabel = () => { const n = filterList().length; return "Ver " + n + (n === 1 ? " móvel" : " móveis"); };
+  sheetSticky.innerHTML = '<button type="button" class="cta-wa" id="filterApply" style="border:0;cursor:pointer;width:100%">' + countLabel() + '</button><button class="keep" id="filterKeep" type="button">Cancelar</button>';
+  const refreshCount = () => { const b = document.getElementById("filterApply"); if (b) b.textContent = countLabel(); };
   nectar.querySelectorAll("[data-opt-cat]").forEach((b) => b.addEventListener("click", () => {
     state.filter = b.dataset.optCat;
     nectar.querySelectorAll("[data-opt-cat]").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
-    syncPills();
+    syncPills(); refreshCount();
   }));
   nectar.querySelectorAll("[data-opt-sort]").forEach((b) => b.addEventListener("click", () => {
     state.sort = b.dataset.optSort;
@@ -974,6 +946,7 @@ function openFilterSheet(source) {
     state.favOnly = !state.favOnly;
     sw.setAttribute("aria-checked", state.favOnly);
     document.getElementById("favFilterBtn").setAttribute("aria-pressed", state.favOnly);
+    refreshCount();
   });
   document.getElementById("filterApply").addEventListener("click", () => { render(); closeSheet(); document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); });
   document.getElementById("filterKeep").addEventListener("click", closeSheet);
@@ -982,7 +955,7 @@ function openFilterSheet(source) {
 backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
 sheetCloseX.addEventListener("click", closeSheet);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { if (sheetIsOpen()) closeSheet(); else if (sideDrawer.classList.contains("open")) closeSideDrawer(); }
+  if (e.key === "Escape" && sheetIsOpen()) closeSheet();
   if (e.key === "Tab" && sheetIsOpen()) {
     const list = Array.prototype.slice.call(sheetEl.querySelectorAll('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])')).filter((x) => !x.hidden && x.offsetParent !== null);
     if (!list.length) return;
@@ -1061,7 +1034,6 @@ grabEl.addEventListener("click", () => {
 sheetBody.addEventListener("touchstart", (e) => {
   if (!sheetPeekable() || sheetEl.dataset.state !== "peek") return;
   const t = e.touches[0];
-  if (t && e.target.closest(".qv-hint")) setSheetState(null);
 }, { passive: true });
 sheetBody.addEventListener("wheel", (e) => {
   if (!sheetPeekable() || sheetEl.dataset.state !== "peek") return;
@@ -1077,147 +1049,10 @@ sheetBody.addEventListener("pointerdown", (e) => {
   startSheetDrag(e);
 });
 
-/* ===== Gaveta lateral ===== */
-const sideDrawer = document.getElementById("sideDrawer");
-const menuBtn = document.getElementById("menuBtn");
-let sideLastFocus = null;
-function openSideDrawer() {
-  sideLastFocus = document.activeElement;
-  closeSheet();
-  sideDrawer.classList.add("open");
-  sideDrawer.setAttribute("aria-hidden", "false");
-  menuBtn.setAttribute("aria-expanded", "true");
-  showScrim(true); lockScroll(true);
-  const first = sideDrawer.querySelector("button");
-  if (first) first.focus({ preventScroll: true });
-  track("drawer_open_demo", { content_name: "menu_lateral_oakory" });
-}
-function closeSideDrawer(instant) {
-  if (!sideDrawer.classList.contains("open")) return;
-  sideDrawer.classList.remove("open");
-  sideDrawer.setAttribute("aria-hidden", "true");
-  menuBtn.setAttribute("aria-expanded", "false");
-  if (!sheetIsOpen()) { showScrim(false); lockScroll(false); }
-  if (sideLastFocus && document.contains(sideLastFocus) && !instant) sideLastFocus.focus({ preventScroll: true });
-}
-menuBtn.addEventListener("click", openSideDrawer);
-document.getElementById("sideDrawerClose").addEventListener("click", () => closeSideDrawer());
-scrim.addEventListener("click", () => { if (sheetIsOpen()) closeSheet(); else closeSideDrawer(); });
-sideDrawer.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-nav-filter]"); if (!b) return;
-  const f = b.dataset.navFilter;
-  closeSideDrawer();
-  if (f === "__fav") {
-    state.favOnly = true;
-    document.getElementById("favFilterBtn").setAttribute("aria-pressed", "true");
-    render();
-    document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-  } else {
-    setFilter(f);
-    document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-  }
-  sideDrawer.querySelectorAll("[data-nav-filter]").forEach((x) => x.removeAttribute("aria-current"));
-  b.setAttribute("aria-current", "true");
-});
-/* swipe lateral: arrasta a gaveta para fechar + edge swipe para abrir */
-let sideDrag = null;
-sideDrawer.addEventListener("pointerdown", (e) => {
-  if (reducedMotion() || !isCoarse()) return;
-  sideDrag = { startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, id: e.pointerId };
-  try { sideDrawer.setPointerCapture(e.pointerId); } catch (_) {}
-  sideDrawer.style.transition = "none";
-});
-sideDrawer.addEventListener("pointermove", (e) => {
-  if (!sideDrag || e.pointerId !== sideDrag.id) return;
-  const dx = Math.min(0, e.clientX - sideDrag.startX);
-  const now = performance.now(); const dt = Math.max(1, now - sideDrag.lastT);
-  sideDrag.vel = (e.clientX - sideDrag.lastX) / dt * 1000;
-  sideDrag.lastX = e.clientX; sideDrag.lastT = now;
-  sideDrawer.style.transform = "translateX(" + dx + "px)";
-});
-function endSideDrag(e) {
-  if (!sideDrag || e.pointerId !== sideDrag.id) return;
-  const dx = e.clientX - sideDrag.startX;
-  const vel = sideDrag.vel;
-  sideDrag = null;
-  sideDrawer.style.transition = "";
-  sideDrawer.style.transform = "";
-  if (dx < -70 || vel < -420) closeSideDrawer(); else sideDrawer.classList.add("open");
-}
-sideDrawer.addEventListener("pointerup", endSideDrag);
-sideDrawer.addEventListener("pointercancel", endSideDrag);
-let edgeDrag = null;
-document.addEventListener("pointerdown", (e) => {
-  if (!isCoarse() || reducedMotion() || sheetIsOpen() || sideDrawer.classList.contains("open")) return;
-  if (e.clientX > 28) return;
-  edgeDrag = { startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, id: e.pointerId, moved: false };
-});
-document.addEventListener("pointermove", (e) => {
-  if (!edgeDrag || e.pointerId !== edgeDrag.id) return;
-  const dx = e.clientX - edgeDrag.startX;
-  if (!edgeDrag.moved && dx > 10) {
-    edgeDrag.moved = true;
-    sideDrawer.classList.add("open");
-    sideDrawer.setAttribute("aria-hidden", "false");
-    menuBtn.setAttribute("aria-expanded", "true");
-    showScrim(true); lockScroll(true);
-    sideDrawer.style.transition = "none";
-  }
-  if (edgeDrag.moved) sideDrawer.style.transform = "translateX(" + Math.min(0, dx - sideDrawer.offsetWidth) + "px)";
-});
-document.addEventListener("pointerup", (e) => {
-  if (!edgeDrag || e.pointerId !== edgeDrag.id) return;
-  const wasMoved = edgeDrag.moved;
-  const dx = e.clientX - edgeDrag.startX;
-  edgeDrag = null;
-  if (wasMoved) {
-    sideDrawer.style.transition = ""; sideDrawer.style.transform = "";
-    if (dx < 50) closeSideDrawer(); else sideLastFocus = document.activeElement;
-  }
-});
-
-/* ===== Grid: favorito (pop) + adicionar + quick-view ===== */
-function toggleFav(id, btnEl, skipRender) {
-  const on = !state.favs.has(id);
-  if (on) state.favs.add(id); else state.favs.delete(id);
-  if (btnEl) {
-    btnEl.setAttribute("aria-pressed", on);
-    if (!reducedMotion()) { btnEl.classList.remove("fav-pop"); void btnEl.offsetWidth; btnEl.classList.add("fav-pop"); }
-    if (navigator.vibrate) navigator.vibrate(on ? 10 : 6);
-  }
-  const dot = document.getElementById("favDot");
-  if (dot) dot.hidden = state.favs.size === 0;
-  track(on ? "favorite_add_demo" : "favorite_remove_demo", { content_name: byId(id).name });
-  if (!skipRender) {
-    if (state.favOnly) render();
-    else {
-      const cardBtn = grid.querySelector('[data-fav="' + id + '"]');
-      if (cardBtn && cardBtn !== btnEl) cardBtn.setAttribute("aria-pressed", on);
-    }
-  }
-}
-grid.addEventListener("click", (e) => {
-  const fav = e.target.closest("[data-fav]"), add = e.target.closest("[data-add]"), open = e.target.closest("[data-open]");
-  if (fav) { toggleFav(+fav.dataset.fav, fav, false); return; }
-  if (add) { addToCart(+add.dataset.add, add); return; }
-  if (open) { openQuickView(+open.dataset.open, "card"); }
-});
-grid.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter" && e.key !== " ") return;
-  const open = e.target.closest("[data-open]");
-  if (!open) return;
-  e.preventDefault();
-  openQuickView(+open.dataset.open, "card_keyboard");
-});
-
 /* ===== Filtros: pílulas, busca com clear, favoritos ===== */
 const pills = document.getElementById("pills");
 function syncPills() {
   pills.querySelectorAll(".pill").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === state.filter));
-  sideDrawer.querySelectorAll("[data-nav-filter]").forEach((x) => {
-    const on = x.dataset.navFilter === state.filter;
-    if (on) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
-  });
 }
 function setFilter(f) {
   state.filter = f;
@@ -1249,7 +1084,7 @@ function onScrollHeader() {
   const y = window.scrollY;
   appHeader.classList.toggle("is-scrolled", y > 8);
   if (!reducedMotion() && isCoarse()) {
-    if (y > lastScrollY + 6 && y > 180 && !sheetIsOpen() && !sideDrawer.classList.contains("open")) appHeader.classList.add("is-hidden");
+    if (y > lastScrollY + 6 && y > 180 && !sheetIsOpen()) appHeader.classList.add("is-hidden");
     else if (y < lastScrollY - 4 || y < 120) appHeader.classList.remove("is-hidden");
   }
   lastScrollY = y;
@@ -1289,7 +1124,7 @@ function goHero(i, user) {
 function restartHeroAuto() {
   if (heroTimer) clearInterval(heroTimer);
   if (reducedMotion()) return;
-  heroTimer = setInterval(() => { if (!document.hidden && !sheetIsOpen() && !sideDrawer.classList.contains("open")) goHero(heroIndex + 1, false); }, 5200);
+  heroTimer = setInterval(() => { if (!document.hidden && !sheetIsOpen()) goHero(heroIndex + 1, false); }, 5200);
 }
 let heroDrag = null;
 heroEl.addEventListener("pointerdown", (e) => {
@@ -1331,8 +1166,13 @@ document.addEventListener("visibilitychange", () => {
 
 /* ===== Bottom nav + CTAs ===== */
 document.getElementById("cartBtn").addEventListener("click", () => openCartSheet("cart_icon"));
-document.getElementById("cartGoBtn").addEventListener("click", () => openCartSheet("cart_bar"));
-document.getElementById("seeAllBtn").addEventListener("click", () => showDemoSheet("ver_tudo"));
+document.getElementById("seeAllBtn").addEventListener("click", () => {
+  state.filter = "todos"; state.query = ""; state.favOnly = false;
+  if (searchInput) { searchInput.value = ""; searchBox.classList.remove("has-value"); }
+  favFilterBtn.setAttribute("aria-pressed", "false");
+  syncPills(); render();
+  document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+});
 document.querySelector(".bottom-nav").addEventListener("click", (e) => {
   const b = e.target.closest("[data-nav]"); if (!b) return;
   const nav = b.dataset.nav;
@@ -1341,8 +1181,15 @@ document.querySelector(".bottom-nav").addEventListener("click", (e) => {
   if (nav === "home") { appHeader.classList.remove("is-hidden"); window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); }
   else if (nav === "categorias") openFilterSheet("bottom_nav_categorias");
   else if (nav === "favoritos") { state.favOnly = !state.favOnly; favFilterBtn.setAttribute("aria-pressed", state.favOnly); render(); if (state.favOnly) document.getElementById("popularTitle").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }
-  else if (nav === "pedidos") openCartSheet("bottom_nav_pedidos");
+  else if (nav === "sacola") openCartSheet("bottom_nav_sacola");
   else showDemoSheet("bottom_nav_" + nav);
+});
+
+/* ordenação rápida visível */
+document.getElementById("sortBar").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sort]"); if (!b) return;
+  state.sort = b.dataset.sort;
+  render();
 });
 
 /* sample_view ao ver o grid */
