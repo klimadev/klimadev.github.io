@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E9">
+<title>Serena Saúde — Revista do cuidado</title>
+<style>
+:root{--paper:#F7F2E9;--ink:#16221F;--muted:#5A6B64;--teal:#0E7A6B;--gold:#C89B3C;--line:#D9CFBB;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+.mast{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;border-bottom:2px solid var(--ink)}
+.brand{font:700 13px/1 var(--sans);letter-spacing:.28em}.brand small{display:block;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-top:4px}
+.demo{font:700 11px/1 var(--sans);letter-spacing:.08em;border:1px solid var(--ink);padding:8px 12px;border-radius:999px}
+.issue{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font:600 11px/1.4 var(--sans);letter-spacing:.12em;color:var(--muted);border-bottom:1px solid var(--line);text-transform:uppercase}
+h1{font:400 clamp(44px,11vw,96px)/0.98 var(--serif);letter-spacing:-.02em;margin:26px 0 14px}
+h1 em{font-style:italic;color:var(--teal)}
+.lede{font:400 clamp(17px,4.6vw,22px)/1.45 var(--serif);color:#33413C;max-width:32ch;margin:0 0 20px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#F7F2E9;text-decoration:none;font-weight:700;font-size:17px;padding:16px 24px;border-radius:999px;box-shadow:0 12px 28px rgba(22,34,31,.22)}
+.cta:active{transform:scale(.97)}.cta .arr{font-family:var(--serif);font-style:italic}
+.meta{font-size:13px;color:var(--muted);margin-top:12px}
+figure{margin:28px 0 0}figure img{width:100%;height:clamp(280px,58vw,520px);object-fit:cover;object-position:center 28%;border-radius:4px;display:block;filter:saturate(1.02)}
+figcaption{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);padding:10px 2px 0;border-bottom:1px solid var(--line);padding-bottom:14px}
+h2{font:400 clamp(28px,7vw,44px)/1.05 var(--serif);margin:44px 0 6px}
+h2 em{font-style:italic;color:var(--teal)}
+.sub{color:var(--muted);margin:0 0 18px;max-width:52ch}
+.index{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.index a{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:12px;text-decoration:none;padding:16px 2px;border-bottom:1px solid var(--line)}
+.index .n{font:italic 400 15px var(--serif);color:var(--gold)}
+.index .who{font:400 21px/1.15 var(--serif)}.index .who small{display:block;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.index .pr{font:700 15px var(--sans);white-space:nowrap}.index .pr small{display:block;font-weight:500;color:var(--muted);font-size:11px;text-align:right}
+.index a:hover .who{color:var(--teal)}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:26px 0 8px}
+.doc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:4px;display:block}
+.doc h3{font:400 19px/1.2 var(--serif);margin:10px 0 2px}.doc p{margin:0;font-size:13px;color:var(--muted)}
+.quote{font:italic 400 clamp(22px,6vw,34px)/1.3 var(--serif);margin:40px 0 8px;max-width:26ch}
+.quote b{color:var(--teal);font-weight:400}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding:18px 0 calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+@media(min-width:760px){.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}.team{grid-template-columns:repeat(4,1fr)}.lede{max-width:44ch}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="brand">SERENA SAÚDE<small>Clínica integrativa · São Paulo</small></div><span class="demo">DEMONSTRAÇÃO</span></header>
+<p class="issue"><span>Edição cuidado · 2026</span><span>Agenda aberta</span><span>Convênios aceitos</span></p>
+<div class="hero-grid">
+<div>
+<h1>Saúde com tempo,<br><em>o seu tempo.</em></h1>
+<p class="lede">Clínica geral e especialidades em um só lugar — sem fila de espera, sem letra miúda. Você escolhe o médico, confirma pelo WhatsApp.</p>
+<a class="cta" id="ctaHero" href="https://wa.me/555199309404?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta%20na%20Serena%20Sa%C3%BAde.">Agendar consulta <span class="arr">→</span></a>
+<p class="meta">Retorno em 30 dias incluso · Resposta em minutos no horário comercial</p>
+</div>
+<figure>
+<img src="./assets/hero-clinica-1280.webp" width="1280" height="853" alt="Médica da Serena Saúde sorrindo em consultório claro">
+<figcaption><span>Equipe Serena, atendimento humanizado</span><span>Foto ilustrativa</span></figcaption>
+</figure>
+</div>
+
+<h2 id="especialidades">Índice de <em>especialidades</em></h2>
+<p class="sub">Toque em um nome para agendar direto com aquele médico.</p>
+<ol class="index" id="indexList"></ol>
+
+<h2>Nossa <em>equipe</em></h2>
+<p class="sub">Oito médicos, um cuidado contínuo — seu histórico fica com a clínica, não se perde a cada troca.</p>
+<div class="team" id="teamGrid"></div>
+
+<p class="quote">“Pela primeira vez, meu médico leu meu histórico <b>antes</b> de eu entrar na sala.”</p>
+<p class="meta">— Paciente Serena, Clínica Geral</p>
+
+<footer><span>Serena Saúde · Demonstração — médicos e fotos fictícios</span><span>Preços por consulta particular</span></footer>
+</div>
+<script>
+const WA='https://wa.me/555199309404?text=';
+const DOCS=[
+['Dra. Helena Vasconcellos','Clínica Geral',180,'./assets/dra-helena.webp','agenda aberta'],
+['Dr. Ricardo Menezes','Cardiologia',320,'./assets/dr-ricardo.webp',''],
+['Dra. Clara Nogueira','Dermatologia',250,'./assets/dra-clara.webp','nova na equipe'],
+['Dr. Marcos Tavares','Ortopedia',280,'./assets/dr-marcos.webp',''],
+['Dr. Rafael Torres','Pediatria',200,'./assets/dr-rafael.webp','agenda aberta'],
+['Dr. Paulo Antunes','Clínica Geral',160,'./assets/dr-paulo.webp',''],
+['Dra. Beatriz Lemos','Ginecologia',240,'./assets/dra-beatriz.webp',''],
+['Dr. Felipe Duarte','Oftalmologia',220,'./assets/dr-felipe.webp','']];
+const money=v=>'R$ '+v;
+const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — consulta de '+money(p)+'. Vim pela página da Serena Saúde.');
+document.getElementById('indexList').innerHTML=DOCS.map((d,i)=>
+'<li><a href="'+WA+msg(d[0],d[1],d[2])+'" target="_blank" rel="noopener"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="who">'+d[0]+'<small>'+d[1]+(d[4]?' · '+d[4]:'')+'</small></span><span class="pr">'+money(d[2])+'<small>por consulta</small></span></a></li>').join('');
+document.getElementById('teamGrid').innerHTML=DOCS.map(d=>
+'<article class="doc"><img loading="lazy" src="'+d[3]+'" width="800" height="600" alt="'+d[0]+', '+d[1].toLowerCase()+'"><h3>'+d[0]+'</h3><p>'+d[1]+' · '+money(d[2])+'</p></article>').join('');
+</script>
+</body>
+</html>

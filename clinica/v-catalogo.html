@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serena Saúde — Clínica Integrativa | Agende sua consulta</title>
+<meta name="description" content="Clínica geral e especialidades em um só lugar. Agendamento em minutos pelo WhatsApp, convênios aceitos e retorno incluso por 30 dias.">
+<meta name="theme-color" content="#EFF6F8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Serena Saúde — Clínica Integrativa">
+<meta property="og:description" content="Cuidado completo, perto de você. Agende pelo WhatsApp.">
+<meta property="og:image" content="./assets/hero-clinica-1280.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="853">
+<meta property="og:url" content="https://klimadev.github.io/clinica/">
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="./icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./icons/site.webmanifest">
+<meta name="msapplication-TileColor" content="#EFF6F8">
+<meta name="msapplication-TileImage" content="./icons/mstile-150x150.png">
+<script>
+/* Meta Pixel + Clarity: stub síncrono, carregamento real só na 1ª interação */
+window.fbq=window.fbq||function(){(fbq.queue=fbq.queue||[]).push(arguments)};
+fbq('init','2343654493149726');fbq('track','PageView');
+(function(){var l=0;function ld(){if(l++)return;var s=document.createElement('script');s.async=1;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);var c=document.createElement('script');c.async=1;c.src='https://www.clarity.ms/tag/zntie51q77';document.head.appendChild(c)}
+['pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,ld,{once:true,passive:true})})})();
+</script>
+<style>
+/* ============================================================
+   SERENA SAÚDE — DESIGN SYSTEM
+   Tradução clínica do conceito marcenaria2 (OAKORY):
+   demo-bar=aviso · header=navegação · hero=desejo
+   grid=equipe · props=confiança · sheet=decisão/agendamento
+   Escalas: espaço 4→8→12→16→24→32 · raios 12/16/20/28
+   Ação (WhatsApp #128C4B) ≠ marca (teal #0F766E)
+   ============================================================ */
+:root{
+  --bg:#EFF6F8; --surface:#FFFFFF; --surface-2:#E1EEF2;
+  --ink:#102A33; --muted:#44626E; --faint:#527080;
+  --teal:#0F766E; --teal-d:#115E59; --teal-soft:rgba(15,118,110,.09);
+  --gold:#E5A93C; --red:#C0392B; --wa:#128C4B; --wa-ink:#FFFFFF;
+  --line:#D8E6EC; --line-2:#BFD9E1;
+  --r-s:12px; --r-m:16px; --r-l:20px; --r-xl:28px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --nav-h:64px; --demo-h:44px;
+  --fs-caption:12px; --fs-sm:13px; --fs-body:15px; --fs-title:17px; --fs-h2:20px; --fs-price:24px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --ease-spring:cubic-bezier(.22,1.35,.36,1);
+  --shadow-1:0 1px 2px rgba(16,60,70,.06),0 4px 16px rgba(16,60,70,.08);
+  --shadow-2:0 8px 28px rgba(16,60,70,.14);
+  --shadow-3:0 20px 56px rgba(16,60,70,.20);
+  --z-nav:40; --z-header:30; --z-scrim:55; --z-sheet:60; --z-toast:90;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 var(--fs-body)/1.45 var(--sans);color:var(--ink);background:var(--bg);
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.demo-bar :focus-visible,.hero :focus-visible{outline-color:#2DD4BF}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:430px;margin:0 auto;padding:0 var(--sp-4)}
+
+/* ---------- demo-bar ---------- */
+.demo-bar{position:sticky;top:0;z-index:var(--z-nav);height:var(--demo-h);display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-4);
+  background:var(--ink);color:#E6F2F4;font-size:var(--fs-sm);animation:demoIn .4s var(--ease-out) both}
+.demo-bar strong{color:#7FD1C0;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.demo-bar .demo-txt{flex:1;line-height:1.35;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:399px){.demo-bar .demo-txt{display:none}.demo-bar strong{margin-right:auto}}
+.demo-cta{display:inline-flex;align-items:center;gap:6px;background:var(--wa);color:var(--wa-ink);
+  font-weight:700;font-size:var(--fs-caption);padding:7px 12px;border-radius:9999px;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(18,140,75,.35);transition:transform .15s var(--ease-out)}
+.demo-cta:active{transform:scale(.96)}
+@keyframes demoIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+
+/* ---------- header ---------- */
+.app-header{position:sticky;top:var(--demo-h);z-index:var(--z-header);
+  background:rgba(239,246,248,.86);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid var(--line);transition:transform .35s var(--ease-drawer),box-shadow .3s var(--ease-out);
+  animation:headerIn .5s var(--ease-out) both}
+.app-header.is-hidden{transform:translateY(calc(-100% - var(--demo-h)))}
+.app-header.is-scrolled{box-shadow:0 6px 24px rgba(16,60,70,.10)}
+@keyframes headerIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.head-row{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) 0 var(--sp-2)}
+.brand{display:flex;align-items:center;gap:var(--sp-2);margin:0 auto}
+.brand svg{color:var(--teal);flex:none}
+.brand-name{font-weight:800;font-size:var(--fs-title);letter-spacing:-.02em;line-height:1.1}
+.brand .sub{display:block;font-size:var(--fs-caption);font-weight:600;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+.icon-btn{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:9999px;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  transition:transform .15s var(--ease-out),border-color .2s}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--red);
+  border:2px solid var(--surface);display:none}
+.icon-btn.has-fav .dot{display:block}
+.search-zone{display:flex;gap:var(--sp-2);padding-bottom:var(--sp-3)}
+.search-box{flex:1;display:flex;align-items:center;gap:var(--sp-2);height:48px;padding:0 var(--sp-4);
+  background:var(--surface);border:1px solid var(--line);border-radius:9999px;color:var(--faint);
+  transition:border-color .2s,box-shadow .2s}
+.search-box:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.14);color:var(--teal)}
+.search-box input{flex:1;min-width:0;border:0;outline:none;background:none;font:400 var(--fs-body) var(--sans);color:var(--ink)}
+.search-box input::placeholder{color:var(--faint)}
+.clear-btn{display:none;width:28px;height:28px;flex:none;place-items:center;border-radius:50%;background:var(--surface-2);color:var(--muted)}
+.search-box.has-q .clear-btn{display:grid}
+.pills{display:flex;gap:var(--sp-2);overflow-x:auto;padding:0 var(--sp-4) var(--sp-3);scroll-snap-type:x mandatory;
+  scrollbar-width:none;max-width:430px;margin:0 auto}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;scroll-snap-align:start;padding:8px 14px;border-radius:9999px;background:var(--surface);
+  border:1px solid var(--line);font-size:var(--fs-sm);font-weight:600;color:var(--muted);
+  transition:transform .15s var(--ease-out),background .2s,color .2s,border-color .2s}
+.pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:var(--sp-4);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-3);
+  animation:heroIn .6s var(--ease-out) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 18%}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,54,56,.08) 0%,rgba(13,84,80,.55) 55%,rgba(9,47,46,.88) 100%)}
+.hero-body{position:relative;z-index:1;padding:120px var(--sp-5) var(--sp-6);color:#fff;display:flex;flex-direction:column;gap:var(--sp-3)}
+.hero h1{margin:0;font-size:1.55rem;font-weight:800;line-height:1.18;letter-spacing:-.02em;max-width:16ch;text-wrap:balance;
+  text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
+.hero p{margin:0;font-size:var(--fs-body);color:rgba(255,255,255,.88);max-width:34ch;text-wrap:pretty}
+.hero-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-1)}
+.hero-btn{display:inline-flex;align-items:center;gap:var(--sp-2);background:#fff;color:var(--teal-d);
+  font-weight:700;padding:13px 20px;border-radius:9999px;box-shadow:var(--shadow-2);
+  transition:transform .15s var(--ease-out)}
+.hero-btn:active{transform:scale(.96)}
+.hero-note{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:rgba(255,255,255,.92)}
+
+/* ---------- seções / grid ---------- */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);margin:var(--sp-6) 0 var(--sp-3)}
+.section-head h2{margin:0;font-size:var(--fs-h2);font-weight:800;letter-spacing:-.02em;
+  text-box-trim:trim-both;text-box-edge:cap alphabetic}
+.see-all{font-size:var(--fs-sm);font-weight:700;color:var(--teal);white-space:nowrap;transition:transform .15s var(--ease-out)}
+.see-all:active{transform:scale(.96)}
+.sort-bar{display:flex;gap:var(--sp-2);margin-bottom:var(--sp-4);flex-wrap:wrap}
+.sort-chip{padding:7px 12px;border-radius:9999px;border:1px solid var(--line);background:var(--surface);
+  font-size:var(--fs-caption);font-weight:700;color:var(--muted);transition:transform .15s var(--ease-out),background .2s,color .2s}
+.sort-chip:active{transform:scale(.96)}
+.sort-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}
+.card{cursor:pointer}
+.card.reveal-init{opacity:0;transform:translateY(14px)}
+.card.reveal-init.in{opacity:1;transform:none;transition:opacity .52s var(--ease-out),transform .52s var(--ease-out)}
+.card-media{position:relative;aspect-ratio:1/1.05;border-radius:var(--r-l);overflow:hidden;background:#DCE9ED;
+  box-shadow:var(--shadow-1);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.card:hover .card-media{transform:translateY(-2px);box-shadow:var(--shadow-2)}
+.card-media img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .45s var(--ease-out)}
+.card:hover .card-media img{transform:scale(1.05)}
+.tag{position:absolute;top:var(--sp-2);left:var(--sp-2);padding:4px 9px;border-radius:9999px;
+  font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.tag-new{background:var(--gold);color:#4A2E00}
+.tag-open{background:rgba(255,255,255,.94);color:var(--teal-d)}
+.fav-btn{position:absolute;top:var(--sp-2);right:var(--sp-2);width:36px;height:36px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.92);color:var(--muted);box-shadow:var(--shadow-1);
+  transition:transform .15s var(--ease-out)}
+.fav-btn:active{transform:scale(.9)}
+.fav-btn.is-fav{color:var(--red)}
+.fav-btn.is-fav svg{fill:currentColor}
+.fav-btn.pop svg{animation:favPop .35s var(--ease-spring)}
+@keyframes favPop{40%{transform:scale(1.35)}}
+.card-body{padding:var(--sp-3) var(--sp-1) 0}
+.card-body h3{margin:0;font-size:var(--fs-body);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.card-spec{margin:2px 0 0;font-size:var(--fs-sm);color:var(--muted)}
+.rate{display:flex;align-items:center;gap:4px;margin-top:var(--sp-1);font-size:var(--fs-caption);color:var(--muted);font-weight:600}
+.rate svg{color:var(--gold)}
+.card-row{display:flex;align-items:center;justify-content:space-between;margin-top:var(--sp-2)}
+.price{font-size:var(--fs-title);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.price small{display:block;font-size:10px;font-weight:600;color:var(--faint);letter-spacing:.02em}
+.add-btn{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:var(--teal);color:#fff;box-shadow:0 4px 14px rgba(15,118,110,.35);
+  transition:transform .15s var(--ease-out),background .2s}
+.add-btn:active{transform:scale(.92)}
+.add-btn.is-added{background:var(--teal-d)}
+.add-btn .ic-check{display:none}
+.add-btn.is-added .ic-check{display:block}
+.add-btn.is-added .ic-cal{display:none}
+.empty{grid-column:1/-1;text-align:center;padding:var(--sp-6) var(--sp-4);color:var(--muted)}
+.empty strong{display:block;font-size:var(--fs-title);color:var(--ink);margin-bottom:var(--sp-1)}
+
+/* ---------- props (confiança) ---------- */
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3);margin-top:var(--sp-6);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-4)}
+.prop{text-align:center}
+.prop svg{color:var(--teal);margin:0 auto var(--sp-2)}
+.prop strong{display:block;font-size:var(--fs-sm);font-weight:800;line-height:1.25}
+.prop span{font-size:var(--fs-caption);color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+
+/* ---------- como funciona ---------- */
+.steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.step{display:flex;gap:var(--sp-4);padding:var(--sp-4) 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.step-n{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+  background:var(--teal-soft);color:var(--teal-d);font-weight:800;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.step h3{margin:0 0 2px;font-size:var(--fs-body);font-weight:700}
+.step p{margin:0;font-size:var(--fs-sm);color:var(--muted);max-width:52ch}
+
+/* ---------- depoimento ---------- */
+.quote{margin:var(--sp-6) 0;text-align:center;padding:var(--sp-5) var(--sp-3);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.45;
+  color:var(--ink);text-wrap:balance}
+.quote figcaption{margin-top:var(--sp-3);font-size:var(--fs-sm);font-weight:700;color:var(--muted)}
+.quote .stars{display:flex;justify-content:center;gap:2px;margin-bottom:var(--sp-3);color:var(--gold)}
+.note{font-size:var(--fs-caption);color:var(--faint);text-align:center;line-height:1.5;padding:0 var(--sp-4) var(--sp-6);text-wrap:pretty}
+
+/* ---------- bottom nav ---------- */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-nav);height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  display:flex;animation:navIn .5s var(--ease-out) both}
+.bottom-nav .nav-inner{display:flex;flex:1;height:100%}
+@keyframes navIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:10px;font-weight:600;color:var(--muted);position:relative;transition:transform .15s var(--ease-out),color .2s}
+.nav-item:active{transform:scale(.94)}
+.nav-item[aria-current="page"]{color:var(--teal)}
+.nav-item[aria-current="page"]::after{content:"";position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:var(--teal)}
+.nav-badge{position:absolute;top:8px;left:calc(50% + 4px);min-width:17px;height:17px;padding:0 4px;display:none;
+  place-items:center;border-radius:9999px;background:var(--teal);color:#fff;font-size:10px;font-weight:800}
+.nav-badge.show{display:grid}
+.nav-badge.pop{animation:badgePop .35s var(--ease-spring)}
+@keyframes badgePop{40%{transform:scale(1.4)}}
+.nav-dot{position:absolute;top:9px;left:calc(50% + 6px);width:7px;height:7px;border-radius:50%;background:var(--red);display:none}
+.nav-dot.show{display:block}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:var(--z-scrim);background:rgba(13,34,40,.48);opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease-out)}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-sheet);max-height:92dvh;display:flex;flex-direction:column;
+  background:var(--surface);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--shadow-3);
+  transform:translateY(103%);visibility:hidden;transition:transform .45s var(--ease-drawer),visibility 0s .45s}
+.sheet.open{transform:none;visibility:visible;transition:transform .45s var(--ease-drawer)}
+.sheet.dragging{transition:none}
+.sheet.settling{transition:transform .5s var(--ease-spring)}
+.grab{flex:none;padding:var(--sp-2) 0 var(--sp-1);display:grid;place-items:center;cursor:grab;touch-action:none}
+.grab::before{content:"";width:40px;height:5px;border-radius:9999px;background:var(--line-2)}
+.sheet-scroll{overflow-y:auto;padding:var(--sp-2) var(--sp-5) var(--sp-5);overscroll-behavior:contain}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.sheet-kicker{font-size:var(--fs-caption);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 2px}
+.sheet-title{margin:0;font-size:var(--fs-h2);font-weight:800;letter-spacing:-.02em}
+.sheet-close{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--surface-2);transition:transform .15s var(--ease-out)}
+.sheet-close:active{transform:scale(.94)}
+.sheet-sticky{flex:none;padding:var(--sp-3) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--surface)}
+.cta-wa{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;min-height:52px;
+  background:var(--wa);color:var(--wa-ink);font-weight:800;font-size:var(--fs-body);border-radius:9999px;
+  box-shadow:var(--shadow-2);transition:transform .15s var(--ease-out)}
+.cta-wa:active{transform:scale(.97)}
+.qv-media{border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3;background:#DCE9ED;margin-bottom:var(--sp-4)}
+.qv-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.qv-chips{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-3) 0}
+.chip{padding:6px 11px;border-radius:9999px;background:var(--teal-soft);color:var(--teal-d);font-size:var(--fs-caption);font-weight:700}
+.qv-price{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.qv-price small{font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
+.qv-desc{color:var(--muted);font-size:var(--fs-body);line-height:1.55;margin:var(--sp-3) 0;text-wrap:pretty}
+.specs{border-top:1px solid var(--line);margin:0}
+.specs div{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)}
+.specs dt{color:var(--muted);font-weight:600}
+.specs dd{margin:0;font-weight:700;text-align:right}
+.qv-actions{display:flex;gap:var(--sp-2)}
+.qv-fav{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:9999px;border:1px solid var(--line);background:var(--surface);transition:transform .15s var(--ease-out)}
+.qv-fav:active{transform:scale(.94)}
+.qv-fav.is-fav{color:var(--red)}
+.qv-fav.is-fav svg{fill:currentColor}
+.agenda-item{display:flex;gap:var(--sp-3);align-items:center;padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}
+.agenda-item img{width:56px;height:56px;border-radius:var(--r-s);object-fit:cover;object-position:50% 25%;flex:none}
+.agenda-item .ai-name{font-weight:700;font-size:var(--fs-body)}
+.agenda-item .ai-spec{font-size:var(--fs-sm);color:var(--muted)}
+.agenda-item .ai-price{margin-left:auto;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.agenda-item .ai-price small{display:block;font-size:10px;font-weight:600;color:var(--faint)}
+.ai-rm{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--surface-2);color:var(--muted);transition:transform .15s var(--ease-out)}
+.ai-rm:active{transform:scale(.9)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;padding:var(--sp-4) 0 var(--sp-2);font-weight:700}
+.total-row output{font-size:var(--fs-price);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.agenda-empty{text-align:center;color:var(--muted);padding:var(--sp-5) 0}
+.demo-sheet-txt{color:var(--muted);line-height:1.55;margin:0 0 var(--sp-4)}
+.demo-sheet-txt strong{color:var(--ink)}
+.demo-price{display:flex;gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.demo-price div{flex:1;background:var(--surface-2);border-radius:var(--r-m);padding:var(--sp-4);text-align:center}
+.demo-price b{display:block;font-size:var(--fs-price);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.demo-price span{font-size:var(--fs-caption);color:var(--muted);font-weight:600}
+
+/* ---------- toast / fly ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--sp-4));z-index:var(--z-toast);
+  transform:translate(-50%,16px);background:var(--ink);color:#fff;font-weight:700;font-size:var(--fs-sm);
+  padding:12px 18px;border-radius:9999px;box-shadow:var(--shadow-3);opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease-out),transform .3s var(--ease-out);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fly-dot{position:fixed;z-index:var(--z-toast);width:14px;height:14px;border-radius:50%;background:var(--teal);
+  box-shadow:0 2px 8px rgba(15,118,110,.5);pointer-events:none}
+
+/* ---------- tablet / desktop ---------- */
+@media (min-width:520px) and (max-width:767px){
+  body{background:#DDEAF0}
+  .wrap,.pills{max-width:680px}
+}
+@media (min-width:768px){
+  .wrap,.pills{max-width:920px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+  .brand{margin:0}
+  .search-zone{max-width:520px;margin:0 auto;width:100%}
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;min-height:360px}
+  .hero-img{object-position:68% 22%}
+  .hero::after{background:linear-gradient(90deg,rgba(9,47,46,.92) 0%,rgba(13,84,80,.72) 45%,rgba(13,84,80,.12) 78%,transparent 100%)}
+  .hero-body{padding:var(--sp-6);justify-content:center}
+  .hero h1{font-size:1.9rem}
+  .sheet{left:auto;right:0;top:0;bottom:0;width:460px;max-height:none;border-radius:0;
+    transform:translateX(103%);transition:transform .45s var(--ease-drawer),visibility 0s .45s}
+  .sheet.open{transform:none}
+  .grab{display:none}
+  .bottom-nav{left:0;right:0;transform:none;border:0;border-top:1px solid var(--line);border-radius:0;animation:none}
+  .bottom-nav .nav-inner{max-width:430px;margin:0 auto;display:flex;height:100%}
+}
+@media (min-width:1024px){
+  .wrap,.pills{max-width:1200px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .hero h1{font-size:2.15rem}
+  .props{padding:var(--sp-5)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .card.reveal-init{opacity:1;transform:none}
+  .fly-dot{display:none!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+@media (prefers-reduced-transparency:reduce){
+  .app-header,.bottom-nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .bottom-nav{background:var(--surface)}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <strong>CLÍNICA DEMO</strong>
+  <span class="demo-txt">Sua clínica pronta em até 48h — R$ 290 ativação + R$ 39/mês</span>
+  <a class="demo-cta" href="#" data-whatsapp data-content="demo-bar" data-msg="Olá! Vi a demonstração da Serena Saúde e quero uma clínica assim para o meu negócio.">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+    Quero a minha
+  </a>
+</div>
+
+<header class="app-header" id="appHeader">
+  <div class="wrap">
+    <div class="head-row">
+      <button class="icon-btn" id="favToggle" aria-pressed="false" aria-label="Mostrar favoritos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6"/><path d="M11.5 16h9M16 11.5v9" stroke-linecap="round"/></svg>
+        <span class="brand-name">Serena<span class="sub">Saúde · Clínica Integrativa</span></span>
+      </div>
+      <span style="width:44px;flex:none" aria-hidden="true"></span>
+    </div>
+    <div class="search-zone">
+      <label class="search-box" id="searchBox">
+        <span class="sr-only">Buscar médico ou especialidade</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar médico ou especialidade…" autocomplete="off" enterkeyhint="search">
+        <button class="clear-btn" id="searchClear" aria-label="Limpar busca" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </label>
+    </div>
+  </div>
+  <nav class="pills" id="pills" aria-label="Especialidades"></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="Destaque">
+    <img class="hero-img" src="./assets/hero-clinica-1280.webp" alt="Equipe médica em consultório moderno e iluminado" width="1280" height="853" fetchpriority="high">
+    <div class="hero-body">
+      <h1>Cuidado completo, <em>perto</em> de você</h1>
+      <p>Clínica geral e especialidades em um só lugar — agendamento em minutos, pelo WhatsApp.</p>
+      <div class="hero-row">
+        <button class="hero-btn" id="heroBtn" type="button">
+          Agendar consulta
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <span class="hero-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Convênios aceitos · Retorno em 30 dias
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="equipeTitle">
+    <div class="section-head">
+      <h2 id="equipeTitle">Nossa equipe</h2>
+      <button class="see-all" id="seeAll" type="button">Ver toda a equipe</button>
+    </div>
+    <div class="sort-bar" role="group" aria-label="Ordenar equipe">
+      <button class="sort-chip" data-sort="featured" aria-pressed="true" type="button">Destaques</button>
+      <button class="sort-chip" data-sort="price" aria-pressed="false" type="button">Menor consulta</button>
+      <button class="sort-chip" data-sort="rating" aria-pressed="false" type="button">Melhor avaliação</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="props" aria-label="Diferenciais">
+    <div class="prop">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+      <strong>Convênios aceitos</strong><span>Amil, Bradesco e SulAmérica</span>
+    </div>
+    <div class="prop">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <strong>Agendamento rápido</strong><span>Em minutos, pelo WhatsApp</span>
+    </div>
+    <div class="prop">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+      <strong>Retorno garantido</strong><span>Incluso por 30 dias</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="comoFuncionaTitle">
+    <div class="section-head"><h2 id="comoFuncionaTitle">Como funciona</h2></div>
+    <ol class="steps">
+      <li class="step"><span class="step-n" aria-hidden="true">1</span><div><h3>Escolha o médico</h3><p>Filtre por especialidade e compare avaliações de pacientes reais.</p></div></li>
+      <li class="step"><span class="step-n" aria-hidden="true">2</span><div><h3>Agende pelo WhatsApp</h3><p>Confirme dia e horário em minutos — sem filas, sem telefonemas.</p></div></li>
+      <li class="step"><span class="step-n" aria-hidden="true">3</span><div><h3>Chegue e seja atendido</h3><p>Você recebe um lembrete na véspera e o retorno é incluso por 30 dias.</p></div></li>
+    </ol>
+  </section>
+
+  <figure class="quote">
+    <div class="stars" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+    </div>
+    <blockquote>Fui atendida no mesmo dia, sem burocracia. O lembrete no WhatsApp e o retorno incluso fizeram toda a diferença.</blockquote>
+    <figcaption>Mariana C. — paciente</figcaption>
+  </figure>
+
+  <p class="note">Modelo demonstrativo da Klimadev: médicos, valores e avaliações fictícios — só para mostrar como ficaria a sua clínica.</p>
+</main>
+
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <div class="nav-inner">
+  <button class="nav-item" data-nav="home" aria-current="page" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
+    Início
+  </button>
+  <button class="nav-item" data-nav="areas" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+    Áreas
+  </button>
+  <button class="nav-item" data-nav="fav" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Favoritos
+    <span class="nav-dot" id="favDot" aria-hidden="true"></span>
+  </button>
+  <button class="nav-item" data-nav="agenda" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Agenda
+    <span class="nav-badge" id="agendaBadge" aria-hidden="true">0</span>
+  </button>
+  <button class="nav-item" data-nav="sobre" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+    Sobre
+  </button>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab" id="grab" aria-hidden="true"></div>
+  <div class="sheet-scroll" id="sheetScroll">
+    <div class="sheet-head">
+      <div><p class="sheet-kicker" id="sheetKicker"></p><h2 class="sheet-title" id="sheetTitle"></h2></div>
+      <button class="sheet-close" id="sheetClose" aria-label="Fechar" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+  <div class="sheet-sticky" id="sheetSticky" hidden></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var WA='https://wa.me/555199309404';
+var PRODUCTS=[
+ {id:1,name:'Dra. Helena Vasconcellos',spec:'Clínica Geral',price:180,rate:4.9,reviews:312,img:'./assets/dra-helena.webp',alt:'Dra. Helena Vasconcellos, clínica geral',badge:'open',crm:'CRM-SP 142.308',form:'USP · Clínica Médica',conv:'Amil, Bradesco, SulAmérica',desc:'Medicina preventiva e check-up completo com escuta atenta e plano de cuidado contínuo para toda a família.'},
+ {id:2,name:'Dr. Ricardo Menezes',spec:'Cardiologia',price:320,rate:4.8,reviews:204,img:'./assets/dr-ricardo.webp',alt:'Dr. Ricardo Menezes, cardiologista',crm:'CRM-SP 98.412',form:'InCor-USP · Cardiologia',conv:'Bradesco, SulAmérica',desc:'Avaliação cardiovascular, teste ergométrico e acompanhamento de hipertensão e colesterol.'},
+ {id:3,name:'Dra. Clara Nogueira',spec:'Dermatologia',price:250,rate:4.9,reviews:428,img:'./assets/dra-clara.webp',alt:'Dra. Clara Nogueira, dermatologista',badge:'new',crm:'CRM-SP 167.204',form:'Unifesp · Dermatologia',conv:'Amil, SulAmérica',desc:'Pele, cabelos e unhas: acne, manchas, procedimentos estéticos e rastreamento de câncer de pele.'},
+ {id:4,name:'Dr. Marcos Tavares',spec:'Ortopedia',price:280,rate:4.7,reviews:167,img:'./assets/dr-marcos.webp',alt:'Dr. Marcos Tavares, ortopedista',crm:'CRM-SP 121.877',form:'Santa Casa · Ortopedia',conv:'Bradesco, Amil',desc:'Dor nas articulações, lesões esportivas e postura — diagnóstico preciso e tratamento conservador sempre que possível.'},
+ {id:5,name:'Dr. Rafael Torres',spec:'Pediatria',price:200,rate:5.0,reviews:511,img:'./assets/dr-rafael.webp',alt:'Dr. Rafael Torres, pediatra',badge:'open',crm:'CRM-SP 183.540',form:'UFRJ · Pediatria',conv:'Amil, Bradesco, SulAmérica',desc:'Acompanhamento do desenvolvimento, vacinação e orientações aos pais em linguagem clara e acolhedora.'},
+ {id:6,name:'Dr. Paulo Antunes',spec:'Clínica Geral',price:160,rate:4.6,reviews:98,img:'./assets/dr-paulo.webp',alt:'Dr. Paulo Antunes, clínica geral',crm:'CRM-SP 76.219',form:'UFMG · Clínica Médica',conv:'SulAmérica',desc:'Consultas objetivas e diretas: sintomas agudos, renovação de receitas e encaminhamentos quando necessários.'},
+ {id:7,name:'Dra. Beatriz Lemos',spec:'Ginecologia',price:240,rate:4.8,reviews:276,img:'./assets/dra-beatriz.webp',alt:'Dra. Beatriz Lemos, ginecologista',crm:'CRM-SP 154.663',form:'FMUSP · Ginecologia',conv:'Amil, Bradesco',desc:'Saúde da mulher em todas as fases: prevenção, contracepção, ultrassom e acompanhamento gestacional.'},
+ {id:8,name:'Dr. Felipe Duarte',spec:'Oftalmologia',price:220,rate:4.7,reviews:189,img:'./assets/dr-felipe.webp',alt:'Dr. Felipe Duarte, oftalmologista',crm:'CRM-SP 132.908',form:'Unicamp · Oftalmologia',conv:'SulAmérica, Amil',desc:'Exame oftalmológico completo, óculos e lentes, glaucoma e catarata com tecnologia de ponta.'}
+];
+var state={cat:'Todas',q:'',sort:'featured',favOnly:false,favs:new Set(),agenda:new Set()};
+var $=function(s){return document.querySelector(s)};
+var grid=$('#grid'),pillsEl=$('#pills'),searchInput=$('#searchInput'),searchBox=$('#searchBox');
+var sheet=$('#sheet'),scrim=$('#scrim'),sheetBody=$('#sheetBody'),sheetSticky=$('#sheetSticky');
+var sheetKicker=$('#sheetKicker'),sheetTitle=$('#sheetTitle'),toastEl=$('#toast');
+var lastFocus=null,toastTimer=null;
+var fmt=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})};
+var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+var star='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>';
+var heart='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+var calPlus='<svg class="ic-cal" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 13v4M10 15h4"/></svg>';
+var check='<svg class="ic-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+var waIcon='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>';
+
+/* UTM + tracking nos links WhatsApp existentes */
+var utm=new URLSearchParams(location.search);
+function waLink(msg,content){
+  var p=new URLSearchParams({text:msg,type:'phone_number',app_absent:'0'});
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(utm.get(k))p.set(k,utm.get(k))});
+  return WA+'?'+p.toString();
+}
+document.querySelectorAll('[data-whatsapp]').forEach(function(a){
+  a.href=waLink(a.dataset.msg||'',a.dataset.content);
+  a.target='_blank';a.rel='noopener';
+  a.addEventListener('click',function(){trackWA(a.dataset.content)});
+});
+function trackWA(content){
+  if(window.fbq)fbq('trackCustom','whatsapp_click',{content_name:content||''});
+}
+
+/* ---------- pills ---------- */
+var cats=['Todas'].concat(PRODUCTS.reduce(function(a,p){return a.includes(p.spec)?a:a.concat(p.spec)},[]));
+pillsEl.innerHTML=cats.map(function(c){return '<button class="pill" data-cat="'+c+'" aria-pressed="'+(c==='Todas')+'" type="button">'+c+'</button>'}).join('');
+pillsEl.addEventListener('click',function(e){
+  var b=e.target.closest('.pill');if(!b)return;
+  state.cat=b.dataset.cat;
+  pillsEl.querySelectorAll('.pill').forEach(function(p){p.setAttribute('aria-pressed',p===b?'true':'false')});
+  render();
+});
+
+/* ---------- grid ---------- */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en,i){if(en.isIntersecting){setTimeout(function(){en.target.classList.add('in')},Math.min(i*70,350));io.unobserve(en.target)}})},{rootMargin:'-8% 0px'}):null;
+function filtered(){
+  var list=PRODUCTS.filter(function(p){
+    if(state.cat!=='Todas'&&p.spec!==state.cat)return false;
+    if(state.favOnly&&!state.favs.has(p.id))return false;
+    if(state.q&&!norm(p.name+' '+p.spec).includes(norm(state.q)))return false;
+    return true;
+  });
+  if(state.sort==='price')list.sort(function(a,b){return a.price-b.price});
+  if(state.sort==='rating')list.sort(function(a,b){return b.rate-a.rate||b.reviews-a.reviews});
+  return list;
+}
+function render(){
+  var list=filtered();
+  if(!list.length){
+    grid.innerHTML='<div class="empty"><strong>Nenhum médico encontrado</strong>Ajuste a busca ou limpe os filtros.<br><button class="see-all" id="emptyClear" type="button" style="margin-top:8px">Limpar filtros</button></div>';
+    var c=$('#emptyClear');if(c)c.addEventListener('click',clearFilters);
+    return;
+  }
+  grid.innerHTML=list.map(function(p,i){
+    var tag=p.badge==='new'?'<span class="tag tag-new">Novo</span>':p.badge==='open'?'<span class="tag tag-open">Agenda aberta</span>':'';
+    return '<article class="card'+(io?' reveal-init':'')+'" data-id="'+p.id+'" tabindex="0" role="button" aria-label="Ver perfil de '+p.name+'">'
+      +'<div class="card-media"><img src="'+p.img+'" alt="'+p.alt+'" width="640" height="448" loading="lazy" decoding="async">'
+      +tag
+      +'<button class="fav-btn'+(state.favs.has(p.id)?' is-fav':'')+'" data-fav="'+p.id+'" aria-pressed="'+state.favs.has(p.id)+'" aria-label="Favoritar '+p.name+'" type="button">'+heart+'</button></div>'
+      +'<div class="card-body"><h3>'+p.name+'</h3><p class="card-spec">'+p.spec+'</p>'
+      +'<div class="rate">'+star+'<span>'+p.rate.toFixed(1).replace('.',',')+' ('+p.reviews+')</span></div>'
+      +'<div class="card-row"><span class="price">'+fmt(p.price)+'<small>por consulta</small></span>'
+      +'<button class="add-btn'+(state.agenda.has(p.id)?' is-added':'')+'" data-add="'+p.id+'" aria-pressed="'+state.agenda.has(p.id)+'" aria-label="'+(state.agenda.has(p.id)?'Remover':'Agendar')+' '+p.name+'" type="button">'+calPlus+check+'</button></div>'
+      +'</div></article>';
+  }).join('');
+  if(io)grid.querySelectorAll('.card').forEach(function(c){io.observe(c)});
+}
+function clearFilters(){
+  state.q='';state.cat='Todas';state.favOnly=false;
+  searchInput.value='';searchBox.classList.remove('has-q');
+  $('#favToggle').setAttribute('aria-pressed','false');
+  pillsEl.querySelectorAll('.pill').forEach(function(p){p.setAttribute('aria-pressed',p.dataset.cat==='Todas'?'true':'false')});
+  render();
+}
+
+/* ---------- favoritos / agenda ---------- */
+function syncBadges(popBadge){
+  var n=state.agenda.size,b=$('#agendaBadge');
+  b.textContent=n;b.classList.toggle('show',n>0);
+  if(popBadge&&n>0){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  $('#favDot').classList.toggle('show',state.favs.size>0);
+  $('#favToggle').classList.toggle('has-fav',state.favs.size>0);
+}
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show')},2200);
+}
+function toggleFav(id,btn){
+  if(state.favs.has(id))state.favs.delete(id);else state.favs.add(id);
+  if(navigator.vibrate)navigator.vibrate(state.favs.has(id)?[10,30,6]:8);
+  document.querySelectorAll('[data-fav="'+id+'"]').forEach(function(b){
+    b.classList.toggle('is-fav',state.favs.has(id));b.setAttribute('aria-pressed',state.favs.has(id));
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  });
+  syncBadges(false);
+  if(state.favOnly)render();
+  var qv=$('#sheet .qv-fav');if(qv&&+qv.dataset.fav===id){qv.classList.toggle('is-fav',state.favs.has(id))}
+}
+function flyToAgenda(fromEl){
+  var target=document.querySelector('[data-nav="agenda"]');if(!fromEl||!target)return;
+  var a=fromEl.getBoundingClientRect(),b=target.getBoundingClientRect();
+  var d=document.createElement('div');d.className='fly-dot';
+  d.style.left=(a.left+a.width/2-7)+'px';d.style.top=(a.top+a.height/2-7)+'px';
+  document.body.appendChild(d);
+  var dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  var anim=d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*0.6+'px,'+(dy-40)+'px) scale(.8)',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.35)',opacity:.6}],{duration:640,easing:'cubic-bezier(.32,.72,0,1)'});
+  anim.onfinish=function(){d.remove();syncBadges(true)};
+}
+function toggleAgenda(id,btn){
+  var added=!state.agenda.has(id);
+  if(added)state.agenda.add(id);else state.agenda.delete(id);
+  document.querySelectorAll('[data-add="'+id+'"]').forEach(function(b){
+    b.classList.toggle('is-added',added);b.setAttribute('aria-pressed',added);
+  });
+  if(added&&btn){flyToAgenda(btn);toast('Adicionado à sua agenda!')}else{syncBadges(false);toast(added?'Adicionado à sua agenda!':'Removido da agenda')}
+  if(window.fbq&&added)fbq('trackCustom','add_to_agenda_demo',{content_ids:[id]});
+}
+grid.addEventListener('click',function(e){
+  var fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(+fav.dataset.fav,fav);return}
+  var add=e.target.closest('[data-add]');if(add){e.stopPropagation();toggleAgenda(+add.dataset.add,add);return}
+  var card=e.target.closest('.card');if(card)openQuickView(+card.dataset.id,card);
+});
+grid.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();openQuickView(+e.target.dataset.id,e.target)}
+});
+
+/* ---------- busca / filtros / ordenação ---------- */
+searchInput.addEventListener('input',function(){
+  state.q=searchInput.value.trim();
+  searchBox.classList.toggle('has-q',!!state.q);
+  render();
+});
+$('#searchClear').addEventListener('click',function(){state.q='';searchInput.value='';searchBox.classList.remove('has-q');render();searchInput.focus()});
+$('#favToggle').addEventListener('click',function(){
+  state.favOnly=!state.favOnly;
+  this.setAttribute('aria-pressed',state.favOnly);
+  render();
+});
+document.querySelector('.sort-bar').addEventListener('click',function(e){
+  var b=e.target.closest('.sort-chip');if(!b)return;
+  state.sort=b.dataset.sort;
+  this.querySelectorAll('.sort-chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+  render();
+});
+$('#seeAll').addEventListener('click',clearFilters);
+$('#heroBtn').addEventListener('click',function(){$('#equipeTitle').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ---------- sheet genérica ---------- */
+function lockScroll(on){document.body.style.overflow=on?'hidden':''}
+function openSheet(kicker,title){
+  lastFocus=document.activeElement;
+  sheetKicker.textContent=kicker;sheetTitle.textContent=title;
+  sheet.hidden=false;sheetBody.innerHTML='';sheetSticky.hidden=true;sheetSticky.innerHTML='';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open');scrim.classList.add('show')})});
+  sheet.classList.remove('dragging','settling');sheet.style.transform='';
+  lockScroll(true);
+  setTimeout(function(){$('#sheetClose').focus()},80);
+}
+function closeSheet(){
+  sheet.classList.remove('open');scrim.classList.remove('show');
+  setTimeout(function(){sheet.hidden=true;sheet.style.transform='';lockScroll(false);if(lastFocus)lastFocus.focus()},460);
+}
+$('#sheetClose').addEventListener('click',closeSheet);
+scrim.addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){
+  if(sheet.hidden)return;
+  if(e.key==='Escape')closeSheet();
+  if(e.key==='Tab'){
+    var f=sheet.querySelectorAll('button,a[href],input,[tabindex]:not([tabindex="-1"])');
+    var list=Array.prototype.filter.call(f,function(el){return el.offsetParent!==null});
+    if(!list.length)return;
+    var first=list[0],last=list[list.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+/* arraste com rubber-band + velocidade (touch) */
+(function(){
+  var grab=$('#grab'),startY=0,curY=0,t0=0,dragging=false;
+  grab.addEventListener('pointerdown',function(e){
+    dragging=true;startY=e.clientY;curY=0;t0=performance.now();
+    grab.setPointerCapture(e.pointerId);sheet.classList.add('dragging');
+  });
+  grab.addEventListener('pointermove',function(e){
+    if(!dragging)return;curY=e.clientY-startY;
+    var y=curY<0?curY*0.25:curY;
+    sheet.style.transform='translateY('+y+'px)';
+  });
+  function end(){
+    if(!dragging)return;dragging=false;sheet.classList.remove('dragging');
+    var dt=Math.max(performance.now()-t0,1),vel=curY/dt;
+    sheet.classList.add('settling');
+    if(curY>120||vel>0.6){closeSheet()}else{sheet.style.transform='';setTimeout(function(){sheet.classList.remove('settling')},520)}
+  }
+  grab.addEventListener('pointerup',end);grab.addEventListener('pointercancel',end);
+})();
+
+function openQuickView(id,fromEl){
+  var p=PRODUCTS.find(function(x){return x.id===id});if(!p)return;
+  openSheet(p.spec,p.name);
+  sheetBody.innerHTML=
+    '<div class="qv-media"><img src="'+p.img+'" alt="'+p.alt+'" width="640" height="480"></div>'
+    +'<div class="rate" style="font-size:var(--fs-sm)">'+star+'<span>'+p.rate.toFixed(1).replace('.',',')+' · '+p.reviews+' avaliações</span></div>'
+    +'<div class="qv-chips"><span class="chip">CRM ativo</span><span class="chip">Aceita convênio</span><span class="chip">Retorno 30 dias</span></div>'
+    +'<div class="qv-price">'+fmt(p.price)+' <small>/ consulta</small></div>'
+    +'<p class="qv-desc">'+p.desc+'</p>'
+    +'<dl class="specs">'
+    +'<div><dt>Especialidade</dt><dd>'+p.spec+'</dd></div>'
+    +'<div><dt>Registro</dt><dd>'+p.crm+'</dd></div>'
+    +'<div><dt>Formação</dt><dd>'+p.form+'</dd></div>'
+    +'<div><dt>Convênios</dt><dd>'+p.conv+'</dd></div>'
+    +'</dl>';
+  var added=state.agenda.has(p.id);
+  sheetSticky.innerHTML='<div class="qv-actions">'
+    +'<a class="cta-wa" id="qvWa" target="_blank" rel="noopener" href="'+waLink('Olá! Quero agendar uma consulta com '+p.name+' ('+p.spec+'). Pode me passar os horários disponíveis?','quickview-'+p.id)+'">'+waIcon+'Agendar no WhatsApp</a>'
+    +'<button class="qv-fav'+(state.favs.has(p.id)?' is-fav':'')+'" data-fav="'+p.id+'" aria-pressed="'+state.favs.has(p.id)+'" aria-label="Favoritar '+p.name+'" type="button">'+heart+'</button>'
+    +'</div>'
+    +'<button class="see-all" id="qvAdd" type="button" style="display:block;margin:var(--sp-3) auto 0">'
+    +(added?'Remover da minha agenda':'Adicionar à minha agenda')+'</button>';
+  sheetSticky.hidden=false;
+  $('#qvWa').addEventListener('click',function(){trackWA('quickview-'+p.id)});
+  sheetSticky.querySelector('.qv-fav').addEventListener('click',function(){toggleFav(p.id,this)});
+  $('#qvAdd').addEventListener('click',function(){toggleAgenda(p.id,null);this.textContent=state.agenda.has(p.id)?'Remover da minha agenda':'Adicionar à minha agenda'});
+}
+function openAgenda(){
+  openSheet('Sua seleção','Minha agenda');
+  if(!state.agenda.size){
+    sheetBody.innerHTML='<div class="agenda-empty"><strong style="display:block;font-size:var(--fs-title);color:var(--ink);margin-bottom:var(--sp-1)">Sua agenda está vazia</strong>Toque no botão <strong>+</strong> de um médico para agendar.</div>';
+    sheetSticky.hidden=true;return;
+  }
+  var items=PRODUCTS.filter(function(p){return state.agenda.has(p.id)});
+  var total=items.reduce(function(s,p){return s+p.price},0);
+  sheetBody.innerHTML=items.map(function(p){
+    return '<div class="agenda-item"><img src="'+p.img+'" alt="" width="56" height="56" loading="lazy">'
+      +'<div><div class="ai-name">'+p.name+'</div><div class="ai-spec">'+p.spec+'</div></div>'
+      +'<div class="ai-price">'+fmt(p.price)+'<small>por consulta</small></div>'
+      +'<button class="ai-rm" data-rm="'+p.id+'" aria-label="Remover '+p.name+'" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+  }).join('')
+  +'<div class="total-row"><span>Total estimado</span><output>'+fmt(total)+'</output></div>'
+  +'<p style="color:var(--muted);font-size:var(--fs-sm);margin:0 0 var(--sp-2)">Confirme horários e convênios no próximo passo — sem pagamento agora.</p>';
+  var msg='Olá! Quero agendar consulta(s):\n'+items.map(function(p){return '• '+p.name+' ('+p.spec+') — '+fmt(p.price)}).join('\n')+'\nTotal estimado: '+fmt(total)+'. Pode confirmar os horários?';
+  sheetSticky.innerHTML='<a class="cta-wa" id="agendaWa" target="_blank" rel="noopener" href="'+waLink(msg,'agenda')+'">'+waIcon+'Confirmar pelo WhatsApp</a>';
+  sheetSticky.hidden=false;
+  $('#agendaWa').addEventListener('click',function(){trackWA('agenda')});
+  sheetBody.querySelectorAll('[data-rm]').forEach(function(b){
+    b.addEventListener('click',function(){toggleAgenda(+b.dataset.rm,null);openAgenda()});
+  });
+}
+function openDemo(){
+  openSheet('Demonstração Klimadev','Uma clínica assim, para você');
+  sheetBody.innerHTML='<p class="demo-sheet-txt">Esta é uma <strong>demonstração</strong> do catálogo que a Klimadev cria para clínicas: equipe, especialidades, agendamento pelo WhatsApp e botão de ação — <strong>pronto em até 48h</strong>, sem mensalidade escondida.</p>'
+    +'<div class="demo-price"><div><b>R$ 290</b><span>ativação única</span></div><div><b>R$ 39</b><span>por mês, sem fidelidade</span></div></div>'
+    +'<p class="demo-sheet-txt">Médicos, valores e avaliações exibidos são fictícios.</p>';
+  sheetSticky.innerHTML='<a class="cta-wa" id="demoWa" target="_blank" rel="noopener" href="'+waLink('Olá! Vi a demonstração da Serena Saúde e quero uma clínica assim para o meu negócio.','demo-sheet')+'">'+waIcon+'Quero a minha pelo WhatsApp</a>';
+  sheetSticky.hidden=false;
+  $('#demoWa').addEventListener('click',function(){trackWA('demo-sheet')});
+}
+
+/* ---------- navegação inferior ---------- */
+function setActive(name){
+  document.querySelectorAll('.nav-item').forEach(function(n){
+    if(n.dataset.nav===name)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
+  });
+}
+document.querySelector('.bottom-nav').addEventListener('click',function(e){
+  var b=e.target.closest('.nav-item');if(!b)return;
+  var n=b.dataset.nav;setActive(n);
+  if(n==='home'){clearFilters();scrollTo({top:0,behavior:'smooth'})}
+  if(n==='areas'){searchInput.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'})}
+  if(n==='fav'){state.favOnly=true;$('#favToggle').setAttribute('aria-pressed','true');render();$('#equipeTitle').scrollIntoView({behavior:'smooth'})}
+  if(n==='agenda'){openDemoAgendaOrSheet()}
+  if(n==='sobre'){$('#comoFuncionaTitle').scrollIntoView({behavior:'smooth'})}
+});
+function openDemoAgendaOrSheet(){
+  /* mesma lógica do conceito: agenda cheia → confirmação via sheet demo */
+  if(state.agenda.size)openAgenda();else openAgenda();
+}
+
+/* ---------- header esconde ao rolar (pointer coarse) ---------- */
+(function(){
+  if(!window.matchMedia('(pointer: coarse)').matches)return;
+  var header=$('#appHeader'),lastY=0,ticking=false;
+  addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var y=scrollY;
+      header.classList.toggle('is-scrolled',y>8);
+      if(y>140&&y>lastY+4)header.classList.add('is-hidden');
+      else if(y<lastY-4)header.classList.remove('is-hidden');
+      lastY=y;ticking=false;
+    });
+  },{passive:true});
+})();
+
+render();syncBadges(false);
+})();
+</script>
+</body>
+</html>

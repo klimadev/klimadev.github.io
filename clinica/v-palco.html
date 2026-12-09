@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAFAF7">
+<title>Serena Saúde — Quem cuida de você?</title>
+<style>
+:root{--paper:#FAFAF7;--ink:#102A33;--petrol:#0B4F6C;--mint:#D7F0EA;--sun:#FFCF56;--muted:#5D7280;--line:#DCE8EC;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit}:focus-visible{outline:3px solid var(--petrol);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1080px;margin:auto;padding:0 18px;display:flex;flex-direction:column;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 12px}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:19px}.brand span{background:var(--sun);padding:1px 7px;border-radius:6px}
+.count{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--petrol);background:var(--mint);padding:8px 12px;border-radius:999px}
+h1{font-size:clamp(34px,8.5vw,58px);line-height:1.0;letter-spacing:-.03em;font-weight:800;margin:6px 0 4px}
+h1 em{font-style:normal;color:var(--petrol)}
+.sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.stage{display:grid;grid-template-columns:44% 56%;flex:1;min-height:380px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.list{display:flex;flex-direction:column}
+.ditem{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:56px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.ditem:last-child{border-bottom:0}
+.ditem .n1{font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.2}
+.ditem .n2{font-size:12px;color:var(--muted);font-weight:600}
+.ditem .n2 b{color:var(--petrol)}
+.ditem[aria-selected="true"]{background:var(--petrol);color:#fff}
+.ditem[aria-selected="true"] .n2{color:var(--mint)}
+.ditem[aria-selected="true"] .n2 b{color:var(--sun)}
+.ditem:active{transform:scale(.99)}
+.portrait{position:relative;background:var(--mint);min-height:380px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.portrait .tag{position:absolute;left:12px;bottom:12px;background:rgba(250,250,247,.94);border-radius:14px;padding:10px 13px;max-width:calc(100% - 24px)}
+.portrait .tag b{display:block;font-size:16px;line-height:1.2}
+.portrait .tag span{font-size:12px;color:var(--muted);font-weight:700}
+.dock{display:flex;gap:12px;align-items:center;margin:14px 0 calc(16px + env(safe-area-inset-bottom))}
+.dock .info{flex:1;min-width:0}
+.dock .info b{display:block;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.dock .info span{font-size:13px;color:var(--muted);line-height:1.35}
+.cta{flex:0 0 auto;background:var(--petrol);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px 22px;border-radius:999px;white-space:nowrap}
+.cta:active{transform:scale(.97)}
+@media(max-width:359px){.ditem .n1{font-size:14px}.ditem{min-height:52px}.cta{padding:15px 17px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">SERENA <span>SAÚDE</span></div><span class="count">8 ESPECIALISTAS</span></header>
+<h1>Quem cuida <em>de você?</em></h1>
+<p class="sub">Toque em um nome — o retrato e o agendamento mudam na hora.</p>
+<div class="stage">
+  <div class="list" role="tablist" aria-label="Especialistas" id="list"></div>
+  <div class="portrait">
+    <img id="photo" src="./assets/dra-helena.webp" width="800" height="600" alt="Retrato do especialista selecionado">
+    <div class="tag"><b id="tName">Dra. Helena Vasconcellos</b><span id="tSpec">Clínica Geral · ★ 4,9</span></div>
+  </div>
+</div>
+<div class="dock">
+  <div class="info"><b id="dName">Dra. Helena Vasconcellos</b><span id="dSpec">Clínica Geral · R$ 180 por consulta</span></div>
+  <a class="cta" id="dCta" href="#">Agendar · R$ 180</a>
+</div>
+</div>
+<script>
+const WA='https://wa.me/555199309404?text=';
+const DOCS=[
+['Helena','Dra. Helena Vasconcellos','Clínica Geral',180,'./assets/dra-helena.webp','4,9 (612)'],
+['Ricardo','Dr. Ricardo Menezes','Cardiologia',320,'./assets/dr-ricardo.webp','4,8 (204)'],
+['Clara','Dra. Clara Nogueira','Dermatologia',250,'./assets/dra-clara.webp','4,9 (428)'],
+['Marcos','Dr. Marcos Tavares','Ortopedia',280,'./assets/dr-marcos.webp','4,7 (167)'],
+['Rafael','Dr. Rafael Torres','Pediatria',200,'./assets/dr-rafael.webp','5,0 (511)'],
+['Paulo','Dr. Paulo Antunes','Clínica Geral',160,'./assets/dr-paulo.webp','4,6 (98)'],
+['Beatriz','Dra. Beatriz Lemos','Ginecologia',240,'./assets/dra-beatriz.webp','4,8 (276)'],
+['Felipe','Dr. Felipe Duarte','Oftalmologia',220,'./assets/dr-felipe.webp','4,7 (189)']];
+const money=v=>'R$ '+v;
+const list=document.getElementById('list');
+list.innerHTML=DOCS.map(function(d,i){return '<button type="button" role="tab" class="ditem" data-i="'+i+'" aria-selected="false"><span class="n1">'+d[0]+'</span><span class="n2">'+d[2]+' · <b>'+money(d[3])+'</b></span></button>'}).join('');
+const photo=document.getElementById('photo');
+function show(i){
+  const d=DOCS[i];
+  photo.src=d[4]; photo.alt='Retrato de '+d[1]+', '+d[2].toLowerCase();
+  document.getElementById('tName').textContent=d[1];
+  document.getElementById('tSpec').textContent=d[2]+' · ★ '+d[5];
+  document.getElementById('dName').textContent=d[1];
+  document.getElementById('dSpec').textContent=d[2]+' · '+money(d[3])+' por consulta';
+  const cta=document.getElementById('dCta');
+  cta.textContent='Agendar · '+money(d[3]);
+  cta.href=WA+encodeURIComponent('Olá! Quero agendar com '+d[1]+' ('+d[2]+') — '+money(d[3])+'. Vim pela página Quem Cuida de Você.');
+  list.querySelectorAll('.ditem').forEach(function(b,j){b.setAttribute('aria-selected', j===i?'true':'false')});
+}
+list.addEventListener('click',function(e){const b=e.target.closest('.ditem'); if(b) show(+b.dataset.i)});
+show(0);
+</script>
+</body>
+</html>

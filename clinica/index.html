@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>Serena Saúde — 7 arquiteturas para a sua clínica</title>
+<meta name="description" content="Sete direções de página para a clínica: editorial, privado, família, ousada, palco, cena e catálogo. Abra, compare e tire o print.">
+<style>
+:root{--bg:#101820;--panel:#18222E;--ink:#F4F2EA;--muted:#9FB0BE;--lime:#C6F16D;--gold:#D4AF6A;--line:rgba(244,242,234,.16);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span{color:var(--lime)}
+.pill{font-size:11px;font-weight:800;letter-spacing:.1em;border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted)}
+h1{font-size:clamp(38px,9vw,76px);line-height:1.02;letter-spacing:-.03em;margin:32px 0 12px;font-weight:900}
+h1 em{font:italic 400 1em var(--serif);color:var(--gold)}
+.lede{color:var(--muted);max-width:56ch;margin:0 0 10px;font-size:17px}
+.how{font-size:14px;color:var(--muted);margin:0 0 26px}.how b{color:var(--ink)}
+.grid{display:grid;gap:16px;padding-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
+.card .shot{display:block;background:#0B1420}
+.card .shot img{width:100%;height:200px;object-fit:cover;object-position:top center;display:block}
+.card .b{padding:18px 18px 20px}
+.n{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--lime)}
+.card h2{margin:6px 0 6px;font-size:25px;letter-spacing:-.02em}
+.card p{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:52ch}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);margin:0 6px 14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.open{background:var(--lime);color:#101820;text-decoration:none;font-weight:900;padding:13px 20px;border-radius:999px}
+.open:active{transform:scale(.97)}
+.print{border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px}
+.print:active{transform:scale(.97)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}.card .shot img{height:230px}.card:first-child{grid-column:span 2}.card:first-child .shot img{height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">SERENA<span>.</span></div><span class="pill">7 ARQUITETURAS · DEMO</span></header>
+<h1>Sua clínica pode ser <em>assim.</em></h1>
+<p class="lede">Sete páginas completas e clicáveis para a mesma clínica fictícia. Nenhuma é cópia da outra — cada uma vende para um tipo de dono.</p>
+<p class="how"><b>Como usar para vender:</b> abra a variante, tire o screenshot do celular (ou baixe o print abaixo) e envie junto com o link.</p>
+<main class="grid" id="grid"></main>
+<p class="note">Médicos, preços e fotos são fictícios (banco de imagens). WhatsApp aponta para a demonstração.</p>
+<footer><span>Serena Saúde · Demonstração comercial</span><span>clínica/prints = screenshots prontos</span></footer>
+</div>
+<script>
+const V=[
+{n:'01',name:'Editorial — “Saúde com tempo”',file:'v-editorial.html',shot:'prints/p-editorial.png',tags:['Papel quente','Serifada','Índice numerado'],desc:'Revista de cuidado: capa, índice de especialidades e equipe. Passa confiança calma — clínica boutique, medicina integrativa, dono que odeia “site de propaganda”.'},
+{n:'02',name:'Privado — “Sua saúde, prioridade”',file:'v-privado.html',shot:'prints/p-privado.png',tags:['Preto + dourado','Concierge','Premium'],desc:'Noite e ouro: o print mais caro da leva. Para clínica que quer cobrar mais — membresia, convênio alto, paciente que paga por discrição e pontualidade.'},
+{n:'03',name:'Família — “Sem espera, sem burocracia”',file:'v-familia.html',shot:'prints/p-familia.png',tags:['Claro e solar','Carrossel','1 minuto'],desc:'Cores vivas, “1 min”, passos em 3 cliques. A que qualquer dono de clínica popular entende em 3 segundos — e a mais fácil de vender no print.'},
+{n:'04',name:'Ousada — “Médico em 1 toque”',file:'v-brutal.html',shot:'prints/p-brutal.png',tags:['Tipo gigante','Marquee','Lima sobre preto'],desc:'Cartaz, não página: tipografia enorme, faixa rolante de especialidades e lista direta. Para clínica jovem, estética/orto ou dono que quer ser lembrado.'},
+{n:'06',name:'Palco — “Quem cuida de você?”',file:'v-palco.html',shot:'prints/p-palco.png',tags:['Split interativo','TOP1 do Kimi','Print = demo'],desc:'Índice à esquerda, retrato gigante à direita: tocar num nome troca toda a cena. Um único print mostra equipe, preços e agendamento — parece produto acabado.'},
+{n:'07',name:'Cena — foto cheia + dock',file:'v-cena.html',shot:'prints/p-cena.png',tags:['Full-bleed','Cinematográfica','1 médico por vez'],desc:'Campanha de clínica grande: rosto em tela cheia, promessa curta e dock de agendamento. Cinco médicos em carrossel, zero grade de produtos.'},
+{n:'05',name:'Catálogo interativo',file:'v-catalogo.html',shot:'',tags:['Busca + filtros','Agenda','Full app'],desc:'A versão “app”: busca, especialidades, favoritos e agendamento. Útil quando o cliente quer ver função — não só capa bonita.'}];
+document.getElementById('grid').innerHTML=V.map(function(v){
+  var shot=v.shot?'<a class="shot" href="./'+v.shot+'" target="_blank" rel="noopener" aria-label="Print mobile de '+v.name+'"><img src="./'+v.shot+'" width="390" height="844" loading="lazy" alt="Print mobile: '+v.name+'"></a>':'';
+  var dl=v.shot?'<a class="print" href="./'+v.shot+'" download>Baixar print</a>':'';
+  return '<article class="card">'+shot+'<div class="b"><span class="n">'+v.n+'</span><h2>'+v.name+'</h2><p>'+v.desc+'</p><div>'+v.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div><div class="actions"><a class="open" href="./'+v.file+'">Abrir variante →</a>'+dl+'</div></div></article>';
+}).join('');
+</script>
+</body>
+</html>

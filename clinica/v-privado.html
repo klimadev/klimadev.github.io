@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1420">
+<title>Serena Saúde — Concierge médico privado</title>
+<style>
+:root{--bg:#0B1420;--panel:#111E2E;--ink:#F2EFE6;--muted:#A7B4C2;--gold:#D4AF6A;--gold-2:#F0D9A8;--teal:#2DD4BF;--line:rgba(242,239,230,.14);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:.34em;font-weight:700;font-size:13px}.brand small{display:block;letter-spacing:.18em;color:var(--gold);font-size:10px;margin-top:4px}
+.pill{font-size:11px;letter-spacing:.1em;border:1px solid var(--gold);color:var(--gold-2);padding:8px 12px;border-radius:999px}
+.hero{padding:38px 0 8px;text-align:center}
+.eyebrow{color:var(--gold);letter-spacing:.3em;font-size:11px;font-weight:700;text-transform:uppercase}
+h1{font:400 clamp(48px,12vw,104px)/1.02 var(--serif);margin:18px auto 16px;max-width:12ch;letter-spacing:-.01em}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold-2),var(--gold) 55%,#9A7B3F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:44ch;margin:0 auto 26px;font-size:17px}
+.cta{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#241A05;font-weight:800;font-size:17px;text-decoration:none;padding:17px 28px;border-radius:999px;box-shadow:0 16px 40px rgba(212,175,106,.28)}
+.cta:active{transform:scale(.97)}
+.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:13px}
+.trust span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.03)}
+.photo{margin:32px 0 0;position:relative}
+.photo img{width:100%;height:clamp(320px,62vw,560px);object-fit:cover;object-position:center 25%;display:block;border-radius:24px;border:1px solid var(--line)}
+.photo .float{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(11,20,32,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.float b{font-family:var(--serif);font-weight:400;font-size:19px}.float small{color:var(--muted);display:block;font-size:12px;margin-top:2px}
+.float .go{color:var(--gold-2);font-weight:800;white-space:nowrap;text-decoration:none}
+h2{font:400 clamp(28px,7vw,46px)/1.08 var(--serif);margin:48px 0 8px;text-align:center}
+h2 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--muted);text-align:center;margin:0 auto 22px;max-width:46ch}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:118px 1fr auto;min-height:118px}
+.card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .b{padding:16px 6px 16px 16px}.card h3{margin:0;font:400 20px/1.2 var(--serif)}.card p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.card .act{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding:16px 16px 16px 8px;text-align:right}
+.card .price{font-weight:800;color:var(--gold-2)}.card .book{color:var(--bg);background:var(--gold);text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px}
+.note{border:1px solid var(--line);border-radius:20px;padding:22px;margin:26px 0 0;background:linear-gradient(160deg,rgba(212,175,106,.12),transparent 60%)}
+.note p{font:italic 400 21px/1.45 var(--serif);margin:0}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:20px 0 calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.card{grid-template-columns:140px 1fr auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">SERENA<small>SAÚDE · PRIVÉ</small></div><span class="pill">MEMBROS &amp; CONVÊNIOS</span></header>
+<section class="hero">
+<p class="eyebrow">Clínica integrativa · Atendimento privado</p>
+<h1>Sua saúde, <em>tratada como prioridade.</em></h1>
+<p class="lede">Agenda enxuta, médicos que conhecem seu histórico e confirmação em minutos pelo WhatsApp. Sem fila, sem pressa.</p>
+<a class="cta" href="https://wa.me/555199309404?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta%20na%20Serena%20Sa%C3%BAde%20(privado).">Agendar minha consulta →</a>
+<div class="trust"><span>★ 4,9 · 2.140 avaliações</span><span>Retorno em 30 dias</span><span>Amil · Bradesco · SulAmérica</span></div>
+<div class="photo">
+<img src="./assets/hero-clinica-1280.webp" width="1280" height="853" alt="Atendimento na Serena Saúde">
+<div class="float"><div><b>Primeira consulta hoje</b><small>Horários abertos esta semana</small></div><a class="go" href="https://wa.me/555199309404?text=Ol%C3%A1!%20Quais%20hor%C3%A1rios%20de%20primeira%20consulta%20esta%20semana%3F">Ver horários →</a></div>
+</div>
+</section>
+
+<h2 id="medicos">Corpo clínico <em>selecionado</em></h2>
+<p class="sub">Especialistas escolhidos a mão. Escolha o seu e confirme em um toque.</p>
+<div class="grid" id="grid"></div>
+
+<div class="note"><p>“Discrição, pontualidade e o médico certo na primeira vez — exatamente o que eu procurava.”</p><p style="font:600 12px var(--sans);color:var(--muted);font-style:normal;margin-top:10px;letter-spacing:.08em">PACIENTE SERENA PRIVÉ</p></div>
+<footer><span>Serena Saúde Privé · Demonstração — médicos fictícios</span><span>Consulta particular ou convênio</span></footer>
+</div>
+<script>
+const WA='https://wa.me/555199309404?text=';
+const DOCS=[
+['Dra. Helena Vasconcellos','Clínica Geral',180,'./assets/dra-helena.webp','CRM-SP 142.308 · 4,9 (612)'],
+['Dr. Ricardo Menezes','Cardiologia',320,'./assets/dr-ricardo.webp','InCor-USP · 4,8 (204)'],
+['Dra. Clara Nogueira','Dermatologia',250,'./assets/dra-clara.webp','Unifesp · 4,9 (428)'],
+['Dr. Marcos Tavares','Ortopedia',280,'./assets/dr-marcos.webp','Santa Casa · 4,7 (167)'],
+['Dr. Rafael Torres','Pediatria',200,'./assets/dr-rafael.webp','UFRJ · 5,0 (511)'],
+['Dr. Paulo Antunes','Clínica Geral',160,'./assets/dr-paulo.webp','UFMG · 4,6 (98)'],
+['Dra. Beatriz Lemos','Ginecologia',240,'./assets/dra-beatriz.webp','FMUSP · 4,8 (276)'],
+['Dr. Felipe Duarte','Oftalmologia',220,'./assets/dr-felipe.webp','Unicamp · 4,7 (189)']];
+const money=v=>'R$ '+v;
+const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — R$ '+p+' por consulta. Vim pela Serena Saúde Privé.');
+document.getElementById('grid').innerHTML=DOCS.map(d=>
+'<article class="card"><img loading="lazy" src="'+d[3]+'" width="800" height="600" alt="'+d[0]+', '+d[1].toLowerCase()+'"><div class="b"><h3>'+d[0]+'</h3><p>'+d[1]+'</p><p>'+d[4]+'</p></div><div class="act"><span class="price">'+money(d[2])+'</span><a class="book" href="'+WA+msg(d[0],d[1],d[2])+'" target="_blank" rel="noopener">Agendar</a></div></article>').join('');
+</script>
+</body>
+</html>

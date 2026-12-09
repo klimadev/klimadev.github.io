@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>Serena Saúde — Encontre seu médico</title>
+<style>
+:root{--bg:#101820;--panel:#18222E;--ink:#F4F2EA;--muted:#9FB0BE;--lime:#C6F16D;--teal:#39D0BA;--line:rgba(244,242,234,.16);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1060px;margin:auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:20px}.brand span{color:var(--lime)}
+.pill{font-size:11px;font-weight:800;letter-spacing:.1em;border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted)}
+h1{font-size:clamp(52px,14vw,118px);line-height:.9;letter-spacing:-.045em;font-weight:900;margin:34px 0 14px;text-transform:uppercase}
+h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .fill{color:var(--lime)}
+.lede{color:var(--muted);font-size:18px;max-width:38ch;margin:0 0 22px}
+.cta{display:inline-flex;gap:10px;align-items:center;background:var(--lime);color:#101820;text-decoration:none;font-weight:900;font-size:17px;padding:17px 26px;border-radius:999px}
+.cta:active{transform:scale(.97)}
+.marquee{margin:28px -18px 6px;border-block:1px solid var(--line);padding:12px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;animation:mq 22s linear infinite;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--muted)}
+.marquee b{color:var(--ink)} .marquee .dot{color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero-img{width:100%;height:clamp(260px,55vw,460px);object-fit:cover;object-position:center 26%;border-radius:22px;display:block;margin-top:18px;border:1px solid var(--line)}
+h2{font-size:clamp(30px,8vw,54px);letter-spacing:-.03em;line-height:1;margin:46px 0 6px;font-weight:900;text-transform:uppercase}
+h2 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.sub{color:var(--muted);margin:0 0 18px}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:56px 84px 1fr auto;gap:14px;align-items:center;text-decoration:none;padding:14px 4px;border-bottom:1px solid var(--line)}
+.row:hover{background:rgba(255,255,255,.03)}
+.row .n{font-weight:900;color:var(--lime);font-size:13px}
+.row img{width:84px;height:64px;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.row h3{margin:0;font-size:19px;letter-spacing:-.01em}.row p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.row .p{text-align:right;font-weight:900;white-space:nowrap}.row .p small{display:block;color:var(--lime);font-size:12px;margin-top:5px}
+.big{font-size:clamp(24px,6.5vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:38px 0 10px}
+.big em{color:var(--lime);font-style:normal}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:760px){.row{grid-template-columns:64px 120px 1fr auto}.row img{width:120px;height:84px}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">SERENA<span>.</span></div><span class="pill">CLÍNICA · DEMO</span></header>
+<h1>Encontre<br><span class="stroke">seu médico</span><br><span class="fill">em 1 toque.</span></h1>
+<p class="lede">Especialidades, preço fechado e confirmação no WhatsApp. Sem cadastro, sem fila, sem enrolação.</p>
+<a class="cta" href="#medicos">Ver médicos ↓</a>
+<div class="marquee" aria-hidden="true"><span class="track" id="mq"></span></div>
+<img class="hero-img" src="./assets/hero-clinica-1280.webp" width="1280" height="853" alt="Atendimento na Serena Saúde">
+<h2 id="medicos">Corpo <span>clínico</span></h2>
+<p class="sub">Toque no nome — abre o WhatsApp com a mensagem pronta.</p>
+<div class="list" id="list"></div>
+<p class="big">Você não precisa de <em>mais um app</em>. Precisa do médico certo, <em>hoje</em>.</p>
+<footer><span>Serena Saúde · Demonstração — médicos fictícios</span><span>Retorno em 30 dias incluso</span></footer>
+</div>
+<script>
+const WA='https://wa.me/555199309404?text=';
+const DOCS=[
+['Dra. Helena Vasconcellos','Clínica Geral',180,'./assets/dra-helena.webp','★ 4,9'],
+['Dr. Ricardo Menezes','Cardiologia',320,'./assets/dr-ricardo.webp','★ 4,8'],
+['Dra. Clara Nogueira','Dermatologia',250,'./assets/dra-clara.webp','★ 4,9'],
+['Dr. Marcos Tavares','Ortopedia',280,'./assets/dr-marcos.webp','★ 4,7'],
+['Dr. Rafael Torres','Pediatria',200,'./assets/dr-rafael.webp','★ 5,0'],
+['Dr. Paulo Antunes','Clínica Geral',160,'./assets/dr-paulo.webp','★ 4,6'],
+['Dra. Beatriz Lemos','Ginecologia',240,'./assets/dra-beatriz.webp','★ 4,8'],
+['Dr. Felipe Duarte','Oftalmologia',220,'./assets/dr-felipe.webp','★ 4,7']];
+const specs=DOCS.map(d=>d[1].toUpperCase()).join(' <span class="dot">●</span> ')+' <span class="dot">●</span> ';
+document.getElementById('mq').innerHTML='<b>SERENA SAÚDE</b> <span class="dot">●</span> '+specs+'<b>SERENA SAÚDE</b> <span class="dot">●</span> '+specs;
+const money=v=>'R$ '+v;
+const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — '+money(p)+'. Vim pelo site da Serena.');
+document.getElementById('list').innerHTML=DOCS.map((d,i)=>
+'<a class="row" href="'+WA+msg(d[0],d[1],d[2])+'" target="_blank" rel="noopener"><span class="n">'+String(i+1).padStart(2,'0')+'</span><img loading="lazy" src="'+d[3]+'" width="800" height="600" alt=""><span><h3>'+d[0]+'</h3><p>'+d[1]+' · '+d[4]+'</p></span><span class="p">'+money(d[2])+'<small>AGENDAR →</small></span></a>').join('');
+</script>
+</body>
+</html>
