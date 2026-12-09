@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFF7E8">
+<title>Serena Saúde — Descubra seu médico</title>
+<style>
+:root{--bg:#FFF7E8;--ink:#1E2A33;--mut:#63707A;--teal:#0E7A6B;--coral:#FF7A59;--sun:#FFC24B;--card:#FFFFFF;--line:#EBDDC6;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{max-width:640px;margin:auto;padding:0 18px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font-weight:900;font-size:19px}.brand span{color:var(--coral)}
+.fmt{font-size:11px;font-weight:900;letter-spacing:.08em;border:2px dashed var(--coral);color:#C74A2E;padding:7px 11px;border-radius:999px}
+.progress{height:10px;background:#F0E2C8;border-radius:999px;overflow:hidden;margin:8px 0 22px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun));border-radius:999px;transition:width .35s cubic-bezier(.23,1,.32,1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 20px;box-shadow:0 16px 40px rgba(30,42,51,.08)}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+h1{font-size:clamp(28px,7.5vw,42px);line-height:1.08;letter-spacing:-.02em;margin-bottom:8px}
+.lede{color:var(--mut);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#FFFBF2;border:2px solid var(--line);border-radius:18px;padding:16px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt:active{transform:scale(.98)}
+.opt .ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#E6F6F0;display:grid;place-items:center;font-size:19px}
+.opt small{display:block;color:var(--mut);font-weight:600;font-size:13px;margin-top:1px}
+.result{display:none}
+.result img{width:100%;height:250px;object-fit:cover;object-position:top;border-radius:20px;display:block;margin-bottom:16px}
+.result .who{font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.result .spec{color:var(--teal);font-weight:800;margin:4px 0 10px}
+.result p{color:var(--mut);margin-bottom:18px}
+.cta{display:flex;justify-content:center;background:var(--coral);color:#fff;text-decoration:none;font-weight:900;font-size:17px;padding:16px;border-radius:999px;box-shadow:0 12px 26px rgba(255,122,89,.35)}
+.cta:active{transform:scale(.97)}
+.again{display:block;text-align:center;margin-top:14px;color:var(--mut);font-weight:700;background:none;border:0;font:inherit;cursor:pointer;width:100%}
+.fine{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">SERENA<span>.</span></div><span class="fmt">FORMATO · QUIZ</span></header>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<main class="card" id="card"></main>
+<p class="fine">3 perguntas · 30 segundos · sem cadastro e sem preço na tela</p>
+</div>
+<script>
+const WA='https://wa.me/555199309404?text=';
+const STEPS=[
+{q:'O que você precisa hoje?',sub:'Escolha o mais próximo — a gente ajusta na conversa.',opts:[
+ ['coracao','❤️','Coração e pressão','Check-up, dor no peito, exames'],
+ ['pele','✨','Pele, cabelo e unhas','Acne, manchas, procedimentos'],
+ ['criança','🧸','Cuidar do meu filho','Pediatria e desenvolvimento'],
+ ['geral','🩺','Consulta geral / check-up','Sintomas, receitas, rotina']]},
+{q:'É para você ou para a família?',sub:'Isso muda o tom da primeira consulta.',opts:[
+ ['voce','🙋','Para mim','Primeira vez na Serena'],
+ ['familia','👨‍👩‍👧','Para a família toda','Um médico que conhece todos']]},
+{q:'Preferência de horário?',sub:'A clínica confirma o melhor encaixe.',opts:[
+ ['manha','🌅','Manhã','Antes do almoço'],
+ ['tarde','☀️','Tarde','Depois do almoço'],
+ ['indif','🗓️','O que tiver primeiro','Quero o mais rápido possível']]}];
+const RESULT={
+ coracao:['Dr. Ricardo Menezes','Cardiologia','../assets/dr-ricardo.webp','Avaliação cardiovascular completa, teste ergométrico e plano de prevenção sob medida.'],
+ pele:['Dra. Clara Nogueira','Dermatologia','../assets/dra-clara.webp','Pele, cabelos e unhas com olhar clínico e estético — do básico ao procedimento.'],
+ crianca:['Dr. Rafael Torres','Pediatria','../assets/dr-rafael.webp','Acompanhamento do desenvolvimento, vacinação e orientações aos pais em linguagem clara.'],
+ geral:['Dra. Helena Vasconcellos','Clínica Geral','../assets/dra-helena.webp','Medicina preventiva e check-up com escuta atenta e plano contínuo para toda a família.']};
+let step=0, answers=[];
+const card=document.getElementById('card'), bar=document.getElementById('bar');
+function render(){
+ bar.style.width=(step/STEPS.length*100)+'%';
+ if(step>=STEPS.length) return renderResult();
+ const s=STEPS[step];
+ card.innerHTML='<p class="kicker">Pergunta '+(step+1)+' de '+STEPS.length+'</p><h1>'+s.q+'</h1><p class="lede">'+s.sub+'</p><div class="opts">'+
+  s.opts.map(o=>'<button type="button" class="opt" data-k="'+o[0]+'"><span class="ic" aria-hidden="true">'+o[1]+'</span><span>'+o[2]+'<small>'+o[3]+'</small></span></button>').join('')+'</div>';
+ bar.style.width=((step+1)/STEPS.length*100)+'%';
+}
+function renderResult(){
+ bar.style.width='100%';
+ const r=RESULT[answers[0]]||RESULT.geral;
+ card.innerHTML='<div class="result" style="display:block"><p class="kicker">Seu médico na Serena</p><img src="'+r[2]+'" width="800" height="600" alt="Retrato de '+r[0]+'"><p class="who">'+r[0]+'</p><p class="spec">'+r[1]+'</p><p>'+r[3]+' O valor é combinado na conversa, conforme convênio ou particular — retorno em 30 dias incluso.</p><a class="cta" href="'+WA+encodeURIComponent('Olá! Fiz o quiz e quero agendar com '+r[0]+' ('+r[1]+'). Podemos combinar horário?')+'" target="_blank" rel="noopener">Agendar com '+r[0].split(' ').slice(0,2).join(' ')+' →</a><button type="button" class="again" id="again">Refazer o quiz</button></div>';
+ document.getElementById('again').addEventListener('click',()=>{step=0;answers=[];render()});
+}
+card.addEventListener('click',e=>{
+ const b=e.target.closest('.opt'); if(!b) return;
+ answers[step]=b.dataset.k; step++; render();
+});
+render();
+</script>
+</body></html>

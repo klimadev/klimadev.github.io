@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#EFF6F1">
+<title>Serena Saúde — Agende sua primeira consulta</title>
+<meta name="description" content="Landing de conversão da Serena Saúde: equipe, como funciona, perguntas frequentes e agendamento em 1 minuto pelo WhatsApp.">
+<style>
+:root{--bg:#EFF6F1;--card:#FFFFFF;--ink:#14241D;--mut:#55665E;--teal:#0E7A5F;--teal-d:#0A5C48;--wa:#128C4B;--line:#D8E6DC;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.02em}.brand span{color:var(--teal)}
+.fmt{font-size:11px;font-weight:900;letter-spacing:.08em;border:1px solid var(--teal);color:var(--teal-d);padding:7px 11px;border-radius:999px}
+.hero{display:grid;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 22px;margin:6px 0 18px}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:900}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{color:var(--mut);font-size:17px;max-width:44ch}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:16px 24px;border-radius:999px;box-shadow:0 12px 26px rgba(18,140,75,.3)}
+.cta:active{transform:scale(.97)}
+.micro{font-size:13px;color:var(--mut);margin-top:10px}
+.heroimg{width:100%;height:clamp(220px,52vw,380px);object-fit:cover;object-position:center 25%;border-radius:20px;display:block}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.proof div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center}
+.proof b{display:block;font-size:21px}.proof span{font-size:12px;color:var(--mut);font-weight:700}
+h2{font-size:clamp(24px,6vw,38px);letter-spacing:-.02em;margin:26px 0 14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.step .n{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900}
+.step b{display:block}.step p{color:var(--mut);font-size:14px;margin-top:2px}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.doc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block}
+.doc .b{padding:13px 15px}.doc h3{font-size:17px;line-height:1.25}.doc p{color:var(--mut);font-size:13px;margin-top:2px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--mut);margin-top:8px;font-size:15px}
+.final{background:var(--teal-d);color:#EAF7F0;border-radius:28px;padding:30px 22px;text-align:center;margin:26px 0 20px}
+.final h2{margin:0 0 8px;color:#fff}
+.final p{color:#BFE3D6;max-width:42ch;margin:0 auto 18px}
+.final .cta{background:#fff;color:var(--teal-d);box-shadow:none}
+footer{padding:16px 0 calc(22px + env(safe-area-inset-bottom));color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.sticky{position:sticky;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 18px;display:none}
+@media(max-width:759px){.sticky{display:block}}
+.sticky a{display:flex;justify-content:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:999px;font-size:16px}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr .95fr;padding:36px}.steps{grid-template-columns:repeat(3,1fr)}.team{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">SERENA<span>.</span></div><span class="fmt">FORMATO · LANDING</span></header>
+<section class="hero">
+<div>
+<h1>Seu médico, <em>sua agenda,</em> em 1 minuto.</h1>
+<p class="lede">Sem cadastro, sem preço na vitrine, sem espera no telefone. Escolha, toque e confirme no WhatsApp — a clínica responde com os horários.</p>
+<a class="cta" href="https://wa.me/555199309404?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Serena.">Agendar pelo WhatsApp →</a>
+<p class="micro">Retorno em 30 dias incluso · Amil, Bradesco e SulAmérica</p>
+</div>
+<img class="heroimg" src="../assets/hero-clinica-1280.webp" width="1280" height="853" alt="Atendimento na Serena Saúde">
+</section>
+<div class="proof"><div><b>8</b><span>médicos</span></div><div><b>4,9★</b><span>2.140 avaliações</span></div><div><b>30 dias</b><span>retorno incluso</span></div></div>
+
+<h2>Como funciona</h2>
+<div class="steps">
+<div class="step"><span class="n">1</span><div><b>Você conta o que precisa</b><p>Uma mensagem no WhatsApp — sem formulário longo.</p></div></div>
+<div class="step"><span class="n">2</span><div><b>A clínica indica o médico</b><p>Especialista certo para o seu caso, com horário proposto.</p></div></div>
+<div class="step"><span class="n">3</span><div><b>Você confirma e vai</b><p>Endereço, preparo e lembrete — tudo na conversa.</p></div></div>
+</div>
+
+<h2>Quem atende</h2>
+<div class="team" id="team"></div>
+
+<h2>Perguntas frequentes</h2>
+<div class="faq">
+<details><summary>Aceita meu convênio?</summary><p>Amil, Bradesco Saúde e SulAmérica. Ao confirmar, a clínica confere sua carteirinha na hora — sem você precisar ligar para o plano.</p></details>
+<details><summary>Quanto custa a consulta?</summary><p>Combinamos na conversa, conforme convênio ou particular, e o retorno em 30 dias já está incluso. Nada de preço-surpresa no balcão.</p></details>
+<details><summary>Preciso baixar aplicativo?</summary><p>Não. Tudo acontece no WhatsApp que você já usa.</p></details>
+<details><summary>Posso remarcar?</summary><p>Sim — remaque pelo mesmo WhatsApp, respeitando a antecedência combinada com a recepção.</p></details>
+</div>
+
+<section class="final">
+<h2>Pronto quando você estiver.</h2>
+<p>Uma mensagem agora e a clínica já te responde com médico e horário.</p>
+<a class="cta" href="https://wa.me/555199309404?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta%20na%20Serena%20Sa%C3%BAde.">Agendar agora →</a>
+</section>
+<footer><span>Serena Saúde · Demonstração — médicos fictícios</span><span>Preço só na conversa, por design</span></footer>
+</div>
+<div class="sticky"><a href="https://wa.me/555199309404?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta%20na%20Serena%20Sa%C3%BAde.">Agendar pelo WhatsApp</a></div>
+<script>
+const DOCS=[
+['Dra. Helena Vasconcellos','Clínica Geral','../assets/dra-helena.webp'],
+['Dr. Ricardo Menezes','Cardiologia','../assets/dr-ricardo.webp'],
+['Dra. Clara Nogueira','Dermatologia','../assets/dra-clara.webp'],
+['Dr. Rafael Torres','Pediatria','../assets/dr-rafael.webp']];
+document.getElementById('team').innerHTML=DOCS.map(d=>'<article class="doc"><img loading="lazy" src="'+d[2]+'" width="800" height="600" alt="'+d[0]+'"><div class="b"><h3>'+d[0]+'</h3><p>'+d[1]+'</p></div></article>').join('');
+</script>
+</body></html>

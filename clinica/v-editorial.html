@@ -83,7 +83,7 @@ const DOCS=[
 ['Dra. Beatriz Lemos','Ginecologia',240,'./assets/dra-beatriz.webp',''],
 ['Dr. Felipe Duarte','Oftalmologia',220,'./assets/dr-felipe.webp','']];
 const money=v=>'R$ '+v;
-const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — consulta de '+money(p)+'. Vim pela página da Serena Saúde.');
+const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — consulta de '+'Consulte'+'. Vim pela página da Serena Saúde.');
 document.getElementById('indexList').innerHTML=DOCS.map((d,i)=>
 '<li><a href="'+WA+msg(d[0],d[1],d[2])+'" target="_blank" rel="noopener"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="who">'+d[0]+'<small>'+d[1]+(d[4]?' · '+d[4]:'')+'</small></span><span class="pr">'+money(d[2])+'<small>por consulta</small></span></a></li>').join('');
 document.getElementById('teamGrid').innerHTML=DOCS.map(d=>

@@ -69,7 +69,7 @@ const DOCS=[
 const specs=DOCS.map(d=>d[1].toUpperCase()).join(' <span class="dot">●</span> ')+' <span class="dot">●</span> ';
 document.getElementById('mq').innerHTML='<b>SERENA SAÚDE</b> <span class="dot">●</span> '+specs+'<b>SERENA SAÚDE</b> <span class="dot">●</span> '+specs;
 const money=v=>'R$ '+v;
-const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — '+money(p)+'. Vim pelo site da Serena.');
+const msg=(n,s,p)=>encodeURIComponent('Olá! Quero agendar com '+n+' ('+s+') — '+'Consulte'+'. Vim pelo site da Serena.');
 document.getElementById('list').innerHTML=DOCS.map((d,i)=>
 '<a class="row" href="'+WA+msg(d[0],d[1],d[2])+'" target="_blank" rel="noopener"><span class="n">'+String(i+1).padStart(2,'0')+'</span><img loading="lazy" src="'+d[3]+'" width="800" height="600" alt=""><span><h3>'+d[0]+'</h3><p>'+d[1]+' · '+d[4]+'</p></span><span class="p">'+money(d[2])+'<small>AGENDAR →</small></span></a>').join('');
 </script>

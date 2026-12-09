@@ -4,63 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101820">
-<title>Serena Saúde — 7 arquiteturas para a sua clínica</title>
-<meta name="description" content="Sete direções de página para a clínica: editorial, privado, família, ousada, palco, cena e catálogo. Abra, compare e tire o print.">
+<title>Serena Saúde — Testes de formato (sem preços)</title>
+<meta name="description" content="Seis formatos de página para clínica escolher: pôster, cena única, landing de conversão, quiz, capítulos e chat. Nenhum expõe preço.">
 <style>
-:root{--bg:#101820;--panel:#18222E;--ink:#F4F2EA;--muted:#9FB0BE;--lime:#C6F16D;--gold:#D4AF6A;--line:rgba(244,242,234,.16);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+:root{--bg:#101820;--panel:#18222E;--ink:#F4F2EA;--mut:#9FB0BE;--lime:#C6F16D;--gold:#D4AF6A;--line:rgba(244,242,234,.16);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:auto;padding:0 18px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .brand{font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span{color:var(--lime)}
-.pill{font-size:11px;font-weight:800;letter-spacing:.1em;border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted)}
-h1{font-size:clamp(38px,9vw,76px);line-height:1.02;letter-spacing:-.03em;margin:32px 0 12px;font-weight:900}
+.pill{font-size:11px;font-weight:800;letter-spacing:.1em;border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--mut)}
+h1{font-size:clamp(36px,9vw,72px);line-height:1.02;letter-spacing:-.03em;margin:30px 0 12px;font-weight:900}
 h1 em{font:italic 400 1em var(--serif);color:var(--gold)}
-.lede{color:var(--muted);max-width:56ch;margin:0 0 10px;font-size:17px}
-.how{font-size:14px;color:var(--muted);margin:0 0 26px}.how b{color:var(--ink)}
+.lede{color:var(--mut);max-width:58ch;margin-bottom:8px;font-size:17px}
+.rule{font-size:14px;color:var(--mut);margin-bottom:24px}.rule b{color:var(--lime)}
 .grid{display:grid;gap:16px;padding-bottom:8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid}
-.card .shot{display:block;background:#0B1420}
-.card .shot img{width:100%;height:200px;object-fit:cover;object-position:top center;display:block}
-.card .b{padding:18px 18px 20px}
+.shot{display:block;background:#0B1420}
+.shot img{width:100%;height:200px;object-fit:cover;object-position:top center;display:block}
+.b{padding:18px 18px 20px}
 .n{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--lime)}
-.card h2{margin:6px 0 6px;font-size:25px;letter-spacing:-.02em}
-.card p{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:52ch}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);margin:0 6px 14px 0}
+.card h2{margin:6px 0 6px;font-size:24px;letter-spacing:-.02em}
+.card p{color:var(--mut);font-size:14px;max-width:54ch;margin-bottom:12px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut);margin:0 6px 14px 0}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .open{background:var(--lime);color:#101820;text-decoration:none;font-weight:900;padding:13px 20px;border-radius:999px}
 .open:active{transform:scale(.97)}
 .print{border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px}
-.print:active{transform:scale(.97)}
-.note{font-size:13px;color:var(--muted);margin-top:14px}
-footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}.card .shot img{height:230px}.card:first-child{grid-column:span 2}.card:first-child .shot img{height:280px}}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 calc(24px + env(safe-area-inset-bottom));color:var(--mut);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.old{margin-top:22px;border:1px dashed var(--line);border-radius:16px;padding:16px;color:var(--mut);font-size:14px}
+.old a{color:var(--ink);font-weight:800}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}.shot img{height:230px}.card:first-child,.card:nth-child(2){grid-column:span 2}.card:first-child .shot img,.card:nth-child(2) .shot img{height:270px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">SERENA<span>.</span></div><span class="pill">7 ARQUITETURAS · DEMO</span></header>
-<h1>Sua clínica pode ser <em>assim.</em></h1>
-<p class="lede">Sete páginas completas e clicáveis para a mesma clínica fictícia. Nenhuma é cópia da outra — cada uma vende para um tipo de dono.</p>
-<p class="how"><b>Como usar para vender:</b> abra a variante, tire o screenshot do celular (ou baixe o print abaixo) e envie junto com o link.</p>
+<header class="top"><div class="brand">SERENA<span>.</span></div><span class="pill">TESTES DE FORMATO · SEM PREÇOS</span></header>
+<h1>Formatos novos, <em>zero preço na tela.</em></h1>
+<p class="lede">Seis estruturas diferentes de verdade para a mesma clínica fictícia — pôster, cena única, landing, quiz, capítulos e chat. Preço neste nicho não se expõe: combina-se no WhatsApp.</p>
+<p class="rule"><b>Como vender:</b> mande este link + o print do formato que o cliente gostar. Cada card abre o teste e baixa o screenshot.</p>
 <main class="grid" id="grid"></main>
-<p class="note">Médicos, preços e fotos são fictícios (banco de imagens). WhatsApp aponta para a demonstração.</p>
-<footer><span>Serena Saúde · Demonstração comercial</span><span>clínica/prints = screenshots prontos</span></footer>
+<div class="old">As 7 variantes anteriores (editorial, privado, família, ousada, palco, cena, catálogo) continuam em <code>../v-*.html</code>, agora também <b>sem preços</b>: <a href="./v-palco.html">palco</a> · <a href="./v-cena.html">cena</a> · <a href="./v-catalogo.html">catálogo</a></div>
+<p class="note">Médicos e fotos fictícios (banco de imagens). WhatsApp aponta para a demonstração.</p>
+<footer><span>Serena Saúde · Laboratório de formatos</span><span>clinica/prints = screenshots prontos</span></footer>
 </div>
 <script>
 const V=[
-{n:'01',name:'Editorial — “Saúde com tempo”',file:'v-editorial.html',shot:'prints/p-editorial.png',tags:['Papel quente','Serifada','Índice numerado'],desc:'Revista de cuidado: capa, índice de especialidades e equipe. Passa confiança calma — clínica boutique, medicina integrativa, dono que odeia “site de propaganda”.'},
-{n:'02',name:'Privado — “Sua saúde, prioridade”',file:'v-privado.html',shot:'prints/p-privado.png',tags:['Preto + dourado','Concierge','Premium'],desc:'Noite e ouro: o print mais caro da leva. Para clínica que quer cobrar mais — membresia, convênio alto, paciente que paga por discrição e pontualidade.'},
-{n:'03',name:'Família — “Sem espera, sem burocracia”',file:'v-familia.html',shot:'prints/p-familia.png',tags:['Claro e solar','Carrossel','1 minuto'],desc:'Cores vivas, “1 min”, passos em 3 cliques. A que qualquer dono de clínica popular entende em 3 segundos — e a mais fácil de vender no print.'},
-{n:'04',name:'Ousada — “Médico em 1 toque”',file:'v-brutal.html',shot:'prints/p-brutal.png',tags:['Tipo gigante','Marquee','Lima sobre preto'],desc:'Cartaz, não página: tipografia enorme, faixa rolante de especialidades e lista direta. Para clínica jovem, estética/orto ou dono que quer ser lembrado.'},
-{n:'06',name:'Palco — “Quem cuida de você?”',file:'v-palco.html',shot:'prints/p-palco.png',tags:['Split interativo','TOP1 do Kimi','Print = demo'],desc:'Índice à esquerda, retrato gigante à direita: tocar num nome troca toda a cena. Um único print mostra equipe, preços e agendamento — parece produto acabado.'},
-{n:'07',name:'Cena — foto cheia + dock',file:'v-cena.html',shot:'prints/p-cena.png',tags:['Full-bleed','Cinematográfica','1 médico por vez'],desc:'Campanha de clínica grande: rosto em tela cheia, promessa curta e dock de agendamento. Cinco médicos em carrossel, zero grade de produtos.'},
-{n:'05',name:'Catálogo interativo',file:'v-catalogo.html',shot:'',tags:['Busca + filtros','Agenda','Full app'],desc:'A versão “app”: busca, especialidades, favoritos e agendamento. Útil quando o cliente quer ver função — não só capa bonita.'}];
+{n:'T1',name:'Pôster — “Cuidar faz bem”',file:'testes/t1-poster.html',shot:'prints/t1-poster.png',tags:['Pôster','Tipo gigante','1 tela de desejo'],desc:'Cartaz tipográfico: manchete enorme, três retratos em escada e carimbo de especialidades. Nada de grade, nada de preço — só marca e conversa.'},
+{n:'T2',name:'Cena Única — 1 tela, sem scroll',file:'testes/t2-cena.html',shot:'prints/t2-cena.png',tags:['Full-bleed','Sem scroll','1 médico por vez'],desc:'A página inteira é uma única cena: retrato em tela cheia, promessa curta e dock de agendamento. Trocar médico pelos pontos — o resto é atmosfera.'},
+{n:'T3',name:'Landing — conversão clássica',file:'testes/t3-landing.html',shot:'prints/t3-landing.png',tags:['Hero → prova → FAQ','Mobile sticky','Conversão'],desc:'A estrutura que vende há 20 anos: promessa, números de confiança, como funciona em 3 passos, equipe, dúvidas e CTA final. Preço só na conversa (FAQ responde isso).'},
+{n:'T4',name:'Quiz — descubra seu médico',file:'testes/t4-quiz.html',shot:'prints/t4-quiz.png',tags:['3 perguntas','Resultado = médico','30 segundos'],desc:'O cliente responde 3 toques e recebe o médico certo com retrato e CTA. Conversa antes do catálogo — o formato mais “produto” da leva.'},
+{n:'T5',name:'Capítulos — história em 3 atos',file:'testes/t5-capitulos.html',shot:'prints/t5-capitulos.png',tags:['Storytelling','Scroll narrativo','3 atos'],desc:'Scroll como leitura de revista: Ato I a conversa, Ato II o especialista, Ato III o retorno. Cada ato tem um médico — estrutura editorial sem parecer loja.'},
+{n:'T6',name:'Chat — conversa simulada',file:'testes/t6-chat.html',shot:'prints/t6-chat.png',tags:['WhatsApp fake','Interativo','Concierge'],desc:'A página parece a conversa com a recepção: balões, card do médico e botões de resposta. O cliente entende em 3 segundos onde vai parar — no WhatsApp dele.'}];
 document.getElementById('grid').innerHTML=V.map(function(v){
-  var shot=v.shot?'<a class="shot" href="./'+v.shot+'" target="_blank" rel="noopener" aria-label="Print mobile de '+v.name+'"><img src="./'+v.shot+'" width="390" height="844" loading="lazy" alt="Print mobile: '+v.name+'"></a>':'';
-  var dl=v.shot?'<a class="print" href="./'+v.shot+'" download>Baixar print</a>':'';
-  return '<article class="card">'+shot+'<div class="b"><span class="n">'+v.n+'</span><h2>'+v.name+'</h2><p>'+v.desc+'</p><div>'+v.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div><div class="actions"><a class="open" href="./'+v.file+'">Abrir variante →</a>'+dl+'</div></div></article>';
+ return '<article class="card"><a class="shot" href="./'+v.shot+'" target="_blank" rel="noopener" aria-label="Print mobile de '+v.name+'"><img src="./'+v.shot+'" width="390" height="844" loading="lazy" alt="Print mobile: '+v.name+'"></a>'+
+ '<div class="b"><span class="n">'+v.n+'</span><h2>'+v.name+'</h2><p>'+v.desc+'</p><div>'+v.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+
+ '<div class="actions"><a class="open" href="./'+v.file+'">Abrir teste →</a><a class="print" href="./'+v.shot+'" download>Baixar print</a></div></div></article>';
 }).join('');
 </script>
 </body>

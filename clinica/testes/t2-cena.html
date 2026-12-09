@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123B43">
+<title>Serena Saúde — Cena única: cuidado começa com uma conversa</title>
+<style>
+:root{--petrol:#123B43;--ink:#102A33;--mint:#BFE3D8;--sun:#F2C14E;--paper:#fff;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--petrol);color:var(--paper);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.scene{position:relative;height:100dvh;display:flex;flex-direction:column}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,59,67,.78),rgba(18,59,67,.2) 38%,rgba(18,59,67,.1) 58%,rgba(18,59,67,.72))}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
+.brand{font-weight:900;letter-spacing:.3em;font-size:13px}.brand small{display:block;letter-spacing:.14em;color:var(--mint);font-size:10px;margin-top:3px}
+.fmt{font-size:11px;font-weight:900;letter-spacing:.06em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:8px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.hero{position:relative;z-index:2;padding:4vh 20px 0;max-width:620px}
+.eyebrow{color:var(--sun);letter-spacing:.26em;font-size:11px;font-weight:900;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(40px,10.5vw,72px);line-height:1.0;letter-spacing:-.025em;font-weight:650;text-shadow:0 4px 28px rgba(0,0,0,.4)}
+h1 em{font-style:normal;color:var(--mint)}
+.lede{position:relative;z-index:2;color:#EAF4F0;max-width:36ch;margin:14px 20px 0;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.spacer{flex:1}
+.dots{position:relative;z-index:2;display:flex;gap:6px;justify-content:center;padding-bottom:12px}
+.dots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.dots button i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);display:block}
+.dots button[aria-current="true"] i{background:var(--sun);width:26px;border-radius:999px}
+.dock{position:relative;z-index:2;margin:0 16px calc(16px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);color:var(--ink);border-radius:22px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.dock .nm{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.dock .sp{color:#3D5A63;font-size:14px;margin-top:2px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:14px;background:var(--petrol);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:16px}
+.cta:active{transform:scale(.98)}
+.fine{color:#6A7F88;font-size:12px;text-align:center;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<main class="scene">
+<img class="bgimg" id="bg" src="../assets/dra-helena.webp" width="597" height="427" alt="Retrato em tela cheia do médico em cena">
+<div class="shade" aria-hidden="true"></div>
+<header class="top"><div class="brand">SERENA<small>SAÚDE · CLÍNICA INTEGRATIVA</small></div><span class="fmt">FORMATO · CENA ÚNICA</span></header>
+<section class="hero">
+<p class="eyebrow">Clínica integrativa</p>
+<h1>Cuidado começa com uma <em>boa conversa.</em></h1>
+</section>
+<p class="lede">Um médico por vez, em tela cheia. Troque pelos pontos abaixo — preço se combina na conversa, nunca na vitrine.</p>
+<div class="spacer"></div>
+<div class="dots" id="dots" role="tablist" aria-label="Escolher médico em cena"></div>
+<section class="dock" aria-live="polite">
+<p class="nm" id="dName">Dra. Helena Vasconcellos</p>
+<p class="sp" id="dSpec">Clínica Geral · retorno em 30 dias</p>
+<a class="cta" id="dCta" href="#">Agendar com Dra. Helena</a>
+<p class="fine">Confirmação pelo WhatsApp · Sem cadastro, sem preço exposto</p>
+</section>
+</main>
+<script>
+const WA='https://wa.me/555199309404?text=';
+const DOCS=[
+['Dra. Helena','Dra. Helena Vasconcellos','Clínica Geral','../assets/dra-helena.webp'],
+['Dr. Ricardo','Dr. Ricardo Menezes','Cardiologia','../assets/dr-ricardo.webp'],
+['Dra. Clara','Dra. Clara Nogueira','Dermatologia','../assets/dra-clara.webp'],
+['Dr. Rafael','Dr. Rafael Torres','Pediatria','../assets/dr-rafael.webp']];
+const dots=document.getElementById('dots');
+dots.innerHTML=DOCS.map((d,i)=>'<button type="button" role="tab" aria-label="'+d[1]+'" data-i="'+i+'"><i></i></button>').join('');
+function show(i){const d=DOCS[i];
+ document.getElementById('bg').src=d[3];
+ document.getElementById('dName').textContent=d[1];
+ document.getElementById('dSpec').textContent=d[2]+' · retorno em 30 dias';
+ const c=document.getElementById('dCta'); c.textContent='Agendar com '+d[0];
+ c.href=WA+encodeURIComponent('Olá! Quero agendar com '+d[1]+' ('+d[2]+'). Vim pela Cena Única da Serena.');
+ dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));}
+dots.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) show(+b.dataset.i)});
+show(0);
+</script>
+</body></html>

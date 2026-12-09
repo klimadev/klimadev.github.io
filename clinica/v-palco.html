@@ -56,8 +56,8 @@ h1 em{font-style:normal;color:var(--petrol)}
   </div>
 </div>
 <div class="dock">
-  <div class="info"><b id="dName">Dra. Helena Vasconcellos</b><span id="dSpec">Clínica Geral · R$ 180 por consulta</span></div>
-  <a class="cta" id="dCta" href="#">Agendar · R$ 180</a>
+  <div class="info"><b id="dName">Dra. Helena Vasconcellos</b><span id="dSpec">Clínica Geral por consulta</span></div>
+  <a class="cta" id="dCta" href="#">Agendar</a>
 </div>
 </div>
 <script>
@@ -81,7 +81,7 @@ function show(i){
   document.getElementById('tName').textContent=d[1];
   document.getElementById('tSpec').textContent=d[2]+' · ★ '+d[5];
   document.getElementById('dName').textContent=d[1];
-  document.getElementById('dSpec').textContent=d[2]+' · '+money(d[3])+' por consulta';
+  document.getElementById('dSpec').textContent=d[2]+' · '+money(d[3])+'';
   const cta=document.getElementById('dCta');
   cta.textContent='Agendar · '+money(d[3]);
   cta.href=WA+encodeURIComponent('Olá! Quero agendar com '+d[1]+' ('+d[2]+') — '+money(d[3])+'. Vim pela página Quem Cuida de Você.');
