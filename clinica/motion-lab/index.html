@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SorriaVida Motion Lab — 12 estudos de animacao</title>
+<meta name="description" content="Doze estudos interativos de animacao para a marca SorriaVida: WebGL, scroll, particula, type, tilt e mais.">
+<meta name="theme-color" content="#0B0D0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..900;1,6..72,400..900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#">SorriaVida <span>/ Motion Lab</span></a>
+  <nav class="site-nav">
+    <a href="#estudos">Estudos</a>
+    <span id="sel-count" class="sel-count" aria-live="polite">0 selecionados</span>
+    <button id="motion-toggle" class="motion-toggle" aria-pressed="false">
+      <svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></svg>
+      <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+      <span class="motion-toggle-text">Pausar movimento</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="study-01" data-id="wave-text" data-category="webgl">
+    <p class="kicker">12 estudos interativos</p>
+    <div class="wave-wrap">
+      <h1 id="wave-source" class="wave-source">Seu sorriso,<br>em outro ritmo.</h1>
+      <div class="demo-stage wave-stage" data-demo="wave-text" id="demo-wave-text" role="img" aria-label="Texto em onda WebGL"></div>
+    </div>
+    <p class="hero-sub">O estudo 01: tipografia ondulada em WebGL puro, sem bibliotecas.</p>
+    <ul class="hero-stats">
+      <li>WebGL puro</li>
+      <li>Sem bibliotecas</li>
+      <li>Reduced-motion incluso</li>
+    </ul>
+    <div class="hero-actions">
+      <button class="btn" data-replay="wave-text">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
+        Repetir animacao
+      </button>
+      <button class="btn btn-primary" data-select="wave-text" aria-pressed="false">Selecionar conceito</button>
+    </div>
+  </section>
+
+  <div class="editorial-note" role="note">Escolha 1 efeito protagonista + 1 momento de scroll. Nao use tudo junto.</div>
+
+  <section id="estudos" class="studies">
+    <h2>Doze estudos, um para protagonizar.</h2>
+    <div class="filters" role="group" aria-label="Filtrar estudos">
+      <button data-filter="todos" aria-pressed="true">Todos</button>
+      <button data-filter="webgl" aria-pressed="false">WebGL</button>
+      <button data-filter="texto" aria-pressed="false">Texto</button>
+      <button data-filter="scroll" aria-pressed="false">Scroll</button>
+      <button data-filter="interacao" aria-pressed="false">Interacao</button>
+    </div>
+    <div class="studies-grid">
+      <article class="study span-2" data-id="liquid-image" data-category="webgl imagem">
+        <header><span class="study-num">02</span><span class="study-tag">WebGL</span><h3>Liquid Image Reveal</h3></header>
+        <p class="study-desc">A foto nasce por uma frente organica em shader, nao por fade.</p>
+        <div class="demo-stage" data-demo="liquid-image" id="demo-liquid-image"></div>
+        <footer>
+          <p class="study-use">Melhor uso: transicoes e antes/depois com o mesmo enquadramento</p>
+          <button class="btn btn-sm" data-replay="liquid-image"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="liquid-image" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="sliced-type" data-category="texto">
+        <header><span class="study-num">03</span><span class="study-tag">Texto</span><h3>Typographic Slices</h3></header>
+        <p class="study-desc">Faixas do titulo entram de lados opostos ate formar a palavra.</p>
+        <div class="demo-stage" data-demo="sliced-type" id="demo-sliced-type"></div>
+        <footer>
+          <p class="study-use">Melhor uso: headlines curtas de secao</p>
+          <button class="btn btn-sm" data-replay="sliced-type"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="sliced-type" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="particle-type" data-category="texto interacao">
+        <header><span class="study-num">04</span><span class="study-tag">Texto / Canvas</span><h3>Particle Typography</h3></header>
+        <p class="study-desc">Particulas convergem para formar SORRIA e reagem ao ponteiro.</p>
+        <div class="demo-stage" data-demo="particle-type" id="demo-particle-type"></div>
+        <footer>
+          <p class="study-use">Melhor uso: assinatura visual do hero</p>
+          <button class="btn btn-sm" data-replay="particle-type"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="particle-type" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study span-2" data-id="scroll-mask" data-category="scroll">
+        <header><span class="study-num">05</span><span class="study-tag">Scroll</span><h3>Scroll Mask Story</h3></header>
+        <p class="study-desc">O scroll expande a mascara e conduz os estados da cena.</p>
+        <div class="demo-stage" data-demo="scroll-mask" id="demo-scroll-mask"></div>
+        <footer>
+          <p class="study-use">Melhor uso: jornada avaliacao -> plano -> tratamento</p>
+          <button class="btn btn-sm" data-replay="scroll-mask"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="scroll-mask" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="kinetic-type" data-category="texto scroll">
+        <header><span class="study-num">06</span><span class="study-tag">Texto / Scroll</span><h3>Kinetic Typography</h3></header>
+        <p class="study-desc">Linhas em direcoes opostas aceleram com a velocidade do scroll.</p>
+        <div class="demo-stage" data-demo="kinetic-type" id="demo-kinetic-type"></div>
+        <footer>
+          <p class="study-use">Melhor uso: frase-manifesto entre secoes</p>
+          <button class="btn btn-sm" data-replay="kinetic-type"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="kinetic-type" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="tilt-card" data-category="interacao">
+        <header><span class="study-num">07</span><span class="study-tag">Interacao</span><h3>3D Tilt + Light</h3></header>
+        <p class="study-desc">Retrato inclina em perspectiva com highlight que segue o cursor.</p>
+        <div class="demo-stage" data-demo="tilt-card" id="demo-tilt-card"></div>
+        <footer>
+          <p class="study-use">Melhor uso: um card de destaque, nunca a grade inteira</p>
+          <button class="btn btn-sm" data-replay="tilt-card"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="tilt-card" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="before-after" data-category="interacao">
+        <header><span class="study-num">08</span><span class="study-tag">Interacao</span><h3>Clip Comparison</h3></header>
+        <p class="study-desc">Arraste e compare dois estados por uma mascara recortada.</p>
+        <div class="demo-stage" data-demo="before-after" id="demo-before-after"></div>
+        <footer>
+          <p class="study-use">Melhor uso: antes/depois com controle acessivel</p>
+          <button class="btn btn-sm" data-replay="before-after"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="before-after" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="coverflow" data-category="interacao">
+        <header><span class="study-num">09</span><span class="study-tag">Interacao</span><h3>3D Coverflow</h3></header>
+        <p class="study-desc">Cards orbitam em perspectiva e o ativo assume o centro.</p>
+        <div class="demo-stage" data-demo="coverflow" id="demo-coverflow"></div>
+        <footer>
+          <p class="study-use">Melhor uso: galeria de tratamentos</p>
+          <button class="btn btn-sm" data-replay="coverflow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="coverflow" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="magnetic-cta" data-category="interacao">
+        <header><span class="study-num">10</span><span class="study-tag">Interacao</span><h3>Magnetic CTA</h3></header>
+        <p class="study-desc">O botao principal e atraido pelo ponteiro e retorna com mola.</p>
+        <div class="demo-stage" data-demo="magnetic-cta" id="demo-magnetic-cta"></div>
+        <footer>
+          <p class="study-use">Melhor uso: somente o CTA principal</p>
+          <button class="btn btn-sm" data-replay="magnetic-cta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="magnetic-cta" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="shared-element" data-category="interacao">
+        <header><span class="study-num">11</span><span class="study-tag">Interacao</span><h3>Shared Element FLIP</h3></header>
+        <p class="study-desc">O card se expande para o painel e volta ao lugar exato.</p>
+        <div class="demo-stage" data-demo="shared-element" id="demo-shared-element"></div>
+        <footer>
+          <p class="study-use">Melhor uso: detalhe de tratamento/dentista</p>
+          <button class="btn btn-sm" data-replay="shared-element"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="shared-element" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <article class="study" data-id="svg-morph" data-category="texto svg">
+        <header><span class="study-num">12</span><span class="study-tag">Texto / SVG</span><h3>SVG Draw + Morph</h3></header>
+        <p class="study-desc">O traco se desenha e a forma organica se transforma.</p>
+        <div class="demo-stage" data-demo="svg-morph" id="demo-svg-morph"></div>
+        <footer>
+          <p class="study-use">Melhor uso: transicao de capitulo/divisor</p>
+          <button class="btn btn-sm" data-replay="svg-morph"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Replay</button>
+          <button class="btn btn-sm" data-select="svg-morph" aria-pressed="false">Selecionar</button>
+        </footer>
+      </article>
+
+      <p class="study-note">O estudo 01 (hero) tambem e selecionavel pelo botao "Selecionar conceito".</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <section class="notes">
+      <h2>Notas de implementacao</h2>
+      <ul>
+        <li>WebGL puro inline.</li>
+        <li>WAAPI/FLIP.</li>
+        <li>IntersectionObserver pausa fora da viewport.</li>
+        <li>Reduced-motion mostra estado final.</li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" target="_blank" rel="noopener">prefers-reduced-motion</a> / <a href="https://web.dev/articles/animations-and-performance" target="_blank" rel="noopener">web.dev performance</a>.</li>
+      </ul>
+    </section>
+    <section class="refs">
+      <h2>Referencias da pesquisa</h2>
+      <ul>
+        <li><a href="https://tympanus.net/codrops/2025/06/05/how-to-create-responsive-and-seo-friendly-webgl-text/" target="_blank" rel="noopener">Codrops — WebGL Text</a></li>
+        <li><a href="https://tympanus.net/codrops/2025/01/22/webgl-shader-techniques-for-dynamic-image-transitions/" target="_blank" rel="noopener">Codrops — Shader Image Transitions</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines" target="_blank" rel="noopener">MDN — Scroll-driven</a></li>
+        <li><a href="https://tympanus.net/codrops/2024/11/06/how-to-create-an-organic-text-distortion-effect-with-infinite-scrolling/" target="_blank" rel="noopener">Codrops — Organic Text</a></li>
+        <li><a href="https://tympanus.net/codrops/2016/11/23/tilt-hover-effects/" target="_blank" rel="noopener">Codrops — Tilt</a></li>
+        <li><a href="https://tympanus.net/codrops/2020/08/05/magnetic-buttons/" target="_blank" rel="noopener">Codrops — Magnetic</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" target="_blank" rel="noopener">MDN — prefers-reduced-motion</a></li>
+        <li><a href="https://web.dev/articles/animations-and-performance" target="_blank" rel="noopener">web.dev — Animations and performance</a></li>
+      </ul>
+    </section>
+  </footer>
+</main>
+
+<dialog id="selection-dialog" aria-labelledby="selection-title">
+  <form method="dialog"><button value="close" class="dialog-close" aria-label="Fechar">×</button></form>
+  <h2 id="selection-title">Conceitos selecionados</h2>
+  <ul id="selection-list"></ul>
+  <p id="selection-empty">Nenhum conceito selecionado ainda.</p>
+  <div class="dialog-actions">
+    <button id="copy-selection" class="btn btn-primary">Copiar selecao</button>
+    <button id="clear-selection" class="btn">Limpar</button>
+  </div>
+</dialog>
+
+<button id="selection-open" aria-haspopup="dialog">Ver selecao (0)</button>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="core.js" defer></script>
+<script src="demos.js" defer></script>
+</body>
+</html>
