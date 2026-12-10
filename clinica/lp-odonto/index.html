@@ -56,7 +56,7 @@ h1 .spark-inline{display:inline-block;vertical-align:-.28em;margin-left:.14em;co
 .lead{font-size:17.5px;line-height:1.42;color:var(--ink);max-width:40ch}
 .lead b{color:var(--ink)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.micro{font-size:13.5px;color:var(--mut);margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.micro{font-size:13.5px;color:var(--mut);margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .micro span::before{content:"";font-weight:900}
 .micro .row2{display:inline-flex;align-items:center;gap:10px}
 .hero-vis{position:relative;min-height:440px;align-self:start;z-index:1}
@@ -66,8 +66,8 @@ h1 .spark-inline{display:inline-block;vertical-align:-.28em;margin-left:.14em;co
 .float{position:absolute;z-index:4;background:rgba(255,255,255,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 12px 28px rgba(20,90,80,.14);padding:12px 16px;display:flex;align-items:center;gap:11px;font-size:14px;font-weight:700;color:var(--ink);animation:bob 4.5s ease-in-out infinite}
 .float small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:1px}
 .float .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:#e9f6f1}
-.float.b{right:26px;bottom:150px;min-width:154px;animation-delay:1.4s}
-.float.c{left:5%;bottom:64px;padding:13px 16px;animation-delay:2.4s}
+.float.b{right:26px;bottom:62px;min-width:154px;animation-delay:1.4s}
+.float.c{left:5%;bottom:30px;padding:13px 16px;animation-delay:2.4s}
 .float.d{left:6%;top:110px;min-width:228px;animation-delay:.7s}
 .rate{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:14.5px;color:var(--ink)}
 .rate .n{font-weight:900}
@@ -77,7 +77,8 @@ h1 .spark-inline{display:inline-block;vertical-align:-.28em;margin-left:.14em;co
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .spark{position:absolute;color:var(--gold);animation:bob 3.6s ease-in-out infinite;pointer-events:none;z-index:2}
 .hill{position:absolute;left:0;right:0;bottom:0;z-index:3;display:block;height:128px;pointer-events:none}
-.hill.top{z-index:6;-webkit-mask-image:linear-gradient(90deg,transparent 68%,#000 84%);mask-image:linear-gradient(90deg,transparent 68%,#000 84%)}
+.hill.top{z-index:6;-webkit-mask-image:linear-gradient(90deg,transparent 62%,#000 78%);mask-image:linear-gradient(90deg,transparent 62%,#000 78%)}
+.hero .grid > :first-child{padding-top:48px}
 .hill svg{width:100%;height:100%;display:block}
 .waves-hero{width:100%;height:100%;display:block}
 .hero .grid{z-index:3}
@@ -308,15 +309,14 @@ footer .logo small{color:#8fb8ad}
   <div class="hill" aria-hidden="true">
     <svg class="waves-hero" viewBox="0 0 1440 170" preserveAspectRatio="none">
       <defs><linearGradient id="hillG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fffdf7"/></linearGradient></defs>
-      <path d="M0 120 C 280 60, 620 86, 940 44 C 1160 20, 1320 16, 1440 26 L1440 170 L0 170 Z" fill="#f9e8d8" opacity=".95"/>
-      <path d="M0 132 C 300 76, 640 100, 960 62 C 1170 40, 1320 36, 1440 46 L1440 170 L0 170 Z" fill="url(#hillG)"/>
+      <path d="M0 150 C 200 150, 300 70, 560 58 C 760 48, 820 40, 940 32 C 1160 8, 1320 4, 1440 14 L1440 170 L0 170 Z" fill="#f9e8d8" opacity=".95"/>
+      <path d="M0 168 C 220 168, 320 92, 580 80 C 780 70, 840 64, 960 62 C 1170 40, 1320 36, 1440 46 L1440 170 L0 170 Z" fill="url(#hillG)"/>
     </svg>
   </div>
   <div class="hill top" aria-hidden="true">
     <svg class="waves-hero" viewBox="0 0 1440 170" preserveAspectRatio="none">
       <defs><linearGradient id="hillG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fffdf7"/></linearGradient></defs>
-      <path d="M0 120 C 280 60, 620 86, 940 44 C 1160 20, 1320 16, 1440 26 L1440 170 L0 170 Z" fill="#f9e8d8" opacity=".95"/>
-      <path d="M0 132 C 300 76, 640 100, 960 62 C 1170 40, 1320 36, 1440 46 L1440 170 L0 170 Z" fill="url(#hillG2)"/>
+      <path d="M0 176 C 220 176, 320 100, 580 88 C 780 78, 840 72, 960 70 C 1170 48, 1320 44, 1440 54 L1440 170 L0 170 Z" fill="url(#hillG2)"/>
     </svg>
   </div>
 </section>
