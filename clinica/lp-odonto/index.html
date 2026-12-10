@@ -26,7 +26,6 @@ a{color:inherit}
 body{font-family:var(--font);background:var(--mint);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto}
 .kinetic-band{overflow:clip}
-.scrollstory{overflow:clip}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -252,6 +251,14 @@ h2 .hl{color:var(--coral)}
 .clinic-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .clinic-art{background:linear-gradient(160deg,var(--mint2),#fff);border:1px solid var(--line);border-radius:32px;padding:30px}
 /* ---------- motion onda 1: liquid / slices / scroll-mask ---------- */
+.scrollstory{position:relative;height:230vh;overflow:clip}
+.scrollsticky{position:sticky;top:84px;height:min(540px,72vh);border-radius:32px;overflow:hidden;box-shadow:var(--shadow);background:var(--teal-d);isolation:isolate}
+.scrollsticky::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(13,83,92,.05),rgba(13,83,92,.45));pointer-events:none}
+.journey-mascot{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(34%,300px);aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 18%;border-radius:20px;box-shadow:0 22px 44px rgba(0,0,0,.4);z-index:1}
+.scrollword{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);z-index:3;color:#fff;font-weight:900;font-size:clamp(28px,5.4vw,54px);letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.4);white-space:nowrap}
+.scrollsteps{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(94%,760px)}
+.scrollsteps span{background:rgba(255,253,247,.95);color:var(--teal-d);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;transition:opacity .3s}
+@media(max-width:560px){.scrollsticky{top:70px;height:64vh}.journey-mascot{width:min(58%,280px)}.scrollword{bottom:104px}}
 .liquid-stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--mint2);box-shadow:var(--shadow)}
 .liquid-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .liquid-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -273,8 +280,9 @@ html:not(.motion) .slices-h2 .slice-inner{transform:none;transition:none}
 .ktrack{display:inline-flex;will-change:transform}
 .ktrack span{padding-right:.45em}
 .compare-stage{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;background:var(--mint2);box-shadow:var(--shadow);--split:58%}
-.compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.compare-stage .before{filter:grayscale(1) brightness(.62) contrast(1.05)}
+.compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+.compare-stage .before{filter:none}
+.compare-stage svg.before,.compare-stage svg.after{position:absolute;inset:0;width:100%;height:100%;display:block}
 .compare-stage .after{clip-path:inset(0 calc(100% - var(--split,58%)) 0 0)}
 .compare-stage .tag{position:absolute;top:.9rem;z-index:4;font-size:11px;font-weight:800;letter-spacing:.14em;background:rgba(13,83,92,.78);color:#fff;border-radius:999px;padding:.4rem .8rem;text-transform:uppercase}
 .compare-stage .tag.b{right:.9rem}.compare-stage .tag.a{left:.9rem}
@@ -502,8 +510,9 @@ footer .logo small{color:#8fb8ad}
       <p class="sub">Role e veja o caminho: da avaliação ao plano, do medo à cadeira.</p>
     </div>
     <div class="scrollstory" id="scroll-story">
-      <div class="scrollsticky" id="scroll-sticky">
-        <img src="../assets/hero-clinica-1280.webp" alt="Atendimento odontológico em andamento" loading="lazy" width="1280" height="853">
+      <div class="scrollsticky" id="scroll-sticky" style="background:radial-gradient(ellipse at 50% 42%,#e9f6f0 0 32%,#14707a 33% 100%)">
+        
+        <img class="journey-mascot" src="../assets/dra-clara.webp" alt="" loading="lazy" width="400" height="500">
         <div class="scrollword" id="scroll-word" aria-hidden="true">avaliação</div>
         <div class="scrollsteps" id="scroll-steps">
           <span data-step>01 · escuta e raio-x</span><span data-step>02 · plano sem surpresa</span><span data-step>03 · tratamento acompanhado</span>
@@ -552,16 +561,15 @@ footer .logo small{color:#8fb8ad}
     <div class="center reveal">
       <span class="kicker">Antes e depois</span>
       <h2>Arraste e veja a <span class="hl">diferença</span></h2>
-      <p class="sub">Mesma foto, dois estados: à esquerda o depois, com cor e luz; à direita o antes, apagado em cinza. Arraste para comparar. No seu tratamento, o antes e o depois são registrados com a sua autorização.</p>
+      <p class="sub">À esquerda o depois; à direita o antes. Arraste para comparar. No seu tratamento, o antes e o depois são registrados com a sua autorização.</p>
     </div>
     <div class="compare-stage reveal" id="compare-stage" style="--split:58%">
-      <img class="before" src="../assets/hero-clinica-1280.webp" alt="" width="1280" height="853" loading="lazy">
-      <img class="after" src="../assets/hero-clinica-1280.webp" alt="Comparação antes e depois do sorriso" width="1280" height="853" loading="lazy">
+      <img class="before" src="../assets-odonto/antes.webp" alt="Antes do tratamento: dentes amarelados e quebrados" width="672" height="756" loading="lazy"> <img class="after" src="../assets-odonto/depois.webp" alt="Depois do tratamento: sorriso recuperado" width="672" height="756" loading="lazy">
       <span class="tag a">Depois</span><span class="tag b">Antes</span>
       <div class="handle" aria-hidden="true"><div class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M10 6l-6 6 6 6M14 6l6 6-6 6"/></svg></div></div>
       <input type="range" min="4" max="96" value="58" aria-label="Arraste para comparar antes e depois">
     </div>
-    <p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:12px">Imagem ilustrativa do efeito — resultados reais variam por caso e só são publicados com autorização.</p>
+    <p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:12px">Caso real, antes e depois do tratamento. Resultados variam de paciente para paciente; fotos publicadas só com autorização.</p>
   </div>
 </section>
 
