@@ -552,7 +552,7 @@ footer .logo small{color:#8fb8ad}
     <div class="center reveal">
       <span class="kicker">Antes e depois</span>
       <h2>Arraste e veja a <span class="hl">diferença</span></h2>
-      <p class="sub">Mesma foto, dois estados: à esquerda o "antes" apagado, à direita o depois com cor e luz. No seu tratamento, o antes e o depois são registrados com a sua autorização.</p>
+      <p class="sub">Mesma foto, dois estados: à esquerda o depois, com cor e luz; à direita o antes, apagado em cinza. Arraste para comparar. No seu tratamento, o antes e o depois são registrados com a sua autorização.</p>
     </div>
     <div class="compare-stage reveal" id="compare-stage" style="--split:58%">
       <img class="before" src="../assets/hero-clinica-1280.webp" alt="" width="1280" height="853" loading="lazy">
@@ -955,10 +955,11 @@ if(layers.length){
     var box=document.getElementById('compare-stage');if(!box)return;
     var range=box.querySelector('input[type=range]');
     function set(v){box.style.setProperty('--split',v+'%');range.value=v;}
-    range.addEventListener('input',function(){box.style.setProperty('--split',range.value+'%');});
+    var introDone=false,userTouched=false;
+    range.addEventListener('input',function(){userTouched=true;box.style.setProperty('--split',range.value+'%');});
     var startT=0;
-    visLoop2(box,function(t){if(!startT)startT=t;var p=clamp2((t-startT)/1500,0,1);set(22+(72-22)*easeOut2(p));});
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){if(enabled2()){startT=performance.now();}else set(58);}},{threshold:.3}).observe(box);}
+    visLoop2(box,function(t){if(introDone||userTouched||!enabled2())return;if(!startT)startT=t;var p=clamp2((t-startT)/1500,0,1);set(22+(72-22)*easeOut2(p));if(p>=1)introDone=true;});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!introDone&&!userTouched){if(enabled2()){startT=performance.now();}else{set(58);introDone=true;}}},{threshold:.3}).observe(box);}
     if(!enabled2())set(58);
   })();
   /* coverflow */
