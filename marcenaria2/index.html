@@ -454,7 +454,7 @@ h1,.card-body h3,.sheet h2{text-wrap:balance}
       <p class="anchor" id="sheetAnchor">R$ 290 de ativação única + R$ 39/mês de hospedagem e suporte.</p>
       <div id="sheetDynamic"></div>
       <div class="sheet-sticky" id="sheetSticky">
-        <form class="lead-form" id="leadForm" data-cta-location="demo_modal" novalidate action="https://formsubmit.co/limawebvision@gmail.com" method="POST">
+        <form class="lead-form" id="leadForm" data-cta-location="demo_modal" novalidate action="https://marcenaria2-lead-relay.devhenrike.workers.dev/" method="POST">
           <label>Nome<input name="name" type="text" placeholder="Seu nome" autocomplete="name" required></label>
           <label>WhatsApp<input name="phone" type="tel" inputmode="tel" placeholder="(51) 99999-0000" autocomplete="tel" required></label>
           <label>Interesse<select name="interest"><option>Quero um site assim — R$ 290 + R$ 39/mês</option><option>Quero saber mais antes de decidir</option><option>Outro</option></select></label>
@@ -598,9 +598,9 @@ function bindLeadForm(form) {
     const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
     let emailOk = false, reason = null;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const timer = setTimeout(() => ctrl.abort(), 10000);
     try {
-      const res = await fetch("https://formsubmit.co/ajax/limawebvision@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal });
+      const res = await fetch("https://marcenaria2-lead-relay.devhenrike.workers.dev/", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal });
       if (!res.ok) reason = "http_status";
       else {
         let data = null;
@@ -849,7 +849,7 @@ function closeSheet() {
   clearTimeout(sheetCloseTimer);
   sheetCloseTimer = setTimeout(() => { backdrop.hidden = true; sheetCloseTimer = null; sheetEl.style.transform = ""; sheetEl.style.transition = ""; }, 430);
 }
-const DEMO_CTA_HTML = '<form class="lead-form" id="leadForm" data-cta-location="demo_modal" novalidate action="https://formsubmit.co/limawebvision@gmail.com" method="POST"><label>Nome<input name="name" type="text" placeholder="Seu nome" autocomplete="name" required></label><label>WhatsApp<input name="phone" type="tel" inputmode="tel" placeholder="(51) 99999-0000" autocomplete="tel" required></label><label>Interesse<select name="interest"><option>Quero um site assim — R$ 290 + R$ 39/mês</option><option>Quero saber mais antes de decidir</option><option>Outro</option></select></label><label>Mensagem (opcional)<textarea name="message" rows="2" placeholder="Ex.: marcenaria em Porto Alegre, catálogo com 30 produtos…"></textarea></label><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><p class="lead-error" id="leadError" role="alert" hidden></p><button class="cta-wa" id="sheetCta" type="submit">Enviar e falar no WhatsApp</button><p class="lead-alt">Prefere ir direto? <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_direct" data-content="modal_demo_loja_oakory">Abrir WhatsApp sem form</a></p></form><button class="keep" id="sheetClose" type="button">Continuar explorando o modelo</button>';
+const DEMO_CTA_HTML = '<form class="lead-form" id="leadForm" data-cta-location="demo_modal" novalidate action="https://marcenaria2-lead-relay.devhenrike.workers.dev/" method="POST"><label>Nome<input name="name" type="text" placeholder="Seu nome" autocomplete="name" required></label><label>WhatsApp<input name="phone" type="tel" inputmode="tel" placeholder="(51) 99999-0000" autocomplete="tel" required></label><label>Interesse<select name="interest"><option>Quero um site assim — R$ 290 + R$ 39/mês</option><option>Quero saber mais antes de decidir</option><option>Outro</option></select></label><label>Mensagem (opcional)<textarea name="message" rows="2" placeholder="Ex.: marcenaria em Porto Alegre, catálogo com 30 produtos…"></textarea></label><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><p class="lead-error" id="leadError" role="alert" hidden></p><button class="cta-wa" id="sheetCta" type="submit">Enviar e falar no WhatsApp</button><p class="lead-alt">Prefere ir direto? <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_direct" data-content="modal_demo_loja_oakory">Abrir WhatsApp sem form</a></p></form><button class="keep" id="sheetClose" type="button">Continuar explorando o modelo</button>';
 function showDemoSheet(source) {
   sheetKicker.textContent = "Modelo demonstrativo";
   sheetTitle.textContent = "Gostou deste modelo de loja/catálogo?";
