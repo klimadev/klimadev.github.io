@@ -33,7 +33,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (request.method === "OPTIONS") return json({}, 204);
+    if (request.method === "OPTIONS")
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type, Accept",
+          Vary: "Origin",
+        },
+      });
     if (request.method !== "POST") return json({ success: false, error: "method_not_allowed" }, 405);
 
     const origin = request.headers.get("Origin") || "";
