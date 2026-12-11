@@ -505,7 +505,7 @@ document.querySelectorAll('a[data-whatsapp][href^="https://wa.me/"]').forEach((l
     link.href = d.toString();
   }
   if (link.classList.contains("demo-cta")) {
-    link.addEventListener("click", (e) => { e.preventDefault(); trackWhatsAppClick(link.dataset.whatsapp, link.dataset.content); if (typeof showDemoSheet === "function") showDemoSheet(link.dataset.whatsapp); });
+    link.addEventListener("click", (e) => { e.preventDefault(); if (typeof showDemoSheet === "function") showDemoSheet(link.dataset.whatsapp); });
   } else {
     link.addEventListener("click", () => trackWhatsAppClick(link.dataset.whatsapp, link.dataset.content));
   }
