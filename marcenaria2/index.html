@@ -224,6 +224,15 @@ h1,.card-body h3,.sheet h2{text-wrap:balance}
 .sheet .cta-wa:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.sheet .cta-wa:hover{opacity:.92}}
 .sheet .keep{width:100%;background:none;border:0;color:var(--muted);font-weight:600;min-height:46px;cursor:pointer;font-size:.9rem}
+.lead-form{display:grid;gap:10px}
+.lead-form label{display:grid;gap:4px;font-size:var(--fs-sm);font-weight:700;color:var(--ink)}
+.lead-form input,.lead-form select,.lead-form textarea{width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:12px 14px;font-size:16px;color:var(--ink)}
+.lead-form textarea{resize:vertical;min-height:44px}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:3px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.lead-error{color:var(--red);font-size:var(--fs-sm);font-weight:700;margin:0!important}
+.lead-alt{font-size:var(--fs-sm);text-align:center;margin:0!important}
+.lead-alt a{color:var(--green);font-weight:700}
+.lead-form .cta-wa[disabled]{opacity:.6;pointer-events:none}
 .sheet-close{position:absolute;top:var(--sp-2);right:var(--sp-3);width:44px;height:44px;border-radius:50%;border:0;background:var(--surface-2);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 .sheet-close svg{width:18px;height:18px}
 /* quick-view: mídia > prova > preço > ação */
@@ -343,7 +352,7 @@ h1,.card-body h3,.sheet h2{text-wrap:balance}
 <div class="demo-bar">
   <div class="demo-in">
     <p><strong>LOJA DEMO</strong> • Tenha um catálogo assim em 48h por R$ 290 ativação + R$ 39/mês.</p>
-    <a class="demo-cta" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="sticky_demo" data-content="modelo_loja_mobile_oakory"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-5a20 20 0 0 1 18-3zM1 14l3 3a10 10 0 0 0 3 4l1 1a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg><span>Falar no WhatsApp</span></a>
+    <a class="demo-cta" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="sticky_demo" data-content="modelo_loja_mobile_oakory"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-5a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg><span>Quero um assim</span></a>
   </div>
 </div>
 
@@ -445,10 +454,16 @@ h1,.card-body h3,.sheet h2{text-wrap:balance}
       <p class="anchor" id="sheetAnchor">R$ 290 de ativação única + R$ 39/mês de hospedagem e suporte.</p>
       <div id="sheetDynamic"></div>
       <div class="sheet-sticky" id="sheetSticky">
-        <a class="cta-wa" id="sheetCta" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_modal" data-content="modal_demo_loja_oakory">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-11a20 20 0 0 1 18-3zM1 14l3 3a10 10 0 0 0 3 4l1 1a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg>
-          <span id="sheetCtaLabel">Falar com o Desenvolvedor no WhatsApp</span>
-        </a>
+        <form class="lead-form" id="leadForm" data-cta-location="demo_modal" novalidate>
+          <label>Nome<input name="name" type="text" placeholder="Seu nome" autocomplete="name" required></label>
+          <label>WhatsApp<input name="phone" type="tel" inputmode="tel" placeholder="(51) 99999-0000" autocomplete="tel" required></label>
+          <label>Interesse<select name="interest"><option>Quero um site assim — R$ 290 + R$ 39/mês</option><option>Quero saber mais antes de decidir</option><option>Outro</option></select></label>
+          <label>Mensagem (opcional)<textarea name="message" rows="2" placeholder="Ex.: marcenaria em Porto Alegre, catálogo com 30 produtos…"></textarea></label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+          <p class="lead-error" id="leadError" role="alert" hidden></p>
+          <button class="cta-wa" id="sheetCta" type="submit">Enviar e falar no WhatsApp</button>
+          <p class="lead-alt">Prefere ir direto? <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_direct" data-content="modal_demo_loja_oakory">Abrir WhatsApp sem form</a></p>
+        </form>
         <button class="keep" id="sheetClose">Continuar explorando o modelo</button>
       </div>
     </div>
@@ -489,7 +504,11 @@ document.querySelectorAll('a[data-whatsapp][href^="https://wa.me/"]').forEach((l
     d.searchParams.set("text", (d.searchParams.get("text") || "") + "\n\nOrigem: anúncio " + creativeLabel);
     link.href = d.toString();
   }
-  link.addEventListener("click", () => trackWhatsAppClick(link.dataset.whatsapp, link.dataset.content));
+  if (link.classList.contains("demo-cta")) {
+    link.addEventListener("click", (e) => { e.preventDefault(); trackWhatsAppClick(link.dataset.whatsapp, link.dataset.content); if (typeof showDemoSheet === "function") showDemoSheet(link.dataset.whatsapp); });
+  } else {
+    link.addEventListener("click", () => trackWhatsAppClick(link.dataset.whatsapp, link.dataset.content));
+  }
 });
 const track = (event, params) => window.fbq("trackCustom", event, { placement: "oakory_demo_model", ...params, ...attribution });
 /* Lead session + Clarity identify + micro-eventos (handoff DEZ/2026) */
@@ -531,6 +550,55 @@ const trackWhatsAppClick = (ctaLocation, contentName) => {
     lead_id: leadId, value: 290.00, currency: "BRL", ...attribution
   });
 };
+
+/* Mini-form -> e-mail (FormSubmit) + Lead (Pixel/Clarity) -> wa.me */
+const LEAD_EMAIL = "limawebvision@gmail.com";
+const WA_NUMBER = "555199309404";
+function bindLeadForm(form) {
+  if (!form || form.dataset.bound) return; form.dataset.bound = "1";
+  const err = form.querySelector("#leadError");
+  const btn = form.querySelector('[type="submit"]');
+  const showErr = (msg) => { if (err) { err.textContent = msg; err.hidden = false; } };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (err) err.hidden = true;
+    const fd = new FormData(form);
+    const honey = (form.querySelector('[name="_honey"]') || {}).value || "";
+    if (honey) return;
+    const name = String(fd.get("name") || "").trim();
+    const phoneRaw = String(fd.get("phone") || "").trim();
+    const phoneDigits = phoneRaw.replace(/\D/g, "");
+    const interest = String(fd.get("interest") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+    if (name.length < 2) return showErr("Preencha seu nome.");
+    if (phoneDigits.length < 10 || phoneDigits.length > 11) return showErr("Informe um WhatsApp válido com DDD (10 ou 11 dígitos).");
+    if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
+    const payload = {
+      nome: name, whatsapp: phoneRaw, telefone: phoneDigits, interesse: interest,
+      mensagem: message, origem: "marcenaria2", cta_location: form.dataset.ctaLocation || "demo_modal",
+      lead_id: leadId, page: location.href, user_agent: navigator.userAgent,
+      _subject: "Novo lead marcenaria2 — " + name, _template: "table", _captcha: "false",
+      utm_source: attribution.utm_source || "", utm_medium: attribution.utm_medium || "",
+      utm_campaign: attribution.utm_campaign || "", utm_content: attribution.utm_content || "", utm_term: attribution.utm_term || ""
+    };
+    let emailOk = false;
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/limawebvision@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) });
+      emailOk = res.ok;
+    } catch (_) { emailOk = false; }
+    window.fbq("track", "Lead", { content_name: "marcenaria2_lead_form", lead_id: leadId, value: 290.00, currency: "BRL", ...attribution });
+    window.fbq("trackCustom", "lead_form_submit", { placement: "oakory_demo_model", cta_location: payload.cta_location, lead_id: leadId, interest, email_ok: emailOk ? "true" : "false", ...attribution });
+    if (typeof window.clarity === "function") { window.clarity("event", "lead_form_submit"); window.clarity("set", "lead_status", "submitted_form"); window.clarity("set", "lead_name", name); }
+    const lines = ["Olá, Kauã! Sou " + name + ".", "Vi o modelo de loja mobile e quero um assim.", "Interesse: " + interest];
+    if (message) lines.push("Mensagem: " + message);
+    if (creativeLabel) lines.push("Origem: anúncio " + creativeLabel);
+    lines.push("Meu WhatsApp: " + phoneRaw);
+    window.open("https://wa.me/555199309404?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    if (btn) { btn.disabled = false; btn.textContent = "Enviar e falar no WhatsApp"; }
+    if (!emailOk) showErr("Envie também pelo WhatsApp: sua mensagem já foi montada lá.");
+  });
+}
+bindLeadForm(document.getElementById("leadForm"));
 
 /* Catálogo mock */
 const fmt = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -748,7 +816,7 @@ function closeSheet() {
   clearTimeout(sheetCloseTimer);
   sheetCloseTimer = setTimeout(() => { backdrop.hidden = true; sheetCloseTimer = null; sheetEl.style.transform = ""; sheetEl.style.transition = ""; }, 430);
 }
-const DEMO_CTA_HTML = '<a class="cta-wa" href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_modal" data-content="modal_demo_loja_oakory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a20 20 0 0 1-3 18c-1 1.5-2 2.9-3 4.3L2 21l1-4c1.4-4 2.8-8 4.3-11 1.5-2 2.9-4 4.3-11a20 20 0 0 1 18-3zM1 14l3 3a10 10 0 0 0 3 4l1 1a20 20 0 0 1 18-3l4-1a10 10 0 0 0-4-3l-3-3z"/></svg><span>Falar com o Desenvolvedor no WhatsApp</span></a><button class="keep" id="sheetClose" type="button">Continuar explorando o modelo</button>';
+const DEMO_CTA_HTML = '<form class="lead-form" id="leadForm" data-cta-location="demo_modal" novalidate><label>Nome<input name="name" type="text" placeholder="Seu nome" autocomplete="name" required></label><label>WhatsApp<input name="phone" type="tel" inputmode="tel" placeholder="(51) 99999-0000" autocomplete="tel" required></label><label>Interesse<select name="interest"><option>Quero um site assim — R$ 290 + R$ 39/mês</option><option>Quero saber mais antes de decidir</option><option>Outro</option></select></label><label>Mensagem (opcional)<textarea name="message" rows="2" placeholder="Ex.: marcenaria em Porto Alegre, catálogo com 30 produtos…"></textarea></label><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><p class="lead-error" id="leadError" role="alert" hidden></p><button class="cta-wa" id="sheetCta" type="submit">Enviar e falar no WhatsApp</button><p class="lead-alt">Prefere ir direto? <a href="https://wa.me/555199309404?text=Ol%C3%A1%2C%20Kau%C3%A3%21%20Vi%20o%20modelo%20de%20loja%20mobile%20e%20quero%20um%20assim.%20Como%20funciona%3F" target="_blank" rel="noopener" data-whatsapp="demo_direct" data-content="modal_demo_loja_oakory">Abrir WhatsApp sem form</a></p></form><button class="keep" id="sheetClose" type="button">Continuar explorando o modelo</button>';
 function showDemoSheet(source) {
   sheetKicker.textContent = "Modelo demonstrativo";
   sheetTitle.textContent = "Gostou deste modelo de loja/catálogo?";
@@ -759,7 +827,8 @@ function showDemoSheet(source) {
   sheetSticky.hidden = false;
   sheetSticky.innerHTML = DEMO_CTA_HTML;
   sheetSticky.querySelector("#sheetClose").addEventListener("click", closeSheet);
-  sheetSticky.querySelector("a[data-whatsapp]").addEventListener("click", () => trackWhatsAppClick("demo_modal", "modal_demo_loja_oakory"));
+  sheetSticky.querySelector("a[data-whatsapp]").addEventListener("click", () => trackWhatsAppClick("demo_direct", "modal_demo_loja_oakory"));
+  bindLeadForm(sheetSticky.querySelector("#leadForm"));
   sheetDynamic.innerHTML = "";
   sheetCloseX.hidden = false;
   openSheetGeneric("demo", source);
@@ -908,6 +977,9 @@ function openFilterSheet(source) {
 }
 backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeSheet(); });
 sheetCloseX.addEventListener("click", closeSheet);
+const _initialClose = document.getElementById("sheetClose");
+if (_initialClose) _initialClose.addEventListener("click", closeSheet);
+document.querySelectorAll('.lead-alt a[data-whatsapp]').forEach((a) => a.addEventListener("click", () => trackWhatsAppClick(a.dataset.whatsapp, a.dataset.content)));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && sheetIsOpen()) closeSheet();
   if (e.key === "Tab" && sheetIsOpen()) {
