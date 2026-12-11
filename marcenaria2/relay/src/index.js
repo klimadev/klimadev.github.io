@@ -2,6 +2,32 @@ const ALLOWED_ORIGIN = "https://klimadev.github.io";
 const TO_EMAIL = "limawebvision@gmail.com";
 const FROM_EMAIL = "Form marcenaria2 <onboarding@resend.dev>";
 const SITE_URL = "https://klimadev.github.io/marcenaria2/";
+const NTFY_TOPIC = "omp-klimadev000989";
+
+// Push ntfy sem PII do lead (tópico público): só nome + interesse, detalhe completo vai por email.
+function notifyLead(name, interest, ok) {
+  const body = ok
+    ? {
+        topic: NTFY_TOPIC,
+        title: "Novo lead marcenaria2",
+        message: `${name}${interest ? " — " + interest : ""}. Detalhes no email.`,
+        priority: 3,
+        tags: ["tada"],
+        actions: [{ action: "view", label: "Abrir loja demo", url: SITE_URL }],
+      }
+    : {
+        topic: NTFY_TOPIC,
+        title: "Falha no relay marcenaria2",
+        message: "Lead válido recebido, mas o email (Resend) falhou. Front caiu no fallback WhatsApp.",
+        priority: 4,
+        tags: ["warning"],
+      };
+  return fetch("https://ntfy.sh/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  }).catch((e) => console.error("ntfy_failed", String(e)));
+}
 
 const esc = (v) =>
   String(v ?? "")
@@ -30,7 +56,7 @@ function row(label, value) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS")
@@ -102,8 +128,10 @@ ${row("UTM term", p.utm_term)}
     if (!res || !res.ok) {
       const detail = res ? (await res.text().catch(() => "")).slice(0, 300) : "network";
       console.error("resend_failed", res?.status, detail);
+      ctx?.waitUntil(notifyLead(name, "", false));
       return json({ success: false, error: "relay_failed" }, 502);
     }
+    ctx?.waitUntil(notifyLead(name, String(p.interesse ?? p.interest ?? "").trim(), true));
 
     // Fallback sem-JS: form nativo espera HTML/redirect — devolve página mínima de confirmação
     if (ct.includes("application/x-www-form-urlencoded")) {
