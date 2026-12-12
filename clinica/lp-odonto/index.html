@@ -61,7 +61,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .is-scrolled header{background:rgba(242,251,246,.97);box-shadow:0 8px 28px rgba(13,83,92,.09)}
 .top{display:flex;align-items:center;gap:18px;padding:11px 0}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:900;font-size:22px;color:var(--teal-d);letter-spacing:-.02em}
-.logo img{height:44px;width:auto}
+.logo img{height:44px;width:auto;aspect-ratio:900/252;object-fit:contain;display:block;flex:none}
 .is-scrolled .logo img{height:44px}
 .logo small{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.18em;text-transform:uppercase}
 nav.main{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600}
@@ -492,7 +492,7 @@ footer .logo small{color:#c4e6da}
 <header>
   <div class="wrap top">
     <a class="logo" href="#top" aria-label="SorriaVida — Clínica Integrada">
-      <img src="../assets-odonto/logo.webp" srcset="../assets-odonto/logo-300.webp 300w, ../assets-odonto/logo-600.webp 600w, ../assets-odonto/logo.webp 900w" sizes="(max-width:560px) 120px, 180px" alt="" width="900" height="252">
+      <img src="../assets-odonto/logo.webp" srcset="../assets-odonto/logo-300.webp 300w, ../assets-odonto/logo-600.webp 600w, ../assets-odonto/logo.webp 900w" sizes="(max-width:560px) 136px, 157px" alt="" width="900" height="252">
       <span class="sr">SorriaVida Clínica Integrada</span>
     </a>
     <nav class="main" aria-label="Principal">
