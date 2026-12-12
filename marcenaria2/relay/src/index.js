@@ -2,23 +2,28 @@ const ALLOWED_ORIGIN = "https://klimadev.github.io";
 const TO_EMAIL = "limawebvision@gmail.com";
 const FROM_EMAIL = "Form marcenaria2 <onboarding@resend.dev>";
 const SITE_URL = "https://klimadev.github.io/marcenaria2/";
+const SITES = {
+  marcenaria2: { label: "marcenaria2", url: "https://klimadev.github.io/marcenaria2/", action: "Abrir loja demo", requireName: true },
+  "lp-odonto": { label: "lp-odonto", url: "https://klimadev.github.io/clinica/lp-odonto/", action: "Abrir LP odonto", requireName: false },
+};
 const NTFY_TOPIC = "omp-klimadev000989";
 
-// Push ntfy sem PII do lead (tópico público): só nome + interesse, detalhe completo vai por email.
-function notifyLead(name, interest, ok) {
+// Push ntfy sem PII do lead (topico publico): so nome/interesse ou rotulo generico; detalhe completo vai por email.
+function notifyLead(name, interest, ok, site) {
+  const detail = name && name.length >= 2 ? name : "telefone informado";
   const body = ok
     ? {
         topic: NTFY_TOPIC,
-        title: "Novo lead marcenaria2",
-        message: `${name}${interest ? " — " + interest : ""}. Detalhes no email.`,
+        title: `Novo lead ${site.label}`,
+        message: `${detail}${interest ? " \u2014 " + interest : ""}. Detalhamento no email.`,
         priority: 3,
         tags: ["tada"],
-        actions: [{ action: "view", label: "Abrir loja demo", url: SITE_URL }],
+        actions: [{ action: "view", label: site.action, url: site.url }],
       }
     : {
         topic: NTFY_TOPIC,
-        title: "Falha no relay marcenaria2",
-        message: "Lead válido recebido, mas o email (Resend) falhou. Front caiu no fallback WhatsApp.",
+        title: `Falha no relay ${site.label}`,
+        message: "Lead valido recebido, mas o email (Resend) falhou. Front caiu no fallback WhatsApp.",
         priority: 4,
         tags: ["warning"],
       };
@@ -92,11 +97,13 @@ export default {
     const name = String(p.nome ?? p.name ?? "").trim();
     const whatsapp = String(p.whatsapp ?? p.phone ?? "").trim();
     const digits = whatsapp.replace(/\D/g, "");
-    if (name.length < 2 || digits.length < 10 || digits.length > 11)
+    const origem = String(p.origem || "marcenaria2").trim().toLowerCase();
+    const site = SITES[origem] || SITES.marcenaria2;
+    if ((site.requireName && name.length < 2) || digits.length < 10 || digits.length > 11)
       return json({ success: false, error: "invalid" }, 400);
 
-    const subject = String(p._subject || `Novo lead marcenaria2 — ${name}`).slice(0, 160);
-    const html = `<h2 style="font-family:sans-serif">Novo lead — marcenaria2</h2>
+    const subject = String(p._subject || `Novo lead ${site.label} — ${name || whatsapp}`).slice(0, 160);
+    const html = `<h2 style="font-family:sans-serif">Novo lead — ${site.label}</h2>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
 ${row("Nome", name)}
 ${row("WhatsApp", whatsapp)}
@@ -114,7 +121,7 @@ ${row("UTM campaign", p.utm_campaign)}
 ${row("UTM content", p.utm_content)}
 ${row("UTM term", p.utm_term)}
 </table>
-<p style="font-family:sans-serif;font-size:12px;color:#6b7280">Enviado pelo relay de leads da loja demo marcenaria2 (${esc(SITE_URL)}).</p>`;
+<p style="font-family:sans-serif;font-size:12px;color:#6b7280">Enviado pelo relay de leads ${esc(site.label)} (${esc(site.url)}).</p>`;
 
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -128,15 +135,15 @@ ${row("UTM term", p.utm_term)}
     if (!res || !res.ok) {
       const detail = res ? (await res.text().catch(() => "")).slice(0, 300) : "network";
       console.error("resend_failed", res?.status, detail);
-      ctx?.waitUntil(notifyLead(name, "", false));
+      ctx?.waitUntil(notifyLead(name, "", false, site));
       return json({ success: false, error: "relay_failed" }, 502);
     }
-    ctx?.waitUntil(notifyLead(name, String(p.interesse ?? p.interest ?? "").trim(), true));
+    ctx?.waitUntil(notifyLead(name, String(p.interesse ?? p.interest ?? "").trim(), true, site));
 
     // Fallback sem-JS: form nativo espera HTML/redirect — devolve página mínima de confirmação
     if (ct.includes("application/x-www-form-urlencoded")) {
       return new Response(
-        `<!doctype html><meta charset="utf-8"><title>Recebido!</title><body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px"><h2>Recebido! ✅</h2><p>Obrigado, ${esc(name)}. Entraremos em contato pelo seu WhatsApp.</p><p><a href="${SITE_URL}">&larr; Voltar para a loja demo</a></p></body>`,
+        `<!doctype html><meta charset="utf-8"><title>Recebido!</title><body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px"><h2>Recebido! ✅</h2><p>Obrigado, ${esc(name)}. Entraremos em contato pelo seu WhatsApp.</p><p><a href="${site.url}">&larr; Voltar</a></p></body>`,
         { headers: { "Content-Type": "text/html; charset=utf-8" } }
       );
     }

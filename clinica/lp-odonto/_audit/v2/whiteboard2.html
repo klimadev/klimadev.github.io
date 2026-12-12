@@ -1,0 +1,167 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+:root{--ink:#123f46;--teal:#0d535c;--mint:#e9f6f0;--cream:#fffaf0;--coral:#b9341c;--mut:#33565a;--line:#cfe3dc}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
+.top{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--teal);padding-bottom:16px;margin-bottom:8px}
+.brand{font-weight:900;font-size:26px;color:var(--teal);letter-spacing:-.02em}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.18em;text-transform:uppercase}
+.doc{margin-left:auto;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);border:2px solid var(--coral);border-radius:999px;padding:8px 14px}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 6px;text-wrap:balance}
+h1 .c{color:var(--coral)}
+.sub{color:var(--mut);font-size:16px;line-height:1.5;max-width:62ch;margin:0 0 6px}
+.meta{font-size:13px;color:var(--mut);margin:0 0 26px}
+section.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px;margin-bottom:22px;box-shadow:0 10px 28px rgba(13,83,92,.08)}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:6px 0 14px;letter-spacing:-.015em;text-wrap:balance}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+.shotwrap{position:relative;width:300px}
+.shot{width:300px;display:block;border-radius:16px;border:2px solid var(--line)}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);z-index:3}
+.callout{position:absolute;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:1.35;border-radius:8px;padding:7px 10px;max-width:190px;z-index:4;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.fact{font-size:15px;line-height:1.6;color:var(--ink)}
+.fact b{color:var(--teal)}
+.persona{background:var(--mint);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px;line-height:1.5}
+.persona b{color:var(--teal)}
+.fix{background:var(--cream);border:2px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:14px 16px;margin:14px 0}
+.fix .t{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.fix p{margin:0;font-size:15px;line-height:1.55}
+.spec{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btnTeal{background:var(--teal);color:#fff;font-weight:800;font-size:16px;border-radius:12px;padding:0 22px;min-height:52px;display:inline-flex;align-items:center;gap:8px}
+.btnCoral{background:var(--coral);color:#fff;font-weight:800;font-size:16px;border-radius:12px;padding:0 22px;min-height:52px;display:inline-flex;align-items:center;gap:8px}
+.chipR{font-size:13px;font-weight:800;border-radius:999px;padding:8px 14px;border:2px solid var(--line);background:#fff}
+.ratio{display:inline-block;font-weight:900;border-radius:8px;padding:4px 10px;font-size:14px}
+.bad{background:#fdeceb;color:#8f2413;border:2px solid #f2b8ae}
+.ok{background:#e6f6ee;color:#0b5c39;border:2px solid #9fd8bb}
+code{background:var(--mint);padding:2px 7px;border-radius:6px;font-size:13px}
+.validate{font-size:13.5px;color:var(--mut);margin-top:12px;line-height:1.5}
+.validate b{color:var(--ink)}
+.decisions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.dec{border:2px solid var(--teal);border-radius:16px;padding:18px;background:#fff}
+.dec .n{font-size:13px;font-weight:900;color:var(--coral);letter-spacing:.1em}
+.dec h3{margin:6px 0 8px;font-size:18px;line-height:1.3}
+.dec p{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}
+.hyp{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+footer.foot{font-size:13px;color:var(--mut);line-height:1.6;border-top:2px solid var(--line);padding-top:16px;margin-top:8px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.decisions{grid-template-columns:1fr}.shotwrap,.shot{width:min(320px,100%)}section.card{padding:18px}}
+</style></head><body><div class="wrap">
+<header class="top">
+ <img src="../../assets-odonto/logo.webp" alt="SorriaVida" width="120" height="34" style="height:38px;width:auto">
+ <div class="brand">SorriaVida<small>Clínica Integrada · auditoria mobile</small></div>
+ <div class="doc">Revisão do designer · v2</div>
+</header>
+<h1>Onde dói no celular, <span class="c">marcado no print</span> — e a correção com as cores da casa</h1>
+<p class="sub">Quatro quadros, um problema por quadro. Esquerda: print real em 360/390px com o pin <b>fora</b> das palavras, apontando para o defeito. Direita: fato → quem sofre → correção recomendada (com contraste medido) → como validar. Nada foi aplicado ao site.</p>
+<p class="meta">Método: critique dual-agent (design + evidência determinística) · Scores da página: Nielsen 20/40 · A v1 deste board foi rejeitada: tema escuro genérico, emoji como ícone e mock que não resolvia o contraste. Esta versão usa fundo cream/mint, tokens reais (ink <code>#123f46</code>, teal <code>#0d535c</code>, coral texto <code>#b9341c</code>) e zero emoji.</p>
+
+<!-- Q1 -->
+<section class="card" id="q1">
+<div class="eyebrow">Quadro 1 de 4 · A saída</div>
+<h2>“Agendar Consulta” não se lê, não se acerta e promete o que não faz</h2>
+<div class="grid">
+ <div class="shotwrap">
+  <img class="shot" src="../mobile-360-top.png" alt="Hero mobile: botão do topo pequeno e claro, título com palavra órfã">
+  <div class="pin" style="left:88%;top:4.5%">1</div>
+  <div class="callout" style="right:-6px;top:9%">Botão do topo: 184×38px. Alvo pequeno, texto lavado no coral claro.</div>
+  <div class="pin" style="left:-4%;top:31%">2</div>
+  <div class="callout" style="left:-6px;top:33.5%">“em” órfão: o &lt;br&gt; quebra a frase no meio.</div>
+  <div class="pin" style="left:88%;top:60%">3</div>
+  <div class="callout" style="right:-6px;top:62%">Branco sobre o gradiente: 2,32–3,77:1 (mínimo 4,5:1).</div>
+ </div>
+ <div>
+  <p class="fact"><b>Fato observado.</b> No print de 360px, o rótulo dos dois botões some no lado claro do gradiente. Medido no CSS: <span class="ratio bad">2,32–3,77:1</span> para texto de 15,5px. O botão do header tem <b>38px de altura</b> (confortável: 48px) e diz “Agendar” — mas abre uma conversa de WhatsApp, não confirma horário.</p>
+  <div class="persona"><b>Quem sofre:</b> a pessoa com dor, ansiosa, no ônibus. É ela quem precisa da saída mais óbvia — e recebe a menor e mais apagada. Idoso com baixa visão reprova no mesmo ponto: contraste + alvo.</div>
+  <div class="fix"><div class="t">Correção recomendada</div>
+   <p>CTA primário em <b>teal da casa</b> <span class="ratio ok">branco/#0d535c = 8,72:1</span> ou coral sólido escurecido <span class="ratio ok">branco/#b9341c = 5,88:1</span>; altura mínima de <b>52px</b> no hero e <b>48px</b> no header. Um rótulo só, honesto: <b>“Pedir avaliação gratuita no WhatsApp”</b>, com a microcopy que hoje está escondida no fim da página: <i>“Conte onde dói ou mande uma foto. Sem compromisso.”</i> Coral vivo fica para o destaque grande do título — em versão texto, <span class="ratio ok">#b9341c/cream = 5,65:1</span>.</p>
+   <div class="spec"><span class="btnTeal">Pedir avaliação gratuita no WhatsApp</span><span class="btnCoral">alternativa sólida</span><span class="chipR">48–52px de altura</span></div>
+  </div>
+  <p class="validate"><b>Validar:</b> contraste recalculado em todos os stops (nada de gradiente claro com branco) · alvo medido ≥48px em 360px · teste de compreensão: “o que acontece ao tocar?” precisa ter uma resposta só.</p>
+ </div>
+</div>
+</section>
+
+<!-- Q2 -->
+<section class="card" id="q2">
+<div class="eyebrow">Quadro 2 de 4 · Conteúdo cortado</div>
+<h2>Dois efeitos apagam títulos: a Jornada corta a frase, a prova corta o H2</h2>
+<div class="grid">
+ <div class="shotwrap">
+  <img class="shot" src="../sec-03-jornada.png" alt="Jornada: texto do card cortado atrás da forma circular">
+  <div class="pin" style="left:88%;top:63%">4</div>
+  <div class="callout" style="right:-6px;top:65%">A forma cobre “conversa e diagnóstico…”</div>
+ </div>
+ <div>
+  <div class="shotwrap" style="margin-bottom:16px">
+   <img class="shot" src="../sec-08-proof.png" alt="Prova social: título truncado Quem entra com med">
+   <div class="pin" style="left:-4%;top:40%">5</div>
+   <div class="callout" style="left:-6px;top:42%">“Quem entra com med…” — a frase termina fora da tela.</div>
+  </div>
+  <p class="fact"><b>Fato observado.</b> Na Jornada (230vh de scroll sequestrado), o círculo cobre o texto exatamente quando a página promete cuidado. Na prova social, o efeito de título fatiado força <code>nowrap</code> em linha única: em 390px lê-se “Quem entra com med” e o resto <b>não existe</b> para quem lê.</p>
+  <div class="persona"><b>Quem sofre:</b> todo mundo — mas pior para baixa visão e zoom 200%, quando o corte vira perda total. É o pico negativo da página: parece defeito justamente no momento de confiança.</div>
+  <div class="fix"><div class="t">Correção recomendada</div>
+   <p>No mobile, <b>desligar os dois efeitos</b>: Jornada vira três cartões no fluxo normal (mesmo conteúdo, zero sequestro de scroll); título da prova volta a ser H2 comum com <code>text-wrap:balance</code>. Tamanho de tela muda o palco, não o direito de ler.</p>
+  </div>
+  <p class="validate"><b>Validar:</b> nenhuma palavra cortada em 320/360/390px · zoom 200% sem perda · <code>prefers-reduced-motion</code> continua íntegro · cada cartão legível por inteiro sem scroll obrigatório.</p>
+ </div>
+</div>
+</section>
+
+<!-- Q3 -->
+<section class="card" id="q3">
+<div class="eyebrow">Quadro 3 de 4 · Segurança</div>
+<h2>Tocar num sintoma não pode soar como diagnóstico</h2>
+<div class="grid">
+ <div class="shotwrap">
+  <img class="shot" src="../sec-04-sintomas.png" alt="Explorador de sintomas: pills e card de seleção cortado pelo float">
+  <div class="pin" style="left:-4%;top:52%">6</div>
+  <div class="callout" style="left:-6px;top:54%">6 pills exigem auto-interpretação durante a dor.</div>
+  <div class="pin" style="left:91%;top:96%">7</div>
+  <div class="callout" style="right:-8px;top:auto;bottom:4%">O float cobre o texto do card logo no toque.</div>
+ </div>
+ <div>
+  <p class="fact"><b>Fato observado.</b> A seção é a mais útil da página (“isso é comigo”) — e a mais arriscada: respostas categóricas do tipo “quase sempre é retração” / “não é cárie, quase nunca”, sem rota de urgência visível antes da explicação. O float verde cobre o card no momento da leitura.</p>
+  <div class="persona"><b>Quem sofre:</b> quem está com dor agora. Afirmação categórica aumenta ansiedade, cria expectativa errada e pode adiar o atendimento presencial de uma urgência real.</div>
+  <div class="fix"><div class="t">Correção recomendada</div>
+   <p>Linguagem condicional (“<i>pode ter relação com sensibilidade, retração, cárie ou outras causas — a avaliação confirma</i>”); <b>sinais de urgência antes</b> da explicação longa, com saída explícita: inchaço importante, febre ou dificuldade para engolir/respirar = atendimento presencial de urgência, WhatsApp não é canal de emergência. E subir esta seção para logo após o hero: quem chega com dor não deveria atravessar serviços e Jornada para dizer onde dói. Textos revisados pelo responsável técnico, sem perder o tom acolhedor.</p>
+  </div>
+  <p class="validate"><b>Validar:</b> revisão clínica dos textos · urgência visível sem scroll no mobile · nenhuma frase categórica restante · float fora do caminho (ver Quadro 4).</p>
+ </div>
+</div>
+</section>
+
+<!-- Q4 -->
+<section class="card" id="q4">
+<div class="eyebrow">Quadro 4 de 4 · Arquitetura</div>
+<h2>15,7 mil pixels com repetições: serviços duas vezes, processo duas vezes</h2>
+<div class="grid">
+ <div class="shotwrap">
+  <img class="shot" src="../sec-01-servicos.png" alt="Especialidades: quatro cards idênticos empilhados">
+  <div class="pin" style="left:50%;top:83%">8</div>
+  <div class="callout" style="left:50%;transform:translateX(-50%);top:85.5%;white-space:nowrap">Quatro cards iguais ≈600px de rolagem ↑</div>
+ </div>
+ <div>
+  <p class="fact"><b>Fato observado.</b> Tratamentos aparecem em cards <b>e</b> num coverflow giratório; o processo aparece em três passos <b>e</b> na Jornada. Some navegação abaixo de 820px, some <code>viewport-fit</code>/safe-area, e o float de 62px flutua sobre FAQ, depoimentos e rodapé. Resultado: nenhum título é “o” título — todos disputam com o mesmo peso.</p>
+  <div class="persona"><b>Quem sofre:</b> o lead de anúncio, que chega com uma intenção só (implante, aparelho, dor) e encontra uma clínica inteira em catálogo. Sem continuação entre anúncio e hero, a promessa dilui.</div>
+  <div class="fix"><div class="t">Correção recomendada — ordem mobile nova</div>
+   <p>Hero com a oferta honesta → <b>Sintomas</b> (Quadro 3) → <b>Como funciona</b> em 3 passos → <b>Tratamentos uma única vez</b> (fundir cards + coverflow) → <b>Prova verificável</b> (um número só, linkado ao Google; iniciais de depoimento ganham foto real quando houver) → <b>FAQ</b> → CTA final. Faixa cinética sai do mobile. Float é substituído por <b>uma barra inferior</b> com o CTA do Quadro 1: 52px + <code>env(safe-area-inset-bottom)</code>, com respiro no fim do documento para nada ficar embaixo dela. Só depois de encurtar, avaliar 3 atalhos (Sintomas · Como funciona · Perguntas).</p>
+  </div>
+  <p class="validate"><b>Validar:</b> altura total mobile cai de 15,7k px · nenhum controle sob a barra (checklist sobre FAQ aberta e rodapé) · safe-area conferida em aparelho real (emulação não reproduz) · hero por campanha quando o anúncio for de um tratamento específico.</p>
+ </div>
+</div>
+</section>
+
+<!-- DECISIONS -->
+<section class="card" id="decisoes">
+<div class="eyebrow">Para aprovar</div>
+<h2>Três decisões de direção — o resto é consequência</h2>
+<div class="decisions">
+ <div class="dec"><div class="n">DECISÃO A · Quadro 1</div><h3>Uma promessa, um rótulo, um toque confortável</h3><p>“Pedir avaliação gratuita no WhatsApp” em toda a página, teal 8,72:1 ou coral sólido 5,88:1, 48–52px, microcopy “manda uma foto, sem compromisso” já no hero.</p></div>
+ <div class="dec"><div class="n">DECISÃO B · Quadros 2+4</div><h3>Mobile sem sequestro de scroll nem conteúdo cortado</h3><p>Jornada e prova sem efeitos destrutivos; serviços e processo aparecem uma vez só; float vira barra inferior única com safe-area.</p></div>
+ <div class="dec"><div class="n">DECISÃO C · Quadro 3</div><h3>Sintoma orienta, urgência aparece primeiro</h3><p>Linguagem condicional revisada pelo responsável técnico, sinais de urgência antes da explicação e sintomas logo após o hero.</p></div>
+</div>
+<p style="margin:18px 0 0;font-size:16px">Responda: <b>“A OK, B OK, C REVISA: …”</b> — ou risque o que não entra. Só implemento o aprovado; o <code>index.html</code> não foi tocado.</p>
+</section>
+
+<footer class="foot">
+<span class="hyp">Fato vs hipótese</span> — fatos: medições de contraste/alvo, prints 320/360/390px, ausência de safe-area/srcset/fetchpriority, 7 hovers sem gate, 2 animações de layout no header (detector). Hipóteses de design: ordem das seções, fusões e barra inferior — evidência mostra o problema; forma é decisão sua. Precisa de aparelho real: safe-area iOS, hover grudado no toque, salto da URL-bar, teclado. Fora de escopo desta revisão: trocar paleta/fonte (a identidade já é boa — o detector chamou <code>single-font</code>, mas <code>system-ui</code> é requisito da casa), pixels/trackers e dark mode.
+</footer>
+</div></body></html>

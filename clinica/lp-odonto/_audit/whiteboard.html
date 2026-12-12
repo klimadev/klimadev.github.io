@@ -1,0 +1,156 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f2a2e;color:#eaf6f1}
+.board{width:1440px;padding:36px 44px 44px;background:#0f2a2e}
+h1{font-size:40px;margin:0 0 6px} .sub{color:#9fc6bc;font-size:18px;margin:0 0 8px}
+.legend{display:flex;gap:18px;font-size:14px;color:#cfe8df;margin:10px 0 26px}
+.legend b{color:#fff}.dot{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#e5482e;color:#fff;align-items:center;justify-content:center;font-weight:900;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.row{display:grid;grid-template-columns:340px 56px 340px 1fr;gap:20px;align-items:start;background:#14353b;border:1px solid #1f4a50;border-radius:20px;padding:24px;margin-bottom:24px}
+.shot{position:relative;width:300px} .shot img{width:300px;display:block;border-radius:18px;border:2px solid #2a5a61}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;background:#e5482e;color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.55);transform:translate(-50%,-50%);z-index:3}
+.pin.g{background:#12936b}.pin.y{background:#e8a10c}
+.arrow{font-size:44px;color:#e8a10c;text-align:center;padding-top:180px;font-weight:900}
+.phone{width:300px;background:#f4fbf8;border-radius:24px;border:3px solid #7fb5a8;overflow:hidden;color:#123f46;min-height:520px}
+.phone .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#e9f6f0}
+.logo{font-weight:900;font-size:17px}.logo small{display:block;font-weight:400;color:#4e6d70;font-size:10px}
+.mockbtn{background:linear-gradient(90deg,#d63f22,#e84e30);color:#fff;font-weight:800;border-radius:12px;padding:14px 12px;font-size:14px;min-height:48px;display:flex;align-items:center}
+.mockbtn.sm{padding:8px 10px;font-size:12px;min-height:34px}
+.mockh{font-size:35px;line-height:1.08;font-weight:900;letter-spacing:-.02em;padding:18px 18px 0;color:#123f46}
+.mockh .c{color:#d63f22}.lead{padding:12px 20px;font-size:15px;line-height:1.45;color:#33565a}
+.cta{margin:10px 16px;background:linear-gradient(90deg,#c93a20,#e84e30);color:#fff;font-weight:900;font-size:17px;text-align:center;border-radius:14px;min-height:54px;display:flex;align-items:center;justify-content:center}
+.ghost{margin:0 16px;text-align:center;font-weight:800;color:#0d535c;padding:12px}
+.bar{margin-top:18px;background:#fff;border-top:2px solid #cfe3dc;padding:12px 16px calc(12px + 18px);display:flex;gap:10px;align-items:center}
+.bar .cta{flex:1;margin:0;min-height:52px;font-size:15px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px}
+.chip{background:#fff;border:2px solid #cfe3dc;border-radius:14px;padding:12px;font-weight:800;font-size:14px;min-height:74px}
+.cards{padding:6px 16px}.card{background:#fff;border:2px solid #cfe3dc;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.4}
+.card b{font-size:16px}
+.jcard{background:#fff;border-radius:16px;margin:16px;padding:16px;font-size:14.5px;line-height:1.5}
+.jcard b{color:#0d535c;font-size:17px}
+.q{margin:10px 16px;background:#fff;border:2px solid #cfe3dc;border-radius:14px;padding:14px;font-size:15px;display:flex;justify-content:space-between}
+.tag{font-size:11px;font-weight:900;letter-spacing:.12em;color:#8a5a00;text-transform:uppercase}
+h2{font-size:26px;margin:2px 0 10px;line-height:1.2}.why{font-size:17px;line-height:1.55;color:#d7ece4}
+.why b{color:#fff}.bad{color:#ff9a86}.good{color:#7fe3b1}
+ul{margin:8px 0;padding-left:20px} li{margin:6px 0}
+.kv{display:inline-block;background:#0f2a2e;border:1px solid #2a5a61;border-radius:999px;padding:6px 12px;font-size:13px;margin:3px 4px 3px 0;color:#cfe8df}
+.ratio{font-weight:900}.fail{color:#ff9a86}.ok{color:#7fe3b1}
+</style></head><body>
+<section class="board" id="b1">
+<h1>📱 MAPA MOBILE — SorriaVida: ONDE DÓI → COMO FICA</h1>
+<p class="sub">Prints reais em 360/390px (esquerda, com pin no problema exato) × mock da solução (direita). Nada aplicado ainda — aguarda seu OK por número.</p>
+<div class="legend"><span><span class="dot">1</span> <b>vermelho = problema no print</b></span><span><span class="dot g">✓</span> <b>verde = solução no mock</b></span><span>Leia: pin → mock → porquê (cérebro)</span></div>
+
+<!-- 1-3 HERO -->
+<div class="row">
+ <div>
+  <div class="tag" style="color:#ff9a86">ANTES — print real 360px</div>
+  <div class="shot"><img src="mobile-360-top.png">
+   <div class="pin" style="left:76%;top:3.5%">1</div>
+   <div class="pin" style="left:14%;top:26%">2</div>
+   <div class="pin" style="left:46%;top:60.5%">3</div>
+   <div class="pin y" style="left:82%;top:96%">4</div>
+  </div>
+ </div>
+ <div class="arrow">➜</div>
+ <div>
+  <div class="tag" style="color:#7fe3b1">DEPOIS — mock da solução</div>
+  <div class="phone">
+   <div class="hd"><div class="logo">🦷 SorriaVida<small>Clínica Integrada</small></div><div class="mockbtn">📅 Agendar Consulta</div></div>
+   <div class="mockh"><span class="c">Seu sorriso</span> em primeiro lugar</div>
+   <div class="lead">Odontologia moderna e cuidados integrados para toda a família — <b>sem dor, sem sermão.</b></div>
+   <div class="cta">Agendar Consulta →</div><div class="ghost">Conhecer tratamentos ›</div>
+   <div class="bar"><div class="cta">💬 Avaliação no WhatsApp</div></div>
+  </div>
+ </div>
+ <div>
+  <h2><span class="bad">1</span> Botão do topo com 38px de altura</h2>
+  <p class="why"><span class="ratio fail">Medido: 184×38px</span> (o verde mostra 48px). <b>Porquê:</b> Lei de Fitts — alvo menor = mais erro de toque. É o CTA mais repetido da página.</p>
+  <h2 style="margin-top:18px"><span class="bad">2</span> “em” órfão sozinho na linha</h2>
+  <p class="why">O `<br>` força a quebra no meio da frase. <b>Porquê:</b> quebra arbitrária quebra o ritmo; o olho volta errado. <span class="good">Solução: <code>text-wrap:balance</code> + 35px no mobile</span> — linhas equilibradas, sem palavra-ilha.</p>
+  <h2 style="margin-top:18px"><span class="bad">3</span> Texto branco lavado no coral claro</h2>
+  <p class="why">Gradiente atual = <span class="ratio fail">2,3–3,8:1</span> (mínimo: 4,5:1). <b>Porquê:</b> fluência de leitura — rótulo difícil de ler gera hesitação, não clique. <span class="good">Solução: coral escurecido (mock)</span>.</p>
+  <h2 style="margin-top:18px"><span class="bad">4</span> Card “Implante sem dor” cortado no fim do fold</h2>
+  <p class="why">3 floats decorativos disputam com o CTA. <b>Porquê:</b> movimento infinito periférico captura o olhar toda hora. <span class="good">Solução: no mobile, floats só na entrada, sem loop infinito.</span></p>
+  <p><span class="kv">M01 contraste CTA</span><span class="kv">M03 balance</span><span class="kv">M08 alvo 48px</span><span class="kv">M18 bob off</span></p>
+ </div>
+</div>
+
+<!-- SERVICOS -->
+<div class="row">
+ <div><div class="tag" style="color:#ff9a86">ANTES — print real 390px</div>
+  <div class="shot"><img src="sec-01-servicos.png">
+   <div class="pin" style="left:52%;top:42%">5</div>
+   <div class="pin y" style="left:50%;top:16.5%">6</div>
+  </div></div>
+ <div class="arrow">➜</div>
+ <div><div class="tag" style="color:#7fe3b1">DEPOIS — mock</div>
+  <div class="phone"><div class="hd"><div class="logo">🦷 SorriaVida<small>Clínica Integrada</small></div><div class="mockbtn sm">Agendar</div></div>
+   <div class="mockh" style="font-size:27px">Nossas Especialidades</div>
+   <div class="chips"><div class="chip">🦷 Implantes</div><div class="chip">😬 Ortodontia</div><div class="chip">✨ Estética</div><div class="chip">🔍 Clínica Geral</div></div>
+   <div class="lead">Toque numa especialidade → detalhe abre sem rolar 600px de cards iguais.</div>
+   <div class="bar"><div class="cta">💬 Avaliação no WhatsApp</div></div>
+  </div></div>
+ <div>
+  <h2><span class="bad">5</span> 4 cards idênticos, um embaixo do outro</h2>
+  <p class="why">≈600px de scroll para ver “mais do mesmo”. <b>Porquê:</b> blocos iguais não são agrupados pela memória — vira fadiga de rolagem antes do interesse. <span class="good">Solução: grade 2×2 compacta ou carrossel com snap lateral</span> (você escolhe a forma).</p>
+  <h2 style="margin-top:18px"><span class="bad">6</span> Kicker coral repetido em toda seção</h2>
+  <p class="why">“A JORNADA”, “PERGUNTAS DE QUEM CHEGA”… <b>Porquê:</b> estímulo repetido idêntico é filtrado como ruído (cegueira de banner) — após 3, nenhum é lido. E o coral 13px tem só ~3,0:1 de contraste. <span class="good">Solução: manter 2–3 nomeações; texto pequeno em tom escuro.</span></p>
+  <p><span class="kv">M02 kicker</span><span class="kv">M13 serviços 2×2/snap</span><span class="kv">M19 eyebrows</span></p>
+ </div>
+</div>
+</section>
+
+<section class="board" id="b2">
+<h1>📱 MAPA MOBILE — parte 2: onde o dedo mora</h1>
+<p class="sub">As duas provas mais físicas: texto cortado pela forma e botão flutuante por cima da pergunta.</p>
+<div class="legend"><span><span class="dot">7</span> <b>problema no print</b></span><span><span class="dot g">✓</span> <b>solução no mock</b></span></div>
+
+<div class="row">
+ <div><div class="tag" style="color:#ff9a86">ANTES — Jornada, 390px</div>
+  <div class="shot"><img src="sec-03-jornada.png">
+   <div class="pin" style="left:50%;top:64%">7</div>
+  </div></div>
+ <div class="arrow">➜</div>
+ <div><div class="tag" style="color:#7fe3b1">DEPOIS — mock</div>
+  <div class="phone"><div class="hd"><div class="logo">🦷 SorriaVida<small>Clínica Integrada</small></div><div class="mockbtn sm">Agendar</div></div>
+   <div class="jcard"><b>01 · Escuta e raio-x</b><br><br>Você conta onde dói — ou só manda uma foto pelo WhatsApp. A primeira visita é conversa e diagnóstico, sem sermão e sem pressa.</div>
+   <div style="text-align:center;font-size:28px;color:#0d535c">● ○ ○ ○</div>
+   <div class="bar"><div class="cta">💬 Avaliação no WhatsApp</div></div>
+  </div></div>
+ <div>
+  <h2><span class="bad">7</span> O círculo corta a frase no meio</h2>
+  <p class="why">“conversa e diagnóstico…” some atrás da forma (seção de <b>230vh</b>, sticky 70vh). <b>Porquê:</b> scroll sequestrado + texto ilegível = sensação de “travou”; a quebra de fechamento (Gestalt) lê como defeito. <span class="good">Solução: card retangular inteiro sempre visível, seção mobile mais curta (~170vh), altura em <code>svh</code> p/ não pular com a barra do navegador.</span></p>
+  <p><span class="kv">M16 jornada sem corte</span><span class="kv">M17 svh</span></p>
+ </div>
+</div>
+
+<div class="row">
+ <div><div class="tag" style="color:#ff9a86">ANTES — FAQ, 390px</div>
+  <div class="shot"><img src="sec-12-perguntas.png">
+   <div class="pin" style="left:89%;top:78%">8</div>
+   <div class="pin y" style="left:50%;top:4%">9</div>
+  </div></div>
+ <div class="arrow">➜</div>
+ <div><div class="tag" style="color:#7fe3b1">DEPOIS — mock</div>
+  <div class="phone"><div class="hd"><div class="logo">🦷 SorriaVida<small>Clínica Integrada</small></div><div class="mockbtn sm">Agendar</div></div>
+   <div class="q"><span>A primeira avaliação é gratuita mesmo?</span><b>+</b></div>
+   <div class="q"><span>Tenho muito medo de dentista. Vocês atendem?</span><b>+</b></div>
+   <div class="q"><span>Quanto custa um implante?</span><b>+</b></div>
+   <div class="bar"><div class="cta">💬 Avaliação no WhatsApp</div></div>
+  </div></div>
+ <div>
+  <h2><span class="bad">8</span> O botão verde tampa a pergunta e o “+”</h2>
+  <p class="why">Float fixo sobre o conteúdo clicável. <b>Porquê:</b> oclusão = “quebrado” na leitura; e o polegar descansa embaixo, não no canto. <span class="good">Solução: UMA barra inferior fixa com o CTA (altura 52px + safe-area do iPhone), sem float por cima.</span></p>
+  <h2 style="margin-top:18px"><span class="bad">9</span> Sem atalho entre 15,7 mil px de página</h2>
+  <p class="why">A navegação some no mobile e não há substituto. <b>Porquê:</b> sem mapa, rolar cansa e a pessoa abandona no meio. <span class="good">Solução sugerida: chips de seção sob o topo (Tratamentos · Como funciona · FAQ) — ou sua decisão contrária.</span></p>
+  <p><span class="kv">M09 safe-area</span><span class="kv">M10 bottom bar</span><span class="kv">M12 chips de seção?</span></p>
+ </div>
+</div>
+
+<div style="background:#14353b;border:1px solid #1f4a50;border-radius:20px;padding:26px 30px">
+ <h2 style="font-size:24px">🧠 O padrão por trás de todos os pins</h2>
+ <p class="why" style="font-size:16px">Desktop foi <b>escalado</b>, não <b>repensado</b> para o polegar: alvos pequenos no topo (longe do polegar), ação repetida em 5 lugares, movimento decorativo infinito competindo com o clique, e nenhuma camada desenhada para a zona inferior — que é onde o dedo vive. O mock resolve sempre com a mesma gramática: <b>1 ação óbvia, na zona do polegar, legível sem esforço, sem nada por cima do conteúdo.</b></p>
+ <p style="margin-top:14px"><span class="kv">Já está bom e fica: :active scale(.97) · reduced-motion · FAQ nativo · zero overflow · animações só transform/opacity</span></p>
+ <p class="why" style="font-size:15px;margin-top:10px">👉 Responda por número: <b>“1 OK, 2 OK, 5 REVISA (prefiro snap), 8 OK sem esconder o float…”</b> — só implemento o que você aprovar.</p>
+</div>
+</section>
+</body></html>
